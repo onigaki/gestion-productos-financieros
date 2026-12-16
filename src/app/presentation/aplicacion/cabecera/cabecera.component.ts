@@ -1,0 +1,80 @@
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+
+/**
+ * Cabecera con la marca y el selector de idioma.
+ */
+@Component({
+  selector: 'app-cabecera',
+  imports: [RouterLink, TranslatePipe],
+  template: `
+    <header class="cabecera">
+      <a class="cabecera__marca" routerLink="/">BANCO PICHINCHA</a>
+      <div class="cabecera__idiomas" role="group" [attr.aria-label]="'cabecera.idioma' | translate">
+        @for (idioma of idiomas; track idioma) {
+          <button
+            type="button"
+            [attr.aria-pressed]="idioma === actual()"
+            (click)="cambiarIdioma(idioma)"
+          >
+            {{ idioma.toUpperCase() }}
+          </button>
+        }
+      </div>
+    </header>
+  `,
+  styles: `
+    .cabecera {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 1rem;
+      background: var(--color-surface);
+    }
+
+    .cabecera__marca {
+      color: var(--color-primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .cabecera__idiomas {
+      position: absolute;
+      right: 1rem;
+
+      button {
+        border: 0;
+        background: none;
+        cursor: pointer;
+
+        &[aria-pressed='true'] {
+          font-weight: 700;
+          text-decoration: underline;
+        }
+      }
+    }
+  `,
+})
+export class CabeceraComponent {
+  private readonly traductor = inject(TranslateService);
+
+  /**
+   * Idiomas disponibles.
+   */
+  protected readonly idiomas = ['es', 'en'] as const;
+  /**
+   * Idioma seleccionado.
+   */
+  protected readonly actual = signal<string>('es');
+
+  /**
+   * Cambia el idioma de la aplicación.
+   *
+   * @param idioma - Código del idioma elegido.
+   */
+  protected cambiarIdioma(idioma: string): void {
+    this.traductor.use(idioma);
+    this.actual.set(idioma);
+  }
+}

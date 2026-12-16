@@ -1,0 +1,21 @@
+{
+  "cabecera": {
+    "idioma": "Idioma"
+  },
+  "productos": {
+    "titulo": "Productos financieros"
+  },
+  "formulario": {
+    "tituloRegistro": "Formulario de Registro",
+    "tituloEdicion": "Formulario de Edición"
+  },
+  "errores": {
+    "sinConexion": "No hay conexión con el servidor.",
+    "datosInvalidos": "Los datos enviados están incompletos o no son válidos.",
+    "solicitudInvalida": "La solicitud no es válida.",
+    "sinPermisos": "No tiene permisos sobre este producto.",
+    "noEncontrado": "El producto no existe.",
+    "inesperado": "Ocurrió un error inesperado. Intente nuevamente.",
+    "parametroRequerido": "Falta información para completar la operación."
+  }
+}

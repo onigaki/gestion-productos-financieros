@@ -79,3 +79,14 @@ Conecta la aplicación con el exterior.
 | `adapters/`     | Llamadas HTTP a la API                               |
 | `interceptors/` | Encabezado `authorId` y manejo de errores            |
 | `data-ioc/`     | Inyección de dependencias: contrato e implementación |
+
+### Presentación (`presentation/`)
+
+Las pantallas. Se cargan de forma diferida y los textos se traducen (español e inglés).
+
+| Carpeta       | Contenido                                      |
+| ------------- | ---------------------------------------------- |
+| `aplicacion/` | Componente raíz, cabecera y títulos traducidos |
+| `productos/`  | Rutas y pantallas de productos                 |
+
+Los textos están en `public/assets/i18n`.

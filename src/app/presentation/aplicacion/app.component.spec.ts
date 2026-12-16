@@ -1,0 +1,44 @@
+import { TestBed } from '@angular/core/testing';
+import { Title } from '@angular/platform-browser';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { TranslateService } from '@ngx-translate/core';
+
+import en from '../../../../public/assets/i18n/en.json';
+import es from '../../../../public/assets/i18n/es.json';
+import { appConfig } from '../../app.config';
+import { AppComponent } from './app.component';
+
+describe('AppComponent', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: appConfig.providers });
+    const traductor = TestBed.inject(TranslateService);
+    traductor.setTranslation('es', es);
+    traductor.setTranslation('en', en);
+  });
+
+  it('cambia el idioma desde la cabecera', async () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    await fixture.whenStable();
+    const elemento: HTMLElement = fixture.nativeElement;
+    const ingles = elemento.querySelectorAll('button')[1];
+
+    ingles.click();
+    await fixture.whenStable();
+
+    expect(ingles.getAttribute('aria-pressed')).toBe('true');
+    expect(TestBed.inject(TranslateService).instant('productos.titulo')).toBe('Financial products');
+  });
+
+  it.each([
+    ['/', 'Productos financieros'],
+    ['/productos/nuevo', 'Formulario de Registro'],
+    ['/productos/trj-crd/editar', 'Formulario de Edición'],
+    ['/no-existe', 'Productos financieros'],
+  ])('la ruta %s muestra y titula "%s"', async (url, encabezado) => {
+    const arnes = await RouterTestingHarness.create(url);
+    await arnes.fixture.whenStable();
+
+    expect(arnes.routeNativeElement?.textContent).toContain(encabezado);
+    expect(TestBed.inject(Title).getTitle()).toBe(encabezado);
+  });
+});
