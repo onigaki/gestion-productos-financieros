@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Inversión">
+  <circle cx="32" cy="32" r="32" fill="#0f265c" />
+  <path d="M14 40h8v12h-8zM28 32h8v20h-8zM42 24h8v28h-8z" fill="#fff" />
+  <path d="M13 30l14-12 8 6 13-11" fill="none" stroke="#ffdd00" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M41 12h9v9z" fill="#ffdd00" />
+</svg>
