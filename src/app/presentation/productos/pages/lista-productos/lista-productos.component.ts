@@ -1,10 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { IProductoInteractor } from '@application/interactors/contracts';
-import { ExcepcionClienteError, MENSAJES_ERROR } from '@domain';
+import { ExcepcionClienteError, MENSAJES_ERROR, ProductoModel } from '@domain';
 
 import { TablaProductosComponent } from '../../components/tabla-productos';
 import { filtrarProductos } from '../../shared/utils';
@@ -20,6 +20,7 @@ import { filtrarProductos } from '../../shared/utils';
 })
 export class ListaProductosComponent {
   private readonly iProductoInteractor = inject(IProductoInteractor);
+  private readonly router = inject(Router);
 
   /**
    * Opciones de cantidad de registros.
@@ -57,4 +58,13 @@ export class ListaProductosComponent {
 
     return error instanceof ExcepcionClienteError ? error.claveMensaje : MENSAJES_ERROR.inesperado;
   });
+
+  /**
+   * Abre el formulario de edición de un producto.
+   *
+   * @param producto - Producto elegido.
+   */
+  protected editar({ id }: ProductoModel): void {
+    this.router.navigate(['/productos', id, 'editar']);
+  }
 }

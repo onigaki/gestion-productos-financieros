@@ -21,7 +21,10 @@
       "liberacion": "Date the product becomes available",
       "revision": "Date to review terms and conditions"
     },
-    "agregar": "Add"
+    "agregar": "Add",
+    "acciones": "Actions",
+    "editar": "Edit",
+    "eliminar": "Delete"
   },
   "formulario": {
     "tituloRegistro": "Registration form",

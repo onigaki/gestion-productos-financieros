@@ -1,0 +1,24 @@
+<button
+  #boton
+  type="button"
+  class="disparador"
+  [attr.popovertarget]="'menu-' + idProducto()"
+  [attr.aria-label]="'productos.acciones' | translate"
+>
+  &#8942;
+</button>
+
+<div #menu class="menu" popover [id]="'menu-' + idProducto()" (beforetoggle)="ubicar(menu)">
+  <button
+    type="button"
+    class="opcion opcion--editar"
+    popovertargetaction="hide"
+    [attr.popovertarget]="'menu-' + idProducto()"
+    (click)="editar.emit()"
+  >
+    {{ 'productos.editar' | translate }}
+  </button>
+  <button type="button" class="opcion opcion--eliminar" disabled>
+    {{ 'productos.eliminar' | translate }}
+  </button>
+</div>

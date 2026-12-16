@@ -28,6 +28,7 @@
       [productos]="visibles()"
       [cargando]="productos.isLoading()"
       [filasPrecarga]="cantidad()"
+      (editar)="editar($event)"
     />
 
     <footer class="pie">

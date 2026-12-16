@@ -16,6 +16,9 @@
             }
           </th>
         }
+        <th scope="col">
+          <span class="solo-lectores">{{ 'productos.acciones' | translate }}</span>
+        </th>
       </tr>
     </thead>
     <tbody>
@@ -25,6 +28,7 @@
             @for (columna of columnas; track columna.clave) {
               <td><span class="esqueleto" [class.esqueleto--logo]="$first"></span></td>
             }
+            <td></td>
           </tr>
         }
       } @else {
@@ -35,10 +39,13 @@
             <td>{{ producto.descripcion }}</td>
             <td>{{ producto.fechaLiberacion | date: 'dd/MM/yyyy' }}</td>
             <td>{{ producto.fechaRevision | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              <app-menu-acciones [idProducto]="producto.id" (editar)="editar.emit(producto)" />
+            </td>
           </tr>
         } @empty {
           <tr>
-            <td class="vacio" [attr.colspan]="columnas.length">
+            <td class="vacio" [attr.colspan]="columnas.length + 1">
               {{ 'productos.sinResultados' | translate }}
             </td>
           </tr>

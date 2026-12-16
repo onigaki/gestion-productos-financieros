@@ -65,6 +65,14 @@ describe('Productos: interactor, casos de uso y repositorio', () => {
     await expect(firstValueFrom(interactor.obtenerProductos())).resolves.toEqual([producto]);
   });
 
+  it('lista primero los productos más recientes', async () => {
+    adapter.obtenerProductos.mockReturnValueOnce(of([entity, { ...entity, id: 'nuevo' }]));
+
+    const lista = await firstValueFrom(interactor.obtenerProductos());
+
+    expect(lista.map(({ id }) => id)).toEqual(['nuevo', 'trj-crd']);
+  });
+
   it('crea un producto', async () => {
     await firstValueFrom(interactor.crearProducto(producto));
 

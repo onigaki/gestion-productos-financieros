@@ -1,11 +1,14 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 
 import { IProductoRepository } from '@application/repositories/contracts';
 import { ProductoModel, Usecase } from '@domain';
 
 /**
- * Listar los productos.
+ * Listar los productos, del más reciente al más antiguo.
+ *
+ * @remarks
+ * La API no informa la fecha de creación; se asume que responde en orden de creación.
  */
 @Injectable()
 export class GetProductosUseCase implements Usecase<void, Observable<ProductoModel[]>> {
@@ -17,6 +20,8 @@ export class GetProductosUseCase implements Usecase<void, Observable<ProductoMod
    * @returns La lista de productos.
    */
   public execute(): Observable<ProductoModel[]> {
-    return this.iProductoRepository.obtenerProductos();
+    return this.iProductoRepository
+      .obtenerProductos()
+      .pipe(map((productos) => [...productos].reverse()));
   }
 }

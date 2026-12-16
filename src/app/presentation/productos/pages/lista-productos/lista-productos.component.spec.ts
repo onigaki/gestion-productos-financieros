@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { Observable, Subject, of, throwError } from 'rxjs';
 
@@ -86,6 +86,17 @@ describe('ListaProductosComponent', () => {
 
     expect(filas()).toHaveLength(cantidad);
     expect(filas()[0].textContent).toContain(esperado);
+  });
+
+  it('abre la edición desde el menú de la fila', async () => {
+    const { fixture, elemento } = montar();
+    const navegar = jest.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    await fixture.whenStable();
+
+    elemento.querySelector<HTMLElement>('.menu')?.dispatchEvent(new Event('beforetoggle'));
+    elemento.querySelector<HTMLButtonElement>('.opcion--editar')?.click();
+
+    expect(navegar).toHaveBeenCalledWith(['/productos', 'prd-1', 'editar']);
   });
 
   it('muestra las iniciales si el logo no carga', async () => {

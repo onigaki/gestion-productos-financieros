@@ -1,17 +1,18 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { ProductoModel } from '@domain';
 
 import { LogoProductoComponent } from '../logo-producto';
+import { MenuAccionesComponent } from '../menu-acciones';
 
 /**
  * Tabla de productos, con filas de precarga mientras llegan los datos.
  */
 @Component({
   selector: 'app-tabla-productos',
-  imports: [DatePipe, TranslatePipe, LogoProductoComponent],
+  imports: [DatePipe, TranslatePipe, LogoProductoComponent, MenuAccionesComponent],
   templateUrl: './tabla-productos.component.html',
   styleUrl: './tabla-productos.component.scss',
 })
@@ -28,6 +29,11 @@ export class TablaProductosComponent {
    * Cantidad de filas de precarga.
    */
   public readonly filasPrecarga = input(5);
+
+  /**
+   * Se emite con el producto que se quiere editar.
+   */
+  public readonly editar = output<ProductoModel>();
 
   /**
    * Índices de las filas de precarga.

@@ -21,7 +21,10 @@
       "liberacion": "Fecha en que el producto queda disponible",
       "revision": "Fecha de revisión de términos y condiciones"
     },
-    "agregar": "Agregar"
+    "agregar": "Agregar",
+    "acciones": "Acciones",
+    "editar": "Editar",
+    "eliminar": "Eliminar"
   },
   "formulario": {
     "tituloRegistro": "Formulario de Registro",

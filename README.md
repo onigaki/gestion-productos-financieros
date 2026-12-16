@@ -31,6 +31,7 @@ remota en lugar de la simulada: `npm run start:remote`.
 - Búsqueda por nombre o descripción.
 - Selección de 5, 10 o 20 registros.
 - Alta de productos con validación de cada campo.
+- Menú de acciones por producto; los más recientes aparecen primero.
 
 ## Comandos
 
