@@ -1,0 +1,60 @@
+// @ts-check
+const eslint = require('@eslint/js');
+const { defineConfig } = require('eslint/config');
+const tseslint = require('typescript-eslint');
+const angular = require('angular-eslint');
+const prettier = require('eslint-config-prettier');
+
+/**
+ *  Impide que una capa importe de las capas que no le corresponden.
+ */
+const layer = (name, forbidden) => ({
+  files: [`src/app/${name}/**/*.ts`],
+  ignores: ['**/*.spec.ts'],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        patterns: [
+          {
+            regex: `(^@|/)(${forbidden.join('|')})(/|$)`,
+            message: `La capa ${name} no puede depender de: ${forbidden.join(', ')}.`,
+          },
+        ],
+      },
+    ],
+  },
+});
+
+module.exports = defineConfig([
+  {
+    files: ['**/*.ts'],
+    extends: [
+      eslint.configs.recommended,
+      tseslint.configs.recommended,
+      tseslint.configs.stylistic,
+      angular.configs.tsRecommended,
+      prettier,
+    ],
+    processor: angular.processInlineTemplates,
+    rules: {
+      '@angular-eslint/directive-selector': [
+        'error',
+        { type: 'attribute', prefix: 'app', style: 'camelCase' },
+      ],
+      '@angular-eslint/component-selector': [
+        'error',
+        { type: 'element', prefix: 'app', style: 'kebab-case' },
+      ],
+    },
+  },
+  layer('domain', ['application', 'infrastructure', 'presentation']),
+  layer('application', ['infrastructure', 'presentation']),
+  layer('infrastructure', ['presentation']),
+  layer('presentation', ['infrastructure']),
+  {
+    files: ['**/*.html'],
+    extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
+    rules: {},
+  },
+]);

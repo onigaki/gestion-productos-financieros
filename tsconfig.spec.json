@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["jest"],
+    "esModuleInterop": true,
+    "resolveJsonModule": true
+  },
+  "include": ["setup-jest.ts", "src/**/*.d.ts", "src/**/*.spec.ts"]
+}
