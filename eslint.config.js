@@ -4,6 +4,7 @@ const { defineConfig } = require('eslint/config');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 const prettier = require('eslint-config-prettier');
+const tsdoc = require('eslint-plugin-tsdoc');
 
 /**
  *  Impide que una capa importe de las capas que no le corresponden.
@@ -36,8 +37,10 @@ module.exports = defineConfig([
       angular.configs.tsRecommended,
       prettier,
     ],
+    plugins: { tsdoc },
     processor: angular.processInlineTemplates,
     rules: {
+      'tsdoc/syntax': 'error',
       '@angular-eslint/directive-selector': [
         'error',
         { type: 'attribute', prefix: 'app', style: 'camelCase' },
