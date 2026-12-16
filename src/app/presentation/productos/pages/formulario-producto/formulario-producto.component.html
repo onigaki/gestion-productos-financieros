@@ -1,45 +1,58 @@
 <section class="panel">
   <h1>{{ (id() ? 'formulario.tituloEdicion' : 'formulario.tituloRegistro') | translate }}</h1>
 
-  <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
-    <div class="campos">
+  @if (errorDeCarga(); as clave) {
+    <div class="fallo" role="alert">
+      <p class="error">{{ clave | translate }}</p>
+      <a class="boton boton--secundario" routerLink="/">{{ 'formulario.volver' | translate }}</a>
+    </div>
+  } @else if (producto.isLoading()) {
+    <div class="campos precarga" aria-busy="true">
       @for (campo of campos; track campo.nombre) {
-        <app-campo-formulario
-          [etiqueta]="'formulario.campos.' + campo.nombre"
-          [para]="campo.nombre"
-          [error]="error(campo.nombre)"
-        >
-          <input
-            [id]="campo.nombre"
-            [type]="campo.tipo"
-            [formControlName]="campo.nombre"
-            [attr.list]="campo.nombre === 'logo' ? 'logos-sugeridos' : null"
-            [attr.min]="campo.nombre === 'fechaLiberacion' ? hoy : null"
-            [attr.aria-invalid]="!!error(campo.nombre)"
-            [attr.aria-describedby]="error(campo.nombre) ? campo.nombre + '-error' : null"
-            autocomplete="off"
-          />
-        </app-campo-formulario>
+        <span class="esqueleto"></span>
       }
     </div>
+  } @else {
+    <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+      <div class="campos">
+        @for (campo of campos; track campo.nombre) {
+          <app-campo-formulario
+            [etiqueta]="'formulario.campos.' + campo.nombre"
+            [para]="campo.nombre"
+            [error]="error(campo.nombre)"
+          >
+            <input
+              [id]="campo.nombre"
+              [type]="campo.tipo"
+              [formControlName]="campo.nombre"
+              [attr.list]="campo.nombre === 'logo' ? 'logos-sugeridos' : null"
+              [attr.min]="campo.nombre === 'fechaLiberacion' ? hoy : null"
+              [attr.aria-invalid]="!!error(campo.nombre)"
+              [attr.aria-describedby]="error(campo.nombre) ? campo.nombre + '-error' : null"
+              autocomplete="off"
+            />
+          </app-campo-formulario>
+        }
+      </div>
 
-    <datalist id="logos-sugeridos">
-      @for (logo of logos; track logo.ruta) {
-        <option [value]="logo.clave | translate"></option>
+      <datalist id="logos-sugeridos">
+        @for (logo of logos; track logo.ruta) {
+          <option [value]="logo.clave | translate"></option>
+        }
+      </datalist>
+
+      @if (claveError(); as clave) {
+        <p class="error" role="alert">{{ clave | translate }}</p>
       }
-    </datalist>
 
-    @if (claveError(); as clave) {
-      <p class="error" role="alert">{{ clave | translate }}</p>
-    }
-
-    <div class="acciones">
-      <button type="button" class="boton boton--secundario" (click)="reiniciar()">
-        {{ 'formulario.reiniciar' | translate }}
-      </button>
-      <button type="submit" class="boton boton--primario" [disabled]="!puedeEnviar()">
-        {{ 'formulario.enviar' | translate }}
-      </button>
-    </div>
-  </form>
+      <div class="acciones">
+        <button type="button" class="boton boton--secundario" (click)="reiniciar()">
+          {{ 'formulario.reiniciar' | translate }}
+        </button>
+        <button type="submit" class="boton boton--primario" [disabled]="!puedeEnviar()">
+          {{ 'formulario.enviar' | translate }}
+        </button>
+      </div>
+    </form>
+  }
 </section>

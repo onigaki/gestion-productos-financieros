@@ -4,7 +4,7 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { Observable, of, throwError } from 'rxjs';
 
 import { IProductoInteractor } from '@application/interactors/contracts';
-import { ExcepcionClienteError } from '@domain';
+import { ExcepcionClienteError, ProductoModel } from '@domain';
 
 import { aFechaTexto, sumarUnAnio } from '../../shared/utils';
 import { FormularioProductoComponent } from './formulario-producto.component';
@@ -18,13 +18,21 @@ const valido = {
   fechaLiberacion: hoy,
 };
 
+const guardado = new ProductoModel({
+  ...valido,
+  id: 'trj-crd',
+  fechaRevision: sumarUnAnio(hoy),
+});
+
 describe('FormularioProductoComponent', () => {
   const interactor = {
     crearProducto: jest.fn<Observable<void>, [object]>(),
     verificarProducto: jest.fn<Observable<boolean>, [string]>(),
+    obtenerProducto: jest.fn<Observable<ProductoModel>, [string]>(),
+    actualizarProducto: jest.fn<Observable<void>, [object]>(),
   };
 
-  const montar = async () => {
+  const montar = async (idRuta?: string) => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
@@ -34,6 +42,7 @@ describe('FormularioProductoComponent', () => {
     });
     const navegar = jest.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     const fixture = TestBed.createComponent(FormularioProductoComponent);
+    fixture.componentRef.setInput('id', idRuta);
     await fixture.whenStable();
     const elemento: HTMLElement = fixture.nativeElement;
     const campo = (id: string) => elemento.querySelector(`#${id}`) as HTMLInputElement;
@@ -57,6 +66,8 @@ describe('FormularioProductoComponent', () => {
   beforeEach(() => {
     interactor.crearProducto.mockReset().mockReturnValue(of(undefined));
     interactor.verificarProducto.mockReset().mockReturnValue(of(false));
+    interactor.obtenerProducto.mockReset().mockReturnValue(of(guardado));
+    interactor.actualizarProducto.mockReset().mockReturnValue(of(undefined));
   });
 
   it('empieza sin errores, con el envío y la fecha de revisión deshabilitados', async () => {
@@ -160,5 +171,63 @@ describe('FormularioProductoComponent', () => {
     expect(campo('nombre').value).toBe('');
     expect(campo('fechaRevision').value).toBe('');
     expect(elemento.querySelectorAll('[role="alert"]')).toHaveLength(0);
+  });
+
+  describe('al editar', () => {
+    it('carga los datos y bloquea el identificador sin verificarlo', async () => {
+      const { campo, enviar } = await montar('trj-crd');
+
+      expect(campo('id').disabled).toBe(true);
+      expect(campo('id').value).toBe('trj-crd');
+      expect(campo('nombre').value).toBe(guardado.nombre);
+      expect(enviar().disabled).toBe(false);
+      expect(interactor.verificarProducto).not.toHaveBeenCalled();
+    });
+
+    it('actualiza el producto y vuelve al listado', async () => {
+      const { enviar, escribir, navegar } = await montar('trj-crd');
+      await escribir({ nombre: 'Nombre cambiado' });
+
+      enviar().click();
+
+      expect(interactor.actualizarProducto).toHaveBeenCalledWith({
+        ...guardado,
+        nombre: 'Nombre cambiado',
+      });
+      expect(interactor.crearProducto).not.toHaveBeenCalled();
+      expect(navegar).toHaveBeenCalledWith('/');
+    });
+
+    it('muestra los errores de los datos guardados que ya no son válidos', async () => {
+      interactor.obtenerProducto.mockReturnValue(
+        of(new ProductoModel({ ...guardado, fechaLiberacion: '2020-01-01' })),
+      );
+      const { error } = await montar('trj-crd');
+
+      expect(error('fechaLiberacion')).toBe('validaciones.fechaPasada');
+    });
+
+    it('reiniciar recupera los datos guardados', async () => {
+      const { fixture, elemento, campo, escribir } = await montar('trj-crd');
+      await escribir({ nombre: 'Otro nombre' });
+
+      elemento.querySelector<HTMLButtonElement>('.boton--secundario')?.click();
+      await fixture.whenStable();
+
+      expect(campo('nombre').value).toBe(guardado.nombre);
+      expect(campo('id').value).toBe('trj-crd');
+    });
+
+    it('avisa si el producto no se puede consultar', async () => {
+      interactor.obtenerProducto.mockReturnValue(
+        throwError(() => new ExcepcionClienteError(404, 'errores.noEncontrado')),
+      );
+      const { elemento } = await montar('otro');
+
+      expect(elemento.querySelector('[role="alert"]')?.textContent).toContain(
+        'errores.noEncontrado',
+      );
+      expect(elemento.querySelector('form')).toBeNull();
+    });
   });
 });

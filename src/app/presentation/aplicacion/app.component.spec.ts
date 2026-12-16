@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { TranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import { EMPTY, of } from 'rxjs';
 
 import { IProductoInteractor } from '@application/interactors/contracts';
 
@@ -16,7 +16,10 @@ describe('AppComponent', () => {
     TestBed.configureTestingModule({
       providers: [
         ...appConfig.providers,
-        { provide: IProductoInteractor, useValue: { obtenerProductos: () => of([]) } },
+        {
+          provide: IProductoInteractor,
+          useValue: { obtenerProductos: () => of([]), obtenerProducto: () => EMPTY },
+        },
       ],
     });
     const traductor = TestBed.inject(TranslateService);

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { IProductoInteractor } from '@application/interactors/contracts';
 import {
   DeleteProductoUseCase,
+  GetProductoUseCase,
   GetProductosUseCase,
   GetVerificacionProductoUseCase,
   PostProductoUseCase,
@@ -17,6 +18,7 @@ import { Param, ProductoModel, ProductoRequest } from '@domain';
 @Injectable()
 export class ProductoInteractor implements IProductoInteractor {
   private readonly getProductosUseCase = inject(GetProductosUseCase);
+  private readonly getProductoUseCase = inject(GetProductoUseCase);
   private readonly postProductoUseCase = inject(PostProductoUseCase);
   private readonly putProductoUseCase = inject(PutProductoUseCase);
   private readonly deleteProductoUseCase = inject(DeleteProductoUseCase);
@@ -27,6 +29,13 @@ export class ProductoInteractor implements IProductoInteractor {
    */
   public obtenerProductos(): Observable<ProductoModel[]> {
     return this.getProductosUseCase.execute();
+  }
+
+  /**
+   * {@inheritDoc IProductoInteractor.obtenerProducto}
+   */
+  public obtenerProducto(id: string): Observable<ProductoModel> {
+    return this.getProductoUseCase.execute(new Param(id));
   }
 
   /**

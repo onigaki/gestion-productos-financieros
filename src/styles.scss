@@ -63,3 +63,24 @@ body {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.esqueleto {
+  display: inline-block;
+  width: 70%;
+  height: 0.75rem;
+  border-radius: 0.25rem;
+  background: var(--color-borde);
+  animation: latido 1.2s ease-in-out infinite;
+}
+
+@keyframes latido {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto {
+    animation: none;
+  }
+}

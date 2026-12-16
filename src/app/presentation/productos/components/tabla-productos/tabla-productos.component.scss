@@ -56,29 +56,8 @@ td.vacio {
   height: 3.45rem;
 }
 
-.esqueleto {
-  display: inline-block;
-  width: 70%;
-  height: 0.75rem;
-  border-radius: 0.25rem;
-  background: var(--color-borde);
-  animation: latido 1.2s ease-in-out infinite;
-}
-
 .esqueleto--logo {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-}
-
-@keyframes latido {
-  50% {
-    opacity: 0.4;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .esqueleto {
-    animation: none;
-  }
 }

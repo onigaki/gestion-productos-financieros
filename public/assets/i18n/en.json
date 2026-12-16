@@ -46,7 +46,8 @@
       "cuenta-corriente": "Checking account",
       "prestamo": "Loan",
       "inversion": "Investment"
-    }
+    },
+    "volver": "Back to the list"
   },
   "errores": {
     "sinConexion": "Cannot reach the server.",

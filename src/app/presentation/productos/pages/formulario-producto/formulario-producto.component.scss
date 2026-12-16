@@ -52,6 +52,20 @@ input {
   text-align: center;
 }
 
+.precarga {
+  padding: 2rem;
+
+  .esqueleto {
+    width: 100%;
+    height: 2.5rem;
+  }
+}
+
+.fallo {
+  padding: 2rem;
+  text-align: center;
+}
+
 .acciones {
   display: flex;
   justify-content: center;

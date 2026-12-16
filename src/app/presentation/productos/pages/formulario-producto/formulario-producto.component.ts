@@ -1,17 +1,18 @@
-import { Component, inject, input, signal } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { Component, effect, inject, input, signal, untracked } from '@angular/core';
+import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
 
 import { IProductoInteractor } from '@application/interactors/contracts';
-import { ExcepcionClienteError, MENSAJES_ERROR } from '@domain';
+import { ProductoModel } from '@domain';
 
 import { CampoFormularioComponent } from '../../components/campo-formulario';
 import { LOGOS_SUGERIDOS } from '../../shared/const';
 import {
   aFechaTexto,
+  claveDeError,
   crearFormularioProducto,
   mensajeDeError,
   sumarUnAnio,
@@ -23,7 +24,7 @@ import { idUnico } from '../../shared/validators';
  */
 @Component({
   selector: 'app-formulario-producto',
-  imports: [ReactiveFormsModule, TranslatePipe, CampoFormularioComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, CampoFormularioComponent],
   templateUrl: './formulario-producto.component.html',
   styleUrl: './formulario-producto.component.scss',
 })
@@ -37,6 +38,13 @@ export class FormularioProductoComponent {
    */
   public readonly id = input<string>();
 
+  /**
+   * Producto que se edita; no se consulta al registrar uno nuevo.
+   */
+  protected readonly producto = rxResource({
+    params: () => this.id(),
+    stream: ({ params }) => this.iProductoInteractor.obtenerProducto(params),
+  });
   /**
    * Formulario del producto.
    */
@@ -81,6 +89,13 @@ export class FormularioProductoComponent {
       .subscribe((fecha) => fechaRevision.setValue(sumarUnAnio(fecha)));
 
     logo.valueChanges.pipe(takeUntilDestroyed()).subscribe((texto) => this.completarLogo(texto));
+
+    effect(() => {
+      if (!this.producto.hasValue()) return;
+
+      const producto = this.producto.value();
+      untracked(() => this.cargar(producto));
+    });
   }
 
   /**
@@ -118,11 +133,24 @@ export class FormularioProductoComponent {
   }
 
   /**
-   * Limpia los campos y los mensajes.
+   * Limpia los campos y los mensajes; al editar, recupera los datos guardados.
    */
   protected reiniciar(): void {
     this.formulario.reset();
     this.claveError.set(null);
+
+    if (this.producto.hasValue()) this.cargar(this.producto.value());
+  }
+
+  /**
+   * Error al consultar el producto que se edita.
+   *
+   * @returns La clave de traducción, o `null` si no falló.
+   */
+  protected errorDeCarga(): string | null {
+    const error = this.producto.error();
+
+    return error ? claveDeError(error) : null;
   }
 
   /**
@@ -134,15 +162,28 @@ export class FormularioProductoComponent {
     this.enviando.set(true);
     this.claveError.set(null);
 
-    this.iProductoInteractor
-      .crearProducto(this.formulario.getRawValue())
-      .pipe(finalize(() => this.enviando.set(false)))
-      .subscribe({
-        next: () => this.router.navigateByUrl('/'),
-        error: (error: unknown) =>
-          this.claveError.set(
-            error instanceof ExcepcionClienteError ? error.claveMensaje : MENSAJES_ERROR.inesperado,
-          ),
-      });
+    const datos = this.formulario.getRawValue();
+    const guardado = this.id()
+      ? this.iProductoInteractor.actualizarProducto(datos)
+      : this.iProductoInteractor.crearProducto(datos);
+
+    guardado.pipe(finalize(() => this.enviando.set(false))).subscribe({
+      next: () => this.router.navigateByUrl('/'),
+      error: (error: unknown) => this.claveError.set(claveDeError(error)),
+    });
+  }
+
+  /**
+   * Muestra los datos de un producto y bloquea su identificador.
+   *
+   * @remarks
+   * Marca los campos como usados para que se vean los datos que ya no cumplen las validaciones.
+   *
+   * @param producto - Producto que se edita.
+   */
+  private cargar(producto: ProductoModel): void {
+    this.formulario.controls.id.disable();
+    this.formulario.patchValue(producto);
+    this.formulario.markAllAsTouched();
   }
 }

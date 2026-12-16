@@ -9,6 +9,7 @@ import { ProductoRepository } from '@application/repositories/implementations';
 import { ProductoEntity, ProductoModel } from '@domain';
 
 import { DeleteProductoUseCase } from './delete-producto.usecase';
+import { GetProductoUseCase } from './get-producto.usecase';
 import { GetProductosUseCase } from './get-productos.usecase';
 import { GetVerificacionProductoUseCase } from './get-verificacion-producto.usecase';
 import { PostProductoUseCase } from './post-producto.usecase';
@@ -52,6 +53,8 @@ describe('Productos: interactor, casos de uso y repositorio', () => {
         { provide: IProductoRepository, useClass: ProductoRepository },
         { provide: IProductoInteractor, useClass: ProductoInteractor },
         GetProductosUseCase,
+        GetProductoUseCase,
+        GetProductoUseCase,
         PostProductoUseCase,
         PutProductoUseCase,
         DeleteProductoUseCase,
@@ -71,6 +74,17 @@ describe('Productos: interactor, casos de uso y repositorio', () => {
     const lista = await firstValueFrom(interactor.obtenerProductos());
 
     expect(lista.map(({ id }) => id)).toEqual(['nuevo', 'trj-crd']);
+  });
+
+  it('obtiene un producto por su identificador', async () => {
+    await expect(firstValueFrom(interactor.obtenerProducto('trj-crd'))).resolves.toEqual(producto);
+  });
+
+  it('entrega un error si el producto no existe', async () => {
+    await expect(firstValueFrom(interactor.obtenerProducto('otro'))).rejects.toMatchObject({
+      status: 404,
+      claveMensaje: 'errores.noEncontrado',
+    });
   });
 
   it('crea un producto', async () => {

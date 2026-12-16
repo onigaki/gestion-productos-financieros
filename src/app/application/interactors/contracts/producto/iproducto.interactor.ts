@@ -13,6 +13,13 @@ export abstract class IProductoInteractor {
    */
   public abstract obtenerProductos(): Observable<ProductoModel[]>;
   /**
+   * Obtiene un producto.
+   *
+   * @param id - Identificador del producto.
+   * @returns El producto, o un error si no existe.
+   */
+  public abstract obtenerProducto(id: string): Observable<ProductoModel>;
+  /**
    * Crea un producto.
    *
    * @param parametros - Datos del producto nuevo.

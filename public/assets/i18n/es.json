@@ -46,7 +46,8 @@
       "cuenta-corriente": "Cuenta corriente",
       "prestamo": "Préstamo",
       "inversion": "Inversión"
-    }
+    },
+    "volver": "Volver al listado"
   },
   "errores": {
     "sinConexion": "No hay conexión con el servidor.",

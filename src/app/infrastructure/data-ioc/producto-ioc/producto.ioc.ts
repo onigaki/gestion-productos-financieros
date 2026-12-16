@@ -2,6 +2,7 @@ import { Provider } from '@angular/core';
 
 import {
   DeleteProductoUseCase,
+  GetProductoUseCase,
   GetProductosUseCase,
   GetVerificacionProductoUseCase,
   IProductoAdapter,
@@ -23,6 +24,7 @@ export const PRODUCTO_PROVIDERS: Provider[] = [
   { provide: IProductoRepository, useClass: ProductoRepository },
   { provide: IProductoInteractor, useClass: ProductoInteractor },
   GetProductosUseCase,
+  GetProductoUseCase,
   PostProductoUseCase,
   PutProductoUseCase,
   DeleteProductoUseCase,

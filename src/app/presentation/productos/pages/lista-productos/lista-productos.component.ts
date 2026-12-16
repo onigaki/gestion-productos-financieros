@@ -4,10 +4,10 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { IProductoInteractor } from '@application/interactors/contracts';
-import { ExcepcionClienteError, MENSAJES_ERROR, ProductoModel } from '@domain';
+import { ProductoModel } from '@domain';
 
 import { TablaProductosComponent } from '../../components/tabla-productos';
-import { filtrarProductos } from '../../shared/utils';
+import { claveDeError, filtrarProductos } from '../../shared/utils';
 
 /**
  * Pantalla con el listado, la búsqueda y la cantidad de productos.
@@ -54,9 +54,7 @@ export class ListaProductosComponent {
   protected readonly claveError = computed(() => {
     const error = this.productos.error();
 
-    if (!error) return null;
-
-    return error instanceof ExcepcionClienteError ? error.claveMensaje : MENSAJES_ERROR.inesperado;
+    return error ? claveDeError(error) : null;
   });
 
   /**
