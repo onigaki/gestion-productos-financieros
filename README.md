@@ -46,3 +46,17 @@ Define los datos y contratos del negocio. No depende de Angular ni de las demás
 | `requests/` | Datos que la aplicación envía              |
 | `common/`   | Contratos base y errores                   |
 | `const/`    | Rutas de la API y claves de los mensajes   |
+
+### Aplicación (`application/`)
+
+Coordina las acciones sobre los productos. El recorrido de una petición es:
+
+`Interactor → UseCase → Repository → Adapter`
+
+| Carpeta         | Contenido                                            |
+| --------------- | ---------------------------------------------------- |
+| `interactors/`  | Única puerta de la presentación hacia las acciones   |
+| `usecases/`     | Una acción por clase                                 |
+| `repositories/` | Traducen entre la API y la aplicación                |
+| `mappers/`      | Conversión entre entidades, modelos y peticiones     |
+| `adapters/`     | Contrato de la API, que implementa `infrastructure/` |
