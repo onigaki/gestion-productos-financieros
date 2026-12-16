@@ -17,7 +17,7 @@ import { CabeceraComponent } from './cabecera/cabecera.component';
   `,
   styles: `
     .pagina {
-      max-width: 80rem;
+      max-width: 75rem;
       margin: 0 auto;
       padding: 1rem;
     }

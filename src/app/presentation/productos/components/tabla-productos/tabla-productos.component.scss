@@ -1,0 +1,84 @@
+.desplazable {
+  overflow-x: auto;
+  scrollbar-color: var(--color-secundario) var(--color-borde);
+}
+
+.tabla {
+  width: 100%;
+  min-width: 56rem;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+th {
+  height: 2.75rem;
+  background: var(--color-cabecera-tabla);
+  white-space: nowrap;
+}
+
+th:first-child,
+td:first-child {
+  width: 8rem;
+  text-align: center;
+}
+
+.ayuda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-left: 0.25rem;
+  border-radius: 50%;
+  background: var(--color-secundario);
+  color: var(--color-superficie);
+  font-size: 0.625rem;
+  cursor: help;
+}
+
+.vacio {
+  padding: 2rem;
+  color: var(--color-secundario);
+}
+
+td.vacio {
+  text-align: center;
+}
+
+.precarga td {
+  height: 3.45rem;
+}
+
+.esqueleto {
+  display: inline-block;
+  width: 70%;
+  height: 0.75rem;
+  border-radius: 0.25rem;
+  background: var(--color-borde);
+  animation: latido 1.2s ease-in-out infinite;
+}
+
+.esqueleto--logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+}
+
+@keyframes latido {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto {
+    animation: none;
+  }
+}

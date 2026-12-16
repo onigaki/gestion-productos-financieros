@@ -1,0 +1,114 @@
+import { TestBed } from '@angular/core/testing';
+import { provideTranslateService } from '@ngx-translate/core';
+import { Observable, Subject, of, throwError } from 'rxjs';
+
+import { IProductoInteractor } from '@application/interactors/contracts';
+import { ExcepcionClienteError, ProductoModel } from '@domain';
+
+import { ListaProductosComponent } from './lista-productos.component';
+
+const crear = (numero: number, nombre = `Producto ${numero}`) =>
+  new ProductoModel({
+    id: `prd-${numero}`,
+    nombre,
+    descripcion: 'Descripción',
+    logo: 'logo.png',
+    fechaLiberacion: '2027-01-01',
+    fechaRevision: '2028-01-01',
+  });
+
+const productos = [
+  crear(1, 'Tarjeta de crédito'),
+  ...Array.from({ length: 11 }, (_, i) => crear(i + 2)),
+];
+
+describe('ListaProductosComponent', () => {
+  const obtenerProductos = jest.fn<Observable<ProductoModel[]>, []>();
+
+  const montar = () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideTranslateService(),
+        { provide: IProductoInteractor, useValue: { obtenerProductos } },
+      ],
+    });
+    const fixture = TestBed.createComponent(ListaProductosComponent);
+    const elemento: HTMLElement = fixture.nativeElement;
+    const filas = () => elemento.querySelectorAll('tbody tr');
+
+    return { fixture, elemento, filas };
+  };
+
+  beforeEach(() => obtenerProductos.mockReset().mockReturnValue(of(productos)));
+
+  it('muestra filas de precarga mientras carga', () => {
+    obtenerProductos.mockReturnValue(new Subject<ProductoModel[]>());
+    const { fixture, elemento } = montar();
+    fixture.detectChanges();
+
+    expect(elemento.querySelectorAll('.precarga')).toHaveLength(5);
+  });
+
+  it('muestra cinco productos con sus fechas y la cantidad de resultados', async () => {
+    const { fixture, elemento, filas } = montar();
+    await fixture.whenStable();
+
+    expect(filas()).toHaveLength(5);
+    expect(filas()[0].textContent).toContain('01/01/2027');
+    expect(elemento.querySelector('.pie')?.textContent).toContain('5 productos.resultados');
+  });
+
+  it('cambia la cantidad de registros', async () => {
+    const { fixture, elemento, filas } = montar();
+    await fixture.whenStable();
+    const selector = elemento.querySelector('select') as HTMLSelectElement;
+
+    selector.value = '10';
+    selector.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+
+    expect(filas()).toHaveLength(10);
+  });
+
+  it.each([
+    ['CREDITO', 1, 'Tarjeta de crédito'],
+    ['no existe', 1, 'productos.sinResultados'],
+  ])('al buscar "%s" filtra el listado', async (texto, cantidad, esperado) => {
+    const { fixture, elemento, filas } = montar();
+    await fixture.whenStable();
+    const buscador = elemento.querySelector('input') as HTMLInputElement;
+
+    buscador.value = texto;
+    buscador.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+
+    expect(filas()).toHaveLength(cantidad);
+    expect(filas()[0].textContent).toContain(esperado);
+  });
+
+  it('muestra las iniciales si el logo no carga', async () => {
+    const { fixture, elemento } = montar();
+    await fixture.whenStable();
+
+    elemento.querySelector('img')?.dispatchEvent(new Event('error'));
+    await fixture.whenStable();
+
+    expect(elemento.querySelector('span.logo')?.textContent).toBe('TD');
+  });
+
+  it.each([
+    [new ExcepcionClienteError(0, 'errores.sinConexion'), 'errores.sinConexion'],
+    [new Error('otro'), 'errores.inesperado'],
+  ])('muestra el error y permite reintentar', async (error, clave) => {
+    obtenerProductos.mockReturnValueOnce(throwError(() => error));
+    const { fixture, elemento, filas } = montar();
+    await fixture.whenStable();
+
+    expect(elemento.querySelector('[role="alert"]')?.textContent).toContain(clave);
+
+    elemento.querySelector<HTMLButtonElement>('.reintentar')?.click();
+    await fixture.whenStable();
+
+    expect(filas()).toHaveLength(5);
+  });
+});

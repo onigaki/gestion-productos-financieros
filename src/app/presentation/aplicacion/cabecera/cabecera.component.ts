@@ -10,7 +10,14 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
   imports: [RouterLink, TranslatePipe],
   template: `
     <header class="cabecera">
-      <a class="cabecera__marca" routerLink="/">BANCO PICHINCHA</a>
+      <a class="cabecera__marca" routerLink="/">
+        <img
+          src="assets/imagenes/marca/logo-pichincha.png"
+          alt="Banco Pichincha"
+          width="162"
+          height="40"
+        />
+      </a>
       <div class="cabecera__idiomas" role="group" [attr.aria-label]="'cabecera.idioma' | translate">
         @for (idioma of idiomas; track idioma) {
           <button
@@ -30,13 +37,11 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
       display: flex;
       justify-content: center;
       padding: 1rem;
-      background: var(--color-surface);
+      background: var(--color-superficie);
     }
 
     .cabecera__marca {
-      color: var(--color-primary);
-      font-weight: 700;
-      text-decoration: none;
+      display: flex;
     }
 
     .cabecera__idiomas {

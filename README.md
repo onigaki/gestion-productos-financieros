@@ -25,6 +25,12 @@ npm start           # aplicación en http://localhost:4200
 La API simulada guarda los datos en memoria: se pierden al reiniciarla. Para usar la API
 remota en lugar de la simulada: `npm run start:remote`.
 
+## Funcionalidades
+
+- Listado de productos, con filas de precarga y mensaje de error con reintento.
+- Búsqueda por nombre o descripción.
+- Selección de 5, 10 o 20 registros.
+
 ## Comandos
 
 | Comando                 | Descripción                       |

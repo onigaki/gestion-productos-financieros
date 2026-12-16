@@ -21,7 +21,7 @@ const productos = new Map(
         id: `prd-${numero}`,
         name: `Producto ${numero}`,
         description: `Descripción del producto ${numero}`,
-        logo: 'http://localhost:4200/favicon.ico',
+        logo: 'sin-logo.png',
         date_release: `2027-01-${numero}`,
         date_revision: `2028-01-${numero}`,
       },

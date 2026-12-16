@@ -3,7 +3,24 @@
     "idioma": "Idioma"
   },
   "productos": {
-    "titulo": "Productos financieros"
+    "titulo": "Productos financieros",
+    "buscar": "Buscar...",
+    "resultados": "Resultados",
+    "porPagina": "Registros por página",
+    "sinResultados": "No se encontraron productos.",
+    "reintentar": "Reintentar",
+    "columnas": {
+      "logo": "Logo",
+      "nombre": "Nombre del producto",
+      "descripcion": "Descripción",
+      "liberacion": "Fecha de liberación",
+      "revision": "Fecha de reestructuración"
+    },
+    "ayuda": {
+      "descripcion": "Resumen del producto",
+      "liberacion": "Fecha en que el producto queda disponible",
+      "revision": "Fecha de revisión de términos y condiciones"
+    }
   },
   "formulario": {
     "tituloRegistro": "Formulario de Registro",

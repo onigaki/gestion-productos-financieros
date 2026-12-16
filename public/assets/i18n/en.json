@@ -3,7 +3,24 @@
     "idioma": "Language"
   },
   "productos": {
-    "titulo": "Financial products"
+    "titulo": "Financial products",
+    "buscar": "Search...",
+    "resultados": "Results",
+    "porPagina": "Records per page",
+    "sinResultados": "No products found.",
+    "reintentar": "Retry",
+    "columnas": {
+      "logo": "Logo",
+      "nombre": "Product name",
+      "descripcion": "Description",
+      "liberacion": "Release date",
+      "revision": "Restructuring date"
+    },
+    "ayuda": {
+      "descripcion": "Product summary",
+      "liberacion": "Date the product becomes available",
+      "revision": "Date to review terms and conditions"
+    }
   },
   "formulario": {
     "tituloRegistro": "Registration form",

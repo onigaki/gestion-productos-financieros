@@ -1,0 +1,49 @@
+<div class="desplazable">
+  <table class="tabla" [attr.aria-busy]="cargando()">
+    <thead>
+      <tr>
+        @for (columna of columnas; track columna.clave) {
+          <th scope="col">
+            {{ 'productos.columnas.' + columna.clave | translate }}
+            @if (columna.ayuda) {
+              <span
+                class="ayuda"
+                role="img"
+                [title]="'productos.ayuda.' + columna.clave | translate"
+                [attr.aria-label]="'productos.ayuda.' + columna.clave | translate"
+                >i</span
+              >
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (cargando()) {
+        @for (fila of precarga(); track fila) {
+          <tr class="precarga">
+            @for (columna of columnas; track columna.clave) {
+              <td><span class="esqueleto" [class.esqueleto--logo]="$first"></span></td>
+            }
+          </tr>
+        }
+      } @else {
+        @for (producto of productos(); track producto.id) {
+          <tr>
+            <td><app-logo-producto [url]="producto.logo" [nombre]="producto.nombre" /></td>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.descripcion }}</td>
+            <td>{{ producto.fechaLiberacion | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ producto.fechaRevision | date: 'dd/MM/yyyy' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="vacio" [attr.colspan]="columnas.length">
+              {{ 'productos.sinResultados' | translate }}
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
