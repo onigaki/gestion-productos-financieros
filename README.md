@@ -60,3 +60,13 @@ Coordina las acciones sobre los productos. El recorrido de una petición es:
 | `repositories/` | Traducen entre la API y la aplicación                |
 | `mappers/`      | Conversión entre entidades, modelos y peticiones     |
 | `adapters/`     | Contrato de la API, que implementa `infrastructure/` |
+
+### Infraestructura (`infrastructure/`)
+
+Conecta la aplicación con el exterior.
+
+| Carpeta         | Contenido                                            |
+| --------------- | ---------------------------------------------------- |
+| `adapters/`     | Llamadas HTTP a la API                               |
+| `interceptors/` | Encabezado `authorId` y manejo de errores            |
+| `data-ioc/`     | Inyección de dependencias: contrato e implementación |
