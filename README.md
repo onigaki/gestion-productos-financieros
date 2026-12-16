@@ -18,15 +18,31 @@ La aplicación queda disponible en `http://localhost:4200`.
 
 ## Comandos
 
-| Comando                 | Descripción                        |
-| ----------------------- | ---------------------------------- |
-| `npm start`             | Inicia el servidor de desarrollo   |
-| `npm run build`         | Genera la versión de producción    |
-| `npm test`              | Ejecuta las pruebas unitarias      |
-| `npm run test:coverage` | Ejecuta las pruebas con cobertura  |
-| `npm run lint`          | Revisa la calidad del código       |
-| `npm run format`        | Da formato al código               |
+| Comando                 | Descripción                       |
+| ----------------------- | --------------------------------- |
+| `npm start`             | Inicia el servidor de desarrollo  |
+| `npm run build`         | Genera la versión de producción   |
+| `npm test`              | Ejecuta las pruebas unitarias     |
+| `npm run test:coverage` | Ejecuta las pruebas con cobertura |
+| `npm run lint`          | Revisa la calidad del código      |
+| `npm run format`        | Da formato al código              |
 
 ## Tecnologías
 
 Angular 22, TypeScript 6, SCSS, Jest, ESLint y Prettier.
+
+## Arquitectura
+
+El código de `src/app` se organiza en capas. Cada una se documenta con TSDoc.
+
+### Dominio (`domain/`)
+
+Define los datos y contratos del negocio. No depende de Angular ni de las demás capas.
+
+| Carpeta     | Contenido                                  |
+| ----------- | ------------------------------------------ |
+| `entities/` | Datos tal como viajan hacia y desde la API |
+| `models/`   | Datos que usa la aplicación                |
+| `requests/` | Datos que la aplicación envía              |
+| `common/`   | Contratos base y errores                   |
+| `const/`    | Rutas de la API y claves de los mensajes   |
