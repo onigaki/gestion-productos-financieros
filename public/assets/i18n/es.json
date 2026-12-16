@@ -20,11 +20,22 @@
       "descripcion": "Resumen del producto",
       "liberacion": "Fecha en que el producto queda disponible",
       "revision": "Fecha de revisión de términos y condiciones"
-    }
+    },
+    "agregar": "Agregar"
   },
   "formulario": {
     "tituloRegistro": "Formulario de Registro",
-    "tituloEdicion": "Formulario de Edición"
+    "tituloEdicion": "Formulario de Edición",
+    "reiniciar": "Reiniciar",
+    "enviar": "Enviar",
+    "campos": {
+      "id": "ID",
+      "nombre": "Nombre",
+      "descripcion": "Descripción",
+      "logo": "Logo",
+      "fechaLiberacion": "Fecha Liberación",
+      "fechaRevision": "Fecha Revisión"
+    }
   },
   "errores": {
     "sinConexion": "No hay conexión con el servidor.",
@@ -34,5 +45,13 @@
     "noEncontrado": "El producto no existe.",
     "inesperado": "Ocurrió un error inesperado. Intente nuevamente.",
     "parametroRequerido": "Falta información para completar la operación."
+  },
+  "validaciones": {
+    "requerido": "Este campo es requerido!",
+    "idNoValido": "ID no válido!",
+    "minimo": "Mínimo {{requiredLength}} caracteres.",
+    "maximo": "Máximo {{requiredLength}} caracteres.",
+    "fechaPasada": "La fecha debe ser igual o posterior a hoy.",
+    "verificacionFallida": "No se pudo verificar el ID."
   }
 }

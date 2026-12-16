@@ -1,20 +1,25 @@
 <h1 class="solo-lectores">{{ 'productos.titulo' | translate }}</h1>
 
-<input
-  #buscador
-  class="buscador"
-  type="search"
-  [placeholder]="'productos.buscar' | translate"
-  [attr.aria-label]="'productos.buscar' | translate"
-  [value]="busqueda()"
-  (input)="busqueda.set(buscador.value)"
-/>
+<div class="barra">
+  <input
+    #buscador
+    class="buscador"
+    type="search"
+    [placeholder]="'productos.buscar' | translate"
+    [attr.aria-label]="'productos.buscar' | translate"
+    [value]="busqueda()"
+    (input)="busqueda.set(buscador.value)"
+  />
+  <a class="boton boton--primario" routerLink="/productos/nuevo">
+    {{ 'productos.agregar' | translate }}
+  </a>
+</div>
 
 <section class="panel">
   @if (claveError(); as clave) {
     <div class="error" role="alert">
       <p>{{ clave | translate }}</p>
-      <button type="button" class="reintentar" (click)="productos.reload()">
+      <button type="button" class="boton boton--primario reintentar" (click)="productos.reload()">
         {{ 'productos.reintentar' | translate }}
       </button>
     </div>

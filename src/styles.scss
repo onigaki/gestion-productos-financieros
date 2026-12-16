@@ -9,6 +9,7 @@
   --color-secundario: #7a7a80;
   --color-avatar: #c1c8d9;
   --color-texto: #222;
+  --color-secundario-suave: #e9ebf3;
   --color-peligro: #e5252a;
 }
 
@@ -33,4 +34,32 @@ body {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.boton {
+  display: inline-block;
+  min-width: 7rem;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 0.25rem;
+  color: var(--color-primario);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton--primario {
+  background: var(--color-acento);
+}
+
+.boton--secundario {
+  background: var(--color-secundario-suave);
+}
+
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

@@ -20,11 +20,22 @@
       "descripcion": "Product summary",
       "liberacion": "Date the product becomes available",
       "revision": "Date to review terms and conditions"
-    }
+    },
+    "agregar": "Add"
   },
   "formulario": {
     "tituloRegistro": "Registration form",
-    "tituloEdicion": "Edit form"
+    "tituloEdicion": "Edit form",
+    "reiniciar": "Reset",
+    "enviar": "Submit",
+    "campos": {
+      "id": "ID",
+      "nombre": "Name",
+      "descripcion": "Description",
+      "logo": "Logo",
+      "fechaLiberacion": "Release date",
+      "fechaRevision": "Review date"
+    }
   },
   "errores": {
     "sinConexion": "Cannot reach the server.",
@@ -34,5 +45,13 @@
     "noEncontrado": "The product does not exist.",
     "inesperado": "An unexpected error occurred. Please try again.",
     "parametroRequerido": "Some information is missing to complete the operation."
+  },
+  "validaciones": {
+    "requerido": "This field is required!",
+    "idNoValido": "Invalid ID!",
+    "minimo": "At least {{requiredLength}} characters.",
+    "maximo": "At most {{requiredLength}} characters.",
+    "fechaPasada": "The date must be today or later.",
+    "verificacionFallida": "The ID could not be verified."
   }
 }

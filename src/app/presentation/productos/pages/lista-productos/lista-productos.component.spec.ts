@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { Observable, Subject, of, throwError } from 'rxjs';
 
@@ -28,6 +29,7 @@ describe('ListaProductosComponent', () => {
   const montar = () => {
     TestBed.configureTestingModule({
       providers: [
+        provideRouter([]),
         provideTranslateService(),
         { provide: IProductoInteractor, useValue: { obtenerProductos } },
       ],

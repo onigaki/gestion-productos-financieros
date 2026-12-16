@@ -1,0 +1,38 @@
+<section class="panel">
+  <h1>{{ (id() ? 'formulario.tituloEdicion' : 'formulario.tituloRegistro') | translate }}</h1>
+
+  <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <div class="campos">
+      @for (campo of campos; track campo.nombre) {
+        <app-campo-formulario
+          [etiqueta]="'formulario.campos.' + campo.nombre"
+          [para]="campo.nombre"
+          [error]="error(campo.nombre)"
+        >
+          <input
+            [id]="campo.nombre"
+            [type]="campo.tipo"
+            [formControlName]="campo.nombre"
+            [attr.min]="campo.nombre === 'fechaLiberacion' ? hoy : null"
+            [attr.aria-invalid]="!!error(campo.nombre)"
+            [attr.aria-describedby]="error(campo.nombre) ? campo.nombre + '-error' : null"
+            autocomplete="off"
+          />
+        </app-campo-formulario>
+      }
+    </div>
+
+    @if (claveError(); as clave) {
+      <p class="error" role="alert">{{ clave | translate }}</p>
+    }
+
+    <div class="acciones">
+      <button type="button" class="boton boton--secundario" (click)="reiniciar()">
+        {{ 'formulario.reiniciar' | translate }}
+      </button>
+      <button type="submit" class="boton boton--primario" [disabled]="!puedeEnviar()">
+        {{ 'formulario.enviar' | translate }}
+      </button>
+    </div>
+  </form>
+</section>

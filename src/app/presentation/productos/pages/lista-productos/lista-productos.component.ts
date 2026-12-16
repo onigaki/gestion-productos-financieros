@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { IProductoInteractor } from '@application/interactors/contracts';
@@ -13,7 +14,7 @@ import { filtrarProductos } from '../../shared/utils';
  */
 @Component({
   selector: 'app-lista-productos',
-  imports: [TranslatePipe, TablaProductosComponent],
+  imports: [RouterLink, TranslatePipe, TablaProductosComponent],
   templateUrl: './lista-productos.component.html',
   styleUrl: './lista-productos.component.scss',
 })

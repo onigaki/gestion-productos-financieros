@@ -30,6 +30,7 @@ remota en lugar de la simulada: `npm run start:remote`.
 - Listado de productos, con filas de precarga y mensaje de error con reintento.
 - Búsqueda por nombre o descripción.
 - Selección de 5, 10 o 20 registros.
+- Alta de productos con validación de cada campo.
 
 ## Comandos
 

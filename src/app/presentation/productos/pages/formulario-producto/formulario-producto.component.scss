@@ -1,0 +1,70 @@
+:host {
+  display: block;
+  padding-top: 2rem;
+}
+
+.panel {
+  max-width: 40rem;
+  margin: 0 auto;
+  background: var(--color-superficie);
+}
+
+h1 {
+  margin: 0;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--color-borde-campo);
+  font-size: 1.375rem;
+  text-align: center;
+}
+
+form {
+  padding: 1rem 2rem 2rem;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem 1.5rem;
+}
+
+input {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-secundario);
+  border-radius: 0.25rem;
+  font: inherit;
+
+  &:disabled {
+    border-color: var(--color-borde);
+    background: var(--color-fondo);
+    color: var(--color-secundario);
+  }
+}
+
+.con-error input {
+  border-color: var(--color-peligro);
+}
+
+.error {
+  color: var(--color-peligro);
+  text-align: center;
+}
+
+.acciones {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 36rem) {
+  form {
+    padding: 1rem;
+  }
+
+  .campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
