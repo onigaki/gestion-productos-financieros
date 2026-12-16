@@ -127,6 +127,29 @@ describe('FormularioProductoComponent', () => {
     expect(navegar).not.toHaveBeenCalled();
   });
 
+  it('sugiere los iconos en el logo y admite una dirección de internet', async () => {
+    const { elemento, campo, enviar, escribir } = await montar();
+
+    expect(campo('logo').getAttribute('list')).toBe('logos-sugeridos');
+    expect(elemento.querySelectorAll('#logos-sugeridos option')).toHaveLength(6);
+
+    await escribir({ ...valido, logo: 'https://ejemplo.com/logo.png' });
+    enviar().click();
+
+    expect(interactor.crearProducto).toHaveBeenCalledWith(
+      expect.objectContaining({ logo: 'https://ejemplo.com/logo.png' }),
+    );
+  });
+
+  it('al elegir una sugerencia por su título escribe la ruta del icono', async () => {
+    const { elemento, campo, escribir } = await montar();
+    const opcion = elemento.querySelector<HTMLOptionElement>('#logos-sugeridos option');
+
+    await escribir({ logo: opcion?.value ?? '' });
+
+    expect(campo('logo').value).toBe('assets/imagenes/productos/tarjeta-credito.svg');
+  });
+
   it('reiniciar limpia los campos y los errores', async () => {
     const { fixture, elemento, campo, escribir } = await montar();
     await escribir({ ...valido, nombre: 'ab' });

@@ -35,6 +35,14 @@
       "logo": "Logo",
       "fechaLiberacion": "Fecha Liberación",
       "fechaRevision": "Fecha Revisión"
+    },
+    "logos": {
+      "tarjeta-credito": "Tarjeta de crédito",
+      "tarjeta-debito": "Tarjeta de débito",
+      "cuenta-ahorros": "Cuenta de ahorros",
+      "cuenta-corriente": "Cuenta corriente",
+      "prestamo": "Préstamo",
+      "inversion": "Inversión"
     }
   },
   "errores": {

@@ -35,6 +35,14 @@
       "logo": "Logo",
       "fechaLiberacion": "Release date",
       "fechaRevision": "Review date"
+    },
+    "logos": {
+      "tarjeta-credito": "Credit card",
+      "tarjeta-debito": "Debit card",
+      "cuenta-ahorros": "Savings account",
+      "cuenta-corriente": "Checking account",
+      "prestamo": "Loan",
+      "inversion": "Investment"
     }
   },
   "errores": {
