@@ -5,12 +5,12 @@
     "ng": "ng",
     "start": "ng serve",
     "start:remote": "ng serve --proxy-config proxy.remote.conf.json",
-    "mock-api": "node mock-api/server.mjs",
+    "api-local": "node api-local/server.mjs",
     "build": "ng build",
     "test": "jest",
     "test:coverage": "jest --coverage",
     "lint": "ng lint",
-    "format": "prettier --write \"src/**/*.{ts,html,scss,json}\" \"mock-api/**/*.mjs\""
+    "format": "prettier --write \"src/**/*.{ts,html,scss,json}\" \"api-local/**/*.mjs\""
   },
   "private": true,
   "packageManager": "npm@11.21.3",

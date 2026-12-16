@@ -11,10 +11,19 @@ Aplicación web para administrar un catálogo de productos financieros.
 
 ```bash
 npm install
-npm start
 ```
 
-La aplicación queda disponible en `http://localhost:4200`.
+## Ejecución
+
+Se usan dos terminales:
+
+```bash
+npm run api-local   # API simulada en http://localhost:3002
+npm start           # aplicación en http://localhost:4200
+```
+
+La API simulada guarda los datos en memoria: se pierden al reiniciarla. Para usar la API
+remota en lugar de la simulada: `npm run start:remote`.
 
 ## Comandos
 
