@@ -22,7 +22,15 @@ npm run api-local   # API simulada en http://localhost:3002
 npm start           # aplicación en http://localhost:4200
 ```
 
-La API simulada reproduce el contrato de la API real, guarda los datos en memoria (se pierden al reiniciarla) y carga 100 productos de ejemplo ficticios. Para usar la API remota en lugar de la simulada:
+La API simulada reproduce el contrato de la API real, guarda los datos en memoria (se pierden al reiniciarla) y carga 100 productos de ejemplo ficticios. Solo escucha en el propio equipo (`127.0.0.1`).
+
+Su configuración es opcional y se toma del archivo `.env`, que no se versiona. Para crearlo se copia la plantilla:
+
+```bash
+cp .env.example .env
+```
+
+Para usar la API remota en lugar de la simulada:
 
 ```bash
 npm run start:remote
@@ -57,6 +65,7 @@ Detalles de comportamiento:
 | `npm run api-local`     | Inicia la API simulada                       |
 | `npm run build`         | Genera la versión de producción              |
 | `npm test`              | Ejecuta las pruebas unitarias                |
+| `npm run test:api`      | Ejecuta las pruebas de la API simulada       |
 | `npm run test:coverage` | Ejecuta las pruebas con informe de cobertura |
 | `npm run lint`          | Revisa la calidad del código y los TSDoc     |
 | `npm run format`        | Da formato al código                         |
@@ -138,8 +147,35 @@ En móvil la lista admite deslizar el dedo para cambiar de página. Se respeta l
 
 La aplicación se traduce con ngx-translate. Los textos están en `public/assets/i18n` (`es.json` y `en.json`) y el idioma se cambia desde la cabecera. Los datos de los productos se muestran tal como los entrega la API.
 
+## Seguridad
+
+La aplicación no tiene inicio de sesión: cualquiera puede consultar y modificar los productos de ejemplo. Por eso la protección está en el servidor y no depende de lo que haga el navegador, que puede manipularse con DevTools o herramientas como `curl`.
+
+| Medida                                                                         | Dónde     |
+| ------------------------------------------------------------------------------ | --------- |
+| Validación de cada campo con las mismas reglas del formulario                  | API y app |
+| Solo se guardan los campos del contrato; el resto se descarta                  | API       |
+| Logo limitado a iconos incluidos o direcciones `https`                         | API y app |
+| Tamaño máximo del cuerpo (4 KB) y tipo `application/json`                      | API       |
+| Límite de peticiones por cliente (lectura, escritura y administración)         | API       |
+| Tope de 300 productos                                                          | API       |
+| Rechazo de peticiones de otros sitios y de visitas directas desde el navegador | API       |
+| Cabeceras de seguridad (`nosniff`, `no-store`, CSP restrictiva)                | API       |
+| Sin HTML dinámico, almacenamiento local ni secretos en el código publicado     | App       |
+
+El encabezado `authorId` forma parte del contrato, pero no es un secreto: viaja en el código del navegador.
+
+La única contraseña es la de administración (`API_CLAVE_ADMIN`), que permite restaurar los productos iniciales:
+
+```bash
+curl -X POST -H "Authorization: Bearer <contraseña>" http://127.0.0.1:3002/bp/admin/restaurar
+```
+
+Nunca la usa la aplicación. Se compara en tiempo constante y tiene su propio límite de intentos. Si no se define, la administración queda desactivada.
+
 ## Pruebas y calidad
 
-- 84 pruebas unitarias con Jest y cobertura superior al 98 % de sentencias (`npm run test:coverage`).
+- 89 pruebas unitarias de la aplicación con Jest y cobertura superior al 98 % de sentencias (`npm run test:coverage`).
+- 18 pruebas de la API simulada con el ejecutor de pruebas de Node (`npm run test:api`).
 - ESLint con reglas de Angular, accesibilidad de plantillas, límites entre capas y sintaxis TSDoc.
 - Prettier para el formato.
