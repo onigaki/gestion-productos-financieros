@@ -207,11 +207,26 @@ describe('FormularioProductoComponent', () => {
 
     it('muestra los errores de los datos guardados que ya no son válidos', async () => {
       interactor.obtenerProducto.mockReturnValue(
-        of(new ProductoModel({ ...guardado, fechaLiberacion: '2020-01-01' })),
+        of(new ProductoModel({ ...guardado, nombre: 'abc' })),
       );
       const { error } = await montar('trj-crd');
 
+      expect(error('nombre')).toBe('validaciones.minimo');
+    });
+
+    it('conserva una liberación ya pasada, pero no acepta cambiarla por otra fecha pasada', async () => {
+      interactor.obtenerProducto.mockReturnValue(
+        of(new ProductoModel({ ...guardado, fechaLiberacion: '2020-01-01' })),
+      );
+      const { error, escribir, enviar } = await montar('trj-crd');
+
+      expect(error('fechaLiberacion')).toBeUndefined();
+      expect(enviar().disabled).toBe(false);
+
+      await escribir({ fechaLiberacion: '2020-01-02' });
+
       expect(error('fechaLiberacion')).toBe('validaciones.fechaPasada');
+      expect(enviar().disabled).toBe(true);
     });
 
     it('reiniciar recupera los datos guardados', async () => {

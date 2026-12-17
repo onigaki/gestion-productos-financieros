@@ -166,6 +166,29 @@ describe('API de productos', () => {
     assert.equal(inexistente.status, 401);
   });
 
+  it('al editar conserva una liberación pasada, pero no acepta otra fecha pasada', async () => {
+    const antiguo = {
+      ...valido,
+      id: 'antiguo',
+      date_release: '2026-12-01',
+      date_revision: '2027-12-01',
+    };
+    await api.almacen.guardar(antiguo);
+
+    const conservada = await api.pedir('/bp/products', {
+      method: 'PUT',
+      body: { ...antiguo, name: 'Nombre cambiado' },
+    });
+    const cambiada = await api.pedir('/bp/products', {
+      method: 'PUT',
+      body: { ...antiguo, date_release: '2026-12-02', date_revision: '2027-12-02' },
+    });
+
+    assert.equal(conservada.status, 200);
+    assert.equal(cambiada.status, 206);
+    assert.ok((await cambiada.json()).date_release);
+  });
+
   it('elimina un producto y avisa si no existe', async () => {
     const primera = await api.pedir('/bp/products?id=trj-crd', { method: 'DELETE' });
     const segunda = await api.pedir('/bp/products?id=trj-crd', { method: 'DELETE' });

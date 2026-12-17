@@ -108,9 +108,11 @@ const validarTexto = (valor, { minimo, maximo }) => {
  *
  * @param cuerpo - Objeto recibido en la petición.
  * @param hoy - Fecha de referencia para la liberación.
+ * @param fechaGuardada - Liberación actual del producto que se edita; se acepta aunque ya haya
+ * pasado.
  * @returns El producto limpio, o los errores por campo.
  */
-export const validarProducto = (cuerpo, hoy = new Date()) => {
+export const validarProducto = (cuerpo, hoy = new Date(), fechaGuardada = null) => {
   if (!cuerpo || typeof cuerpo !== 'object' || Array.isArray(cuerpo)) {
     return { errores: { body: 'debe ser un objeto' } };
   }
@@ -136,7 +138,7 @@ export const validarProducto = (cuerpo, hoy = new Date()) => {
     Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate()) - UN_DIA,
   );
   if (!liberacion) errores.date_release = 'debe ser una fecha AAAA-MM-DD';
-  else if (liberacion < minima)
+  else if (liberacion < minima && date_release !== fechaGuardada)
     errores.date_release = 'debe ser igual o posterior a hoy';
 
   if (!leerFecha(date_revision)) errores.date_revision = 'debe ser una fecha AAAA-MM-DD';

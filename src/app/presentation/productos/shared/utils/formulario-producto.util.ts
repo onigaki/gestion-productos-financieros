@@ -22,9 +22,14 @@ const longitud = ({ minimo, maximo }: { minimo: number; maximo: number }) => [
  * Crea el formulario de un producto con sus validaciones.
  *
  * @param validarId - Comprobación de que el identificador no exista.
+ * @param fechaGuardada - Devuelve la fecha de liberación del producto que se edita, que se acepta
+ * aunque ya haya pasado.
  * @returns El formulario vacío; la fecha de revisión queda deshabilitada.
  */
-export const crearFormularioProducto = (validarId: AsyncValidatorFn) => {
+export const crearFormularioProducto = (
+  validarId: AsyncValidatorFn,
+  fechaGuardada: () => string | null = () => null,
+) => {
   const id = campo(...longitud(LIMITES.id), sinEspacios);
   id.addAsyncValidators(validarId);
 
@@ -33,7 +38,7 @@ export const crearFormularioProducto = (validarId: AsyncValidatorFn) => {
     nombre: campo(...longitud(LIMITES.nombre)),
     descripcion: campo(...longitud(LIMITES.descripcion)),
     logo: campo(Validators.maxLength(LIMITES.logo.maximo), logoValido),
-    fechaLiberacion: campo(fechaDesdeHoy),
+    fechaLiberacion: campo(fechaDesdeHoy(fechaGuardada)),
     fechaRevision: new FormControl({ value: '', disabled: true }, { nonNullable: true }),
   });
 };

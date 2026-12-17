@@ -53,7 +53,9 @@ export class FormularioProductoComponent {
   /**
    * Formulario del producto.
    */
-  protected readonly formulario = crearFormularioProducto(idUnico(this.iProductoInteractor));
+  protected readonly formulario = crearFormularioProducto(idUnico(this.iProductoInteractor), () =>
+    this.producto.hasValue() ? this.producto.value().fechaLiberacion : null,
+  );
   /**
    * Campos, en el orden en que se muestran.
    */

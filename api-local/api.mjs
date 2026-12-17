@@ -150,12 +150,15 @@ export const crearApi = ({
       return responder(400, 'Invalid JSON');
     }
 
-    const { producto, errores } = validarProducto(cuerpo, hoy());
+    const guardado =
+      esActualizacion && typeof cuerpo?.id === 'string' ? await almacen.obtener(cuerpo.id) : null;
+    const { producto, errores } = validarProducto(cuerpo, hoy(), guardado?.date_release);
     if (errores) return responder(206, errores);
 
-    const existe = await almacen.existe(producto.id);
-    if (esActualizacion && !existe) return responder(401, 'You must be the owner');
-    if (!esActualizacion && existe) return responder(400, 'Duplicated id');
+    if (esActualizacion && !guardado) return responder(401, 'You must be the owner');
+    if (!esActualizacion && (await almacen.existe(producto.id))) {
+      return responder(400, 'Duplicated id');
+    }
     if (!esActualizacion && (await almacen.contar()) >= maximoProductos) {
       return responder(400, 'Product limit reached');
     }

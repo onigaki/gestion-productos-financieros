@@ -21,6 +21,10 @@ export const crearAlmacenMemoria = (crearIniciales) => {
     async listar() {
       return [...productos.values()];
     },
+    /** Devuelve un producto, o `null` si no existe. */
+    async obtener(id) {
+      return productos.get(id) ?? null;
+    },
     /** Indica si existe un producto con ese identificador. */
     async existe(id) {
       return productos.has(id);
