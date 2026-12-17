@@ -107,10 +107,10 @@ td.vacio {
 
   tr {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: 2.75rem repeat(2, minmax(0, 1fr)) 2.75rem;
     align-items: center;
-    gap: 0.25rem 0.75rem;
-    padding: 0.75rem 0;
+    gap: 0 0.75rem;
+    padding: 1rem 0;
     border-bottom: 1px solid var(--color-borde);
   }
 
@@ -130,37 +130,47 @@ td.vacio {
   }
 
   .celda-nombre {
-    grid-column: 2;
+    grid-column: 2 / 4;
     grid-row: 1;
+    font-size: 1rem;
     font-weight: 700;
     overflow-wrap: anywhere;
   }
 
   .celda-acciones {
-    grid-column: 3;
+    grid-column: 4;
     grid-row: 1;
-  }
-
-  .celda-descripcion,
-  .celda-fecha {
-    display: flex;
-    grid-column: 1 / -1;
-    justify-content: space-between;
-    gap: 1rem;
-    color: var(--color-secundario);
     text-align: right;
-
-    &::before {
-      flex: none;
-      content: attr(data-etiqueta);
-      color: var(--color-texto);
-      font-weight: 700;
-      text-align: left;
-    }
   }
 
   .celda-descripcion {
-    margin-top: 0.5rem;
+    grid-column: 1 / -1;
+    margin: 0.5rem 0 0.75rem;
+    color: var(--color-secundario);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .celda-fecha {
+    font-size: 0.9375rem;
+    font-weight: 700;
+
+    &::before {
+      display: block;
+      margin-bottom: 0.15rem;
+      content: attr(data-etiqueta);
+      color: var(--color-secundario);
+      font-size: 0.75rem;
+      font-weight: 400;
+    }
+  }
+
+  .celda-fecha:nth-of-type(4) {
+    grid-column: 1 / 3;
+  }
+
+  .celda-fecha:nth-of-type(5) {
+    grid-column: 3 / -1;
   }
 
   .precarga {
@@ -179,5 +189,23 @@ td.vacio {
 
   .vacio {
     grid-column: 1 / -1;
+  }
+}
+
+// Las filas entran desde el lado hacia el que se avanzó; `--sentido` lo define quien usa la tabla.
+tbody tr:not(.precarga) {
+  animation: entrada 0.25s ease-out;
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--sentido, 1) * 1.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  tbody tr:not(.precarga) {
+    animation: none;
   }
 }

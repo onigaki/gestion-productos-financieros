@@ -57,13 +57,13 @@ describe('ListaProductosComponent', () => {
     expect(elemento.querySelectorAll('.precarga')).toHaveLength(5);
   });
 
-  it('muestra cinco productos con sus fechas y la cantidad de resultados', async () => {
+  it('muestra cinco productos con sus fechas y el total de resultados', async () => {
     const { fixture, elemento, filas } = montar();
     await fixture.whenStable();
 
     expect(filas()).toHaveLength(5);
     expect(filas()[0].textContent).toContain('01/01/2027');
-    expect(elemento.querySelector('.pie')?.textContent).toContain('5 productos.resultados');
+    expect(elemento.querySelector('.contador')?.textContent).toContain('12 productos.resultados');
   });
 
   it('cambia la cantidad de registros', async () => {
@@ -92,6 +92,80 @@ describe('ListaProductosComponent', () => {
 
     expect(filas()).toHaveLength(cantidad);
     expect(filas()[0].textContent).toContain(esperado);
+  });
+
+  describe('al paginar', () => {
+    const toque = (tipo: string, x: number) =>
+      Object.assign(new Event(tipo), { changedTouches: [{ clientX: x }] });
+
+    it('muestra el paginador solo si no caben todos los registros', async () => {
+      const { fixture, elemento } = montar();
+      await fixture.whenStable();
+
+      expect(elemento.querySelector('app-paginador')).not.toBeNull();
+
+      const selector = elemento.querySelector('select') as HTMLSelectElement;
+      selector.value = '20';
+      selector.dispatchEvent(new Event('change'));
+      await fixture.whenStable();
+
+      expect(elemento.querySelector('app-paginador')).toBeNull();
+    });
+
+    it('avanza con la flecha y vuelve a la primera página al buscar', async () => {
+      const { fixture, elemento, filas } = montar();
+      await fixture.whenStable();
+
+      elemento.querySelectorAll<HTMLButtonElement>('.flecha')[1].click();
+      await fixture.whenStable();
+
+      expect(filas()).toHaveLength(5);
+      expect(filas()[0].textContent).toContain('Producto 6');
+
+      const buscador = elemento.querySelector('input') as HTMLInputElement;
+      buscador.value = 'producto';
+      buscador.dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+
+      expect(filas()[0].textContent).toContain('Producto 2');
+    });
+
+    it('cambia de página al deslizar el dedo y no sale de los límites', async () => {
+      const { fixture, elemento, filas } = montar();
+      await fixture.whenStable();
+      const tabla = elemento.querySelector('app-tabla-productos')!;
+      const deslizar = async (desde: number, hasta: number) => {
+        tabla.dispatchEvent(toque('touchstart', desde));
+        tabla.dispatchEvent(toque('touchend', hasta));
+        await fixture.whenStable();
+      };
+
+      await deslizar(300, 100);
+      expect(filas()[0].textContent).toContain('Producto 6');
+
+      await deslizar(100, 300);
+      await deslizar(100, 300);
+      expect(filas()[0].textContent).toContain('Tarjeta de crédito');
+
+      await deslizar(300, 280);
+      expect(filas()[0].textContent).toContain('Tarjeta de crédito');
+    });
+
+    it('si se elimina el último producto de la última página, muestra la anterior', async () => {
+      obtenerProductos.mockReturnValue(of(productos.slice(0, 6)));
+      const { fixture, elemento, filas } = montar();
+      await fixture.whenStable();
+      elemento.querySelectorAll<HTMLButtonElement>('.flecha')[1].click();
+      await fixture.whenStable();
+
+      elemento.querySelector<HTMLButtonElement>('.opcion--eliminar')?.click();
+      await fixture.whenStable();
+      elemento.querySelector<HTMLButtonElement>('dialog .boton--primario')?.click();
+      await fixture.whenStable();
+
+      expect(filas()).toHaveLength(5);
+      expect(elemento.querySelector('app-paginador')).toBeNull();
+    });
   });
 
   it('abre la edición desde el menú de la fila', async () => {

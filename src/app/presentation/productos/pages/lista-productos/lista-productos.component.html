@@ -25,6 +25,9 @@
     </div>
   } @else {
     <app-tabla-productos
+      [style.--sentido]="sentido()"
+      (touchstart)="empezarDeslizamiento($event)"
+      (touchend)="terminarDeslizamiento($event)"
       [productos]="visibles()"
       [cargando]="productos.isLoading()"
       [filasPrecarga]="cantidad()"
@@ -33,12 +36,22 @@
     />
 
     <footer class="pie">
-      <span aria-live="polite">
-        {{ visibles().length }} {{ 'productos.resultados' | translate }}
+      <span class="contador" aria-live="polite">
+        {{ filtrados().length }} {{ 'productos.resultados' | translate }}
       </span>
+
+      @if (totalPaginas() > 1) {
+        <app-paginador
+          class="paginas"
+          [pagina]="pagina()"
+          [totalPaginas]="totalPaginas()"
+          (cambiar)="irAPagina($event)"
+        />
+      }
+
       <select
         #selector
-        class="selector"
+        class="selector cantidad"
         [attr.aria-label]="'productos.porPagina' | translate"
         (change)="cantidad.set(+selector.value)"
       >

@@ -1,0 +1,45 @@
+<nav class="paginador" [attr.aria-label]="'paginacion.titulo' | translate">
+  <button
+    type="button"
+    class="flecha"
+    [disabled]="pagina() === 0"
+    [attr.aria-label]="'paginacion.anterior' | translate"
+    (click)="cambiar.emit(pagina() - 1)"
+  >
+    <span aria-hidden="true">&#8249;</span>
+  </button>
+
+  @if (totalPaginas() <= maximoPuntos) {
+    <ol class="puntos">
+      @for (numero of paginas(); track numero) {
+        <li>
+          <button
+            type="button"
+            class="punto"
+            [attr.aria-current]="numero === pagina() ? 'page' : null"
+            [attr.aria-label]="'paginacion.pagina' | translate: { numero: numero + 1 }"
+            (click)="cambiar.emit(numero)"
+          ></button>
+        </li>
+      }
+    </ol>
+  }
+
+  <span class="solo-lectores" aria-live="polite">
+    {{ 'paginacion.posicion' | translate: { actual: pagina() + 1, total: totalPaginas() } }}
+  </span>
+
+  @if (totalPaginas() > maximoPuntos) {
+    <span class="posicion" aria-hidden="true">{{ pagina() + 1 }} / {{ totalPaginas() }}</span>
+  }
+
+  <button
+    type="button"
+    class="flecha"
+    [disabled]="pagina() === totalPaginas() - 1"
+    [attr.aria-label]="'paginacion.siguiente' | translate"
+    (click)="cambiar.emit(pagina() + 1)"
+  >
+    <span aria-hidden="true">&#8250;</span>
+  </button>
+</nav>

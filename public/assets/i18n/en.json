@@ -74,5 +74,12 @@
   },
   "eliminacion": {
     "mensaje": "Are you sure you want to delete the product {{nombre}}?"
+  },
+  "paginacion": {
+    "titulo": "Pagination",
+    "anterior": "Previous page",
+    "siguiente": "Next page",
+    "pagina": "Go to page {{numero}}",
+    "posicion": "Page {{actual}} of {{total}}"
   }
 }
