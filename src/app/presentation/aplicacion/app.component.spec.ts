@@ -53,4 +53,19 @@ describe('AppComponent', () => {
     expect(arnes.routeNativeElement?.textContent).toContain(encabezado);
     expect(TestBed.inject(Title).getTitle()).toBe(encabezado);
   });
+
+  it.each([
+    ['/', true],
+    ['/?pagina=2', true],
+    ['/productos/nuevo', false],
+    ['/productos/trj-crd/editar', false],
+    ['/no-existe', true],
+  ])('en la ruta %s el selector de idioma visible es %s', async (url, visible) => {
+    const arnes = await RouterTestingHarness.create();
+    const fixture = TestBed.createComponent(AppComponent);
+    await arnes.navigateByUrl(url);
+    await fixture.whenStable();
+
+    expect(!!fixture.nativeElement.querySelector('.cabecera__idiomas')).toBe(visible);
+  });
 });

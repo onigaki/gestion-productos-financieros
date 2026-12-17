@@ -1,9 +1,14 @@
 import { DOCUMENT, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { filter, map } from 'rxjs';
 
 /**
  * Cabecera con la marca y el selector de idioma.
+ *
+ * @remarks
+ * El selector de idioma solo aparece en el listado, para no cambiar de idioma a mitad de un formulario.
  */
 @Component({
   selector: 'app-cabecera',
@@ -18,17 +23,23 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
           height="40"
         />
       </a>
-      <div class="cabecera__idiomas" role="group" [attr.aria-label]="'cabecera.idioma' | translate">
-        @for (idioma of idiomas; track idioma) {
-          <button
-            type="button"
-            [attr.aria-pressed]="idioma === actual()"
-            (click)="cambiarIdioma(idioma)"
-          >
-            {{ idioma.toUpperCase() }}
-          </button>
-        }
-      </div>
+      @if (enInicio()) {
+        <div
+          class="cabecera__idiomas"
+          role="group"
+          [attr.aria-label]="'cabecera.idioma' | translate"
+        >
+          @for (idioma of idiomas; track idioma) {
+            <button
+              type="button"
+              [attr.aria-pressed]="idioma === actual()"
+              (click)="cambiarIdioma(idioma)"
+            >
+              {{ idioma.toUpperCase() }}
+            </button>
+          }
+        </div>
+      }
     </header>
   `,
   styles: `
@@ -42,10 +53,17 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
       padding: 1rem;
       background: var(--color-superficie);
       box-shadow: var(--sombra-sm);
+    }
 
-      // En móvil no hay espacio para centrar la marca: va a la izquierda.
+    // En móvil no hay espacio para centrar la marca junto al selector: va a la izquierda.
+    .cabecera:has(.cabecera__idiomas) {
       @include responsive.movil {
         grid-template-columns: 1fr auto;
+
+        .cabecera__marca {
+          grid-column: 1;
+          justify-self: start;
+        }
       }
     }
 
@@ -53,11 +71,6 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
       display: flex;
       grid-column: 2;
       border-radius: var(--radio-sm);
-
-      @include responsive.movil {
-        grid-column: 1;
-        justify-self: start;
-      }
     }
 
     // Selector segmentado: la opción activa se ve como una píldora elevada.
@@ -99,6 +112,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 export class CabeceraComponent {
   private readonly traductor = inject(TranslateService);
   private readonly documento = inject(DOCUMENT);
+  private readonly router = inject(Router);
 
   /**
    * Idiomas disponibles.
@@ -108,6 +122,16 @@ export class CabeceraComponent {
    * Idioma seleccionado.
    */
   protected readonly actual = signal<string>('es');
+  /**
+   * Indica si se muestra el listado, la única pantalla donde se puede cambiar de idioma.
+   */
+  protected readonly enInicio = toSignal(
+    this.router.events.pipe(
+      filter((evento) => evento instanceof NavigationEnd),
+      map(({ urlAfterRedirects }) => this.esInicio(urlAfterRedirects)),
+    ),
+    { initialValue: this.esInicio(this.router.url) },
+  );
 
   /**
    * Cambia el idioma de la aplicación y lo indica en la página para los lectores de pantalla.
@@ -118,5 +142,15 @@ export class CabeceraComponent {
     this.traductor.use(idioma);
     this.actual.set(idioma);
     this.documento.documentElement.lang = idioma;
+  }
+
+  /**
+   * Comprueba si una dirección corresponde al listado, sin tener en cuenta sus parámetros.
+   *
+   * @param url - Dirección de la aplicación.
+   * @returns `true` si es la pantalla de inicio.
+   */
+  private esInicio(url: string): boolean {
+    return !this.router.parseUrl(url).root.hasChildren();
   }
 }
