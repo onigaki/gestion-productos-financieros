@@ -1,3 +1,5 @@
+import { DatosProducto } from '../../interfaces';
+
 /**
  * Producto que usa la aplicación.
  */
@@ -30,14 +32,7 @@ export class ProductoModel {
   /**
    * @param data - Valores iniciales del producto.
    */
-  public constructor(data: {
-    id: string;
-    nombre: string;
-    descripcion: string;
-    logo: string;
-    fechaLiberacion: string;
-    fechaRevision: string;
-  }) {
+  public constructor(data: DatosProducto) {
     this.id = data.id;
     this.nombre = data.nombre;
     this.descripcion = data.descripcion;
