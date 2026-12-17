@@ -2,7 +2,7 @@
 
 Aplicación web en Angular para administrar un catálogo de productos financieros: listar, buscar, crear, editar y eliminar. Funciona en móvil, tablet y escritorio, y está disponible en español e inglés.
 
-Incluye una API local que reproduce el contrato de la API del reto, para trabajar sin depender de un servicio externo.
+Consume el backend oficial del reto ([repo-interview](#backend-oficial)) e incluye una API local con el mismo contrato y 100 productos de ejemplo, para trabajar sin depender de él.
 
 **Demostración:** [onigaki.co/productos-financieros](https://onigaki.co/productos-financieros/)
 
@@ -40,13 +40,31 @@ npm run api-local   # API local en http://localhost:3002
 npm start           # aplicación en http://localhost:4200
 ```
 
-Los dos últimos comandos se ejecutan en terminales separadas. Para usar la API remota en lugar de la local se ejecuta `npm run start:remote`.
+Los dos últimos comandos se ejecutan en terminales separadas. La aplicación envía las peticiones de `/bp` al puerto 3002, donde puede correr la API local o el backend oficial.
 
-> Durante el desarrollo la API remota respondió `503`, por lo que las pruebas manuales se hicieron contra la API local.
+### Backend oficial
+
+El backend entregado con el reto (`repo-interview`) se ejecuta en su propia carpeta, en lugar de `npm run api-local`:
+
+```bash
+npm install
+npm run start:dev   # http://localhost:3002
+```
+
+Empieza sin productos y los guarda en memoria. No permite peticiones desde otro origen (CORS), por eso la aplicación lo consume a través del proxy de `npm start`.
+
+| Operación    | Ruta                                                 | Respuesta           |
+| ------------ | ---------------------------------------------------- | ------------------- |
+| Listar       | `GET /bp/products`                                   | `{ data: [...] }`   |
+| Verificar ID | `GET /bp/products/verification/:id`                  | `true` o `false`    |
+| Crear        | `POST /bp/products`                                  | `{ message, data }` |
+| Editar       | `PUT /bp/products/:id`                               | `{ message, data }` |
+| Eliminar     | `DELETE /bp/products/:id`                            | `{ message }`       |
+| Errores      | `400` datos inválidos o ID repetido, `404` no existe | `{ name, message }` |
 
 ### API local
 
-Carga 100 productos ficticios y los guarda en memoria, así que vuelven a su estado inicial al reiniciarla. Las fechas de liberación se calculan desde el día en que arranca. Solo escucha en el propio equipo (`127.0.0.1`).
+Reproduce el contrato del backend oficial y agrega validación y medidas de seguridad. Carga 100 productos ficticios y los guarda en memoria, así que vuelven a su estado inicial al reiniciarla. Las fechas de liberación se calculan desde el día en que arranca. Solo escucha en el propio equipo (`127.0.0.1`).
 
 Su configuración es opcional y se toma de un archivo `.env`, que no se versiona. La plantilla [`.env.example`](.env.example) describe cada variable:
 
@@ -58,8 +76,7 @@ cp .env.example .env
 
 | Comando                 | Descripción                                |
 | ----------------------- | ------------------------------------------ |
-| `npm start`             | Servidor de desarrollo con la API local    |
-| `npm run start:remote`  | Servidor de desarrollo con la API remota   |
+| `npm start`             | Servidor de desarrollo                     |
 | `npm run api-local`     | API local                                  |
 | `npm run build`         | Versión de producción en `dist/`           |
 | `npm test`              | Pruebas unitarias de la aplicación         |
@@ -148,7 +165,7 @@ Se respeta la preferencia de movimiento reducido del sistema.
 
 ## Seguridad
 
-La aplicación no tiene inicio de sesión, así que cualquiera puede consultar y modificar los productos. Por eso la protección está en el servidor, que no depende de lo que haga el navegador.
+La aplicación no tiene inicio de sesión, así que cualquiera puede consultar y modificar los productos. Por eso la protección está en el servidor, que no depende de lo que haga el navegador. Estas medidas son de la API local, que también atiende la demostración; el backend oficial solo valida los datos al crear.
 
 | Medida                                                                         | Dónde     |
 | ------------------------------------------------------------------------------ | --------- |
@@ -161,7 +178,7 @@ La aplicación no tiene inicio de sesión, así que cualquiera puede consultar y
 | Cabeceras de seguridad (`nosniff`, `no-store`, CSP restrictiva)                | API       |
 | Sin HTML dinámico, almacenamiento local ni secretos en el código publicado     | App       |
 
-El encabezado `authorId` es parte del contrato, no un secreto: viaja en el código del navegador.
+La aplicación envía el encabezado `authorId` que pide el enunciado; el backend oficial lo ignora. No es un secreto: viaja en el código del navegador.
 
 La única contraseña es la de administración (`API_CLAVE_ADMIN`). La aplicación no la usa; solo sirve para restaurar los productos iniciales y, si no se define, la administración queda desactivada.
 
