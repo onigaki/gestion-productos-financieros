@@ -3,11 +3,11 @@
  */
 export const ENDPOINTS = {
   /**
-   * Listado, alta, edición y eliminación de productos.
+   * Listado y alta de productos; edición y eliminación con el identificador al final.
    */
   productos: '/products',
   /**
-   * Comprobación de si un identificador ya existe.
+   * Comprobación de si un identificador ya existe, con el identificador al final.
    */
   verificacionProducto: '/products/verification',
 } as const;

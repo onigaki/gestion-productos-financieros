@@ -63,7 +63,6 @@
   "errores": {
     "sinConexion": "Cannot reach the server.",
     "datosInvalidos": "The submitted data is incomplete or invalid.",
-    "solicitudInvalida": "The request is not valid.",
     "sinPermisos": "You do not have permission over this product.",
     "noEncontrado": "The product does not exist.",
     "inesperado": "An unexpected error occurred. Please try again.",

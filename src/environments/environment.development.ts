@@ -11,7 +11,7 @@ export const environment = {
    */
   apiUrl: '/bp',
   /**
-   * Autor que exige el contrato de la API; no es un secreto.
+   * Autor que pide el enunciado del reto; el backend oficial lo ignora y no es un secreto.
    */
   authorId: '1001',
 };

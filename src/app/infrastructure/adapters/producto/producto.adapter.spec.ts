@@ -29,32 +29,39 @@ describe('ProductoAdapter', () => {
 
   afterEach(() => http.verify());
 
-  it('lista los productos enviando authorId', async () => {
+  it('lista los productos que llegan en data, enviando authorId', async () => {
     const resultado = firstValueFrom(adapter.obtenerProductos());
     const llamada = http.expectOne('/bp/products');
-    llamada.flush([entity]);
+    llamada.flush({ data: [entity] });
 
     expect(llamada.request.headers.get('authorId')).toBe('1001');
     await expect(resultado).resolves.toEqual([entity]);
   });
 
-  it.each([
-    ['crearProducto', 'POST'],
-    ['actualizarProducto', 'PUT'],
-  ] as const)('%s envía el producto', async (action, method) => {
-    const resultado = firstValueFrom(adapter[action]({ body: entity }));
+  it('crea el producto', async () => {
+    const resultado = firstValueFrom(adapter.crearProducto({ body: entity }));
     const llamada = http.expectOne('/bp/products');
-    llamada.flush({});
+    llamada.flush({ message: 'Product added successfully', data: entity });
 
-    expect(llamada.request.method).toBe(method);
+    expect(llamada.request.method).toBe('POST');
     expect(llamada.request.body).toEqual(entity);
     await expect(resultado).resolves.toBeUndefined();
   });
 
-  it('elimina por id', async () => {
-    const resultado = firstValueFrom(adapter.eliminarProducto('trj-crd'));
-    const llamada = http.expectOne('/bp/products?id=trj-crd');
-    llamada.flush('Product successfully removed');
+  it('actualiza el producto con su id en la ruta', async () => {
+    const resultado = firstValueFrom(adapter.actualizarProducto({ body: entity }));
+    const llamada = http.expectOne('/bp/products/trj-crd');
+    llamada.flush({ message: 'Product updated successfully', data: entity });
+
+    expect(llamada.request.method).toBe('PUT');
+    expect(llamada.request.body).toEqual(entity);
+    await expect(resultado).resolves.toBeUndefined();
+  });
+
+  it('elimina por id, codificado en la ruta', async () => {
+    const resultado = firstValueFrom(adapter.eliminarProducto('a/b'));
+    const llamada = http.expectOne('/bp/products/a%2Fb');
+    llamada.flush({ message: 'Product removed successfully' });
 
     expect(llamada.request.method).toBe('DELETE');
     await expect(resultado).resolves.toBeUndefined();
@@ -62,13 +69,13 @@ describe('ProductoAdapter', () => {
 
   it('verifica si un id existe', async () => {
     const resultado = firstValueFrom(adapter.verificarProducto('trj-crd'));
-    http.expectOne('/bp/products/verification?id=trj-crd').flush(true);
+    http.expectOne('/bp/products/verification/trj-crd').flush(true);
 
     await expect(resultado).resolves.toBe(true);
   });
 
   it.each([
-    [206, 'errores.datosInvalidos'],
+    [400, 'errores.datosInvalidos'],
     [403, 'errores.accesoDenegado'],
     [404, 'errores.noEncontrado'],
     [429, 'errores.demasiadasSolicitudes'],

@@ -7,7 +7,6 @@
 export const MENSAJES_ERROR = {
   sinConexion: 'errores.sinConexion',
   datosInvalidos: 'errores.datosInvalidos',
-  solicitudInvalida: 'errores.solicitudInvalida',
   sinPermisos: 'errores.sinPermisos',
   accesoDenegado: 'errores.accesoDenegado',
   demasiadasSolicitudes: 'errores.demasiadasSolicitudes',

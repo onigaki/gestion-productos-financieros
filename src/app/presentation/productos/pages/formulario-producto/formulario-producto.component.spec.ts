@@ -147,7 +147,7 @@ describe('FormularioProductoComponent', () => {
   });
 
   it.each([
-    [new ExcepcionClienteError(400, 'errores.solicitudInvalida'), 'errores.solicitudInvalida'],
+    [new ExcepcionClienteError(400, 'errores.datosInvalidos'), 'errores.datosInvalidos'],
     [new Error(), 'errores.inesperado'],
   ])('muestra el error al guardar', async (fallo, clave) => {
     interactor.crearProducto.mockReturnValue(throwError(() => fallo));

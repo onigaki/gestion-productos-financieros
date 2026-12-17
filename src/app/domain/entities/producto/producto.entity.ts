@@ -22,11 +22,11 @@ export interface ProductoEntity {
    */
   logo: string;
   /**
-   * Fecha de liberación, con formato `YYYY-MM-DD`.
+   * Fecha de liberación en ISO 8601; la aplicación la envía como `YYYY-MM-DD`.
    */
   date_release: string;
   /**
-   * Fecha de revisión, con formato `YYYY-MM-DD`.
+   * Fecha de revisión en ISO 8601; la aplicación la envía como `YYYY-MM-DD`.
    */
   date_revision: string;
 }

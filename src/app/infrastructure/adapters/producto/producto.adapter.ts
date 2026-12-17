@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 
 import { IProductoAdapter } from '@application/adapters/contracts';
-import { ENDPOINTS, ProductoEntity, ProductoRequestEntity } from '@domain';
+import { ENDPOINTS, ListaProductosEntity, ProductoEntity, ProductoRequestEntity } from '@domain';
 
 import { environment } from '../../../../environments/environment';
 
@@ -19,10 +19,21 @@ export class ProductoAdapter implements IProductoAdapter {
   private readonly url = `${environment.apiUrl}${ENDPOINTS.productos}`;
 
   /**
+   * Dirección de un recurso seguida del identificador, codificado para usarlo en la ruta.
+   *
+   * @param base - Dirección del recurso.
+   * @param id - Identificador del producto.
+   * @returns La dirección completa.
+   */
+  private conId(base: string, id: string): string {
+    return `${base}/${encodeURIComponent(id)}`;
+  }
+
+  /**
    * {@inheritDoc IProductoAdapter.obtenerProductos}
    */
   public obtenerProductos(): Observable<ProductoEntity[]> {
-    return this.http.get<ProductoEntity[]>(this.url);
+    return this.http.get<ListaProductosEntity>(this.url).pipe(map(({ data }) => data));
   }
 
   /**
@@ -36,19 +47,16 @@ export class ProductoAdapter implements IProductoAdapter {
    * {@inheritDoc IProductoAdapter.actualizarProducto}
    */
   public actualizarProducto(parametros: ProductoRequestEntity): Observable<void> {
-    return this.http.put(this.url, parametros.body).pipe(map(() => undefined));
+    return this.http
+      .put(this.conId(this.url, parametros.body.id), parametros.body)
+      .pipe(map(() => undefined));
   }
 
   /**
-   * Elimina un producto. El servicio responde texto plano, no JSON.
-   *
-   * @param id - Identificador del producto.
-   * @returns Se completa al eliminarlo.
+   * {@inheritDoc IProductoAdapter.eliminarProducto}
    */
   public eliminarProducto(id: string): Observable<void> {
-    return this.http
-      .delete(this.url, { params: { id }, responseType: 'text' })
-      .pipe(map(() => undefined));
+    return this.http.delete(this.conId(this.url, id)).pipe(map(() => undefined));
   }
 
   /**
@@ -56,6 +64,6 @@ export class ProductoAdapter implements IProductoAdapter {
    */
   public verificarProducto(id: string): Observable<boolean> {
     const url = `${environment.apiUrl}${ENDPOINTS.verificacionProducto}`;
-    return this.http.get<boolean>(url, { params: { id } });
+    return this.http.get<boolean>(this.conId(url, id));
   }
 }
