@@ -59,7 +59,9 @@
     "sinPermisos": "You do not have permission over this product.",
     "noEncontrado": "The product does not exist.",
     "inesperado": "An unexpected error occurred. Please try again.",
-    "parametroRequerido": "Some information is missing to complete the operation."
+    "parametroRequerido": "Some information is missing to complete the operation.",
+    "demasiadasSolicitudes": "Too many requests. Wait a moment and try again.",
+    "accesoDenegado": "The server rejected the request."
   },
   "validaciones": {
     "requerido": "This field is required!",
@@ -67,7 +69,8 @@
     "minimo": "At least {{requiredLength}} characters.",
     "maximo": "At most {{requiredLength}} characters.",
     "fechaPasada": "The date must be today or later.",
-    "verificacionFallida": "The ID could not be verified."
+    "verificacionFallida": "The ID could not be verified.",
+    "logoInvalido": "Invalid address!"
   },
   "dialogo": {
     "cancelar": "Cancel",

@@ -9,6 +9,8 @@ export const MENSAJES_ERROR = {
   datosInvalidos: 'errores.datosInvalidos',
   solicitudInvalida: 'errores.solicitudInvalida',
   sinPermisos: 'errores.sinPermisos',
+  accesoDenegado: 'errores.accesoDenegado',
+  demasiadasSolicitudes: 'errores.demasiadasSolicitudes',
   noEncontrado: 'errores.noEncontrado',
   parametroRequerido: 'errores.parametroRequerido',
   inesperado: 'errores.inesperado',

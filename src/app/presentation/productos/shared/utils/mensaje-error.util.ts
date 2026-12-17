@@ -23,6 +23,8 @@ const CLAVES: Readonly<Record<string, string>> = {
   maxlength: 'validaciones.maximo',
   fechaPasada: 'validaciones.fechaPasada',
   idExistente: 'validaciones.idNoValido',
+  sinEspacios: 'validaciones.idNoValido',
+  logoInvalido: 'validaciones.logoInvalido',
   verificacionFallida: 'validaciones.verificacionFallida',
 };
 

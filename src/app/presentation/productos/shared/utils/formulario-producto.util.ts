@@ -2,7 +2,7 @@ import { AsyncValidatorFn, FormControl, FormGroup, Validators } from '@angular/f
 
 import { LIMITES } from '@domain';
 
-import { fechaDesdeHoy, textoRequerido } from '../validators';
+import { fechaDesdeHoy, logoValido, sinEspacios, textoRequerido } from '../validators';
 
 /**
  * Crea un campo de texto obligatorio.
@@ -25,14 +25,14 @@ const longitud = ({ minimo, maximo }: { minimo: number; maximo: number }) => [
  * @returns El formulario vacío; la fecha de revisión queda deshabilitada.
  */
 export const crearFormularioProducto = (validarId: AsyncValidatorFn) => {
-  const id = campo(...longitud(LIMITES.id));
+  const id = campo(...longitud(LIMITES.id), sinEspacios);
   id.addAsyncValidators(validarId);
 
   return new FormGroup({
     id,
     nombre: campo(...longitud(LIMITES.nombre)),
     descripcion: campo(...longitud(LIMITES.descripcion)),
-    logo: campo(),
+    logo: campo(logoValido),
     fechaLiberacion: campo(fechaDesdeHoy),
     fechaRevision: new FormControl({ value: '', disabled: true }, { nonNullable: true }),
   });

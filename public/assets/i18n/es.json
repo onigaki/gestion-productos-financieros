@@ -59,7 +59,9 @@
     "sinPermisos": "No tiene permisos sobre este producto.",
     "noEncontrado": "El producto no existe.",
     "inesperado": "Ocurrió un error inesperado. Intente nuevamente.",
-    "parametroRequerido": "Falta información para completar la operación."
+    "parametroRequerido": "Falta información para completar la operación.",
+    "demasiadasSolicitudes": "Demasiadas solicitudes. Espere un momento e intente nuevamente.",
+    "accesoDenegado": "El servidor rechazó la solicitud."
   },
   "validaciones": {
     "requerido": "Este campo es requerido!",
@@ -67,7 +69,8 @@
     "minimo": "Mínimo {{requiredLength}} caracteres.",
     "maximo": "Máximo {{requiredLength}} caracteres.",
     "fechaPasada": "La fecha debe ser igual o posterior a hoy.",
-    "verificacionFallida": "No se pudo verificar el ID."
+    "verificacionFallida": "No se pudo verificar el ID.",
+    "logoInvalido": "Dirección no válida!"
   },
   "dialogo": {
     "cancelar": "Cancelar",

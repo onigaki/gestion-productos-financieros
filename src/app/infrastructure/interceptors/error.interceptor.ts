@@ -16,6 +16,8 @@ const MENSAJE_POR_ESTADO: Readonly<Record<number, string>> = {
   [HttpStatusCode.PartialContent]: MENSAJES_ERROR.datosInvalidos,
   [HttpStatusCode.BadRequest]: MENSAJES_ERROR.solicitudInvalida,
   [HttpStatusCode.Unauthorized]: MENSAJES_ERROR.sinPermisos,
+  [HttpStatusCode.Forbidden]: MENSAJES_ERROR.accesoDenegado,
+  [HttpStatusCode.TooManyRequests]: MENSAJES_ERROR.demasiadasSolicitudes,
   [HttpStatusCode.NotFound]: MENSAJES_ERROR.noEncontrado,
 };
 

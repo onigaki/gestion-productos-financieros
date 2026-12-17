@@ -14,7 +14,7 @@ const valido = {
   id: 'nuevo-1',
   nombre: 'Tarjeta nueva',
   descripcion: 'Descripción suficientemente larga',
-  logo: 'logo.svg',
+  logo: 'assets/imagenes/productos/inversion.svg',
   fechaLiberacion: hoy,
 };
 
@@ -99,7 +99,10 @@ describe('FormularioProductoComponent', () => {
     ['nombre', '     ', 'validaciones.requerido'],
     ['descripcion', 'corta', 'validaciones.minimo'],
     ['descripcion', 'a'.repeat(201), 'validaciones.maximo'],
+    ['id', 'a b', 'validaciones.idNoValido'],
     ['logo', '', 'validaciones.requerido'],
+    ['logo', 'http://ejemplo.com/logo.png', 'validaciones.logoInvalido'],
+    ['logo', 'no es una direccion', 'validaciones.logoInvalido'],
     ['fechaLiberacion', '2020-01-01', 'validaciones.fechaPasada'],
   ])('el campo %s con "%s" muestra %s', async (id, valor, clave) => {
     const { error, escribir } = await montar();

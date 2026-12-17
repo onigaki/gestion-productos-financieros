@@ -69,7 +69,9 @@ describe('ProductoAdapter', () => {
 
   it.each([
     [206, 'errores.datosInvalidos'],
+    [403, 'errores.accesoDenegado'],
     [404, 'errores.noEncontrado'],
+    [429, 'errores.demasiadasSolicitudes'],
     [500, 'errores.inesperado'],
   ])('traduce el estado %i a la clave %s', async (status, claveMensaje) => {
     const resultado = firstValueFrom(adapter.crearProducto({ body: entity }));
