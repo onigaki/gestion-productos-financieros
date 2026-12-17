@@ -8,9 +8,20 @@
   &#8942;
 </button>
 
-<div #menu class="menu" popover [id]="'menu-' + idProducto()" (beforetoggle)="ubicar(menu)">
+<div
+  #menu
+  class="menu"
+  popover
+  role="menu"
+  tabindex="-1"
+  [id]="'menu-' + idProducto()"
+  (beforetoggle)="ubicar(menu)"
+  (toggle)="alAbrir($event, menu)"
+  (keydown)="navegar($event, menu)"
+>
   <button
     type="button"
+    role="menuitem"
     class="opcion opcion--editar"
     popovertargetaction="hide"
     [attr.popovertarget]="'menu-' + idProducto()"
@@ -20,6 +31,7 @@
   </button>
   <button
     type="button"
+    role="menuitem"
     class="opcion opcion--eliminar"
     popovertargetaction="hide"
     [attr.popovertarget]="'menu-' + idProducto()"

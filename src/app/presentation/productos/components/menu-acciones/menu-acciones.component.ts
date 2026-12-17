@@ -2,11 +2,17 @@ import { Component, ElementRef, input, output, viewChild } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
+ * Separación entre el botón y el menú, en píxeles.
+ */
+const SEPARACION = 4;
+
+/**
  * Menú desplegable con las acciones de un producto.
  *
  * @remarks
- * Usa el atributo nativo `popover`, que cierra el menú con Escape o al hacer clic fuera
- * y lo dibuja por encima de la tabla sin que esta lo recorte.
+ * Usa el atributo nativo `popover`, que cierra el menú con Escape o al hacer clic fuera, devuelve
+ * el foco al botón y lo dibuja por encima de la tabla sin que esta lo recorte. Se abre a la
+ * izquierda del botón para no tapar el de la fila siguiente y se recorre con las flechas.
  */
 @Component({
   selector: 'app-menu-acciones',
@@ -31,14 +37,55 @@ export class MenuAccionesComponent {
   private readonly boton = viewChild.required<ElementRef<HTMLElement>>('boton');
 
   /**
-   * Coloca el menú debajo de su botón antes de mostrarlo.
+   * Coloca el menú a la izquierda de su botón antes de mostrarlo.
    *
    * @param menu - Elemento que se va a mostrar.
    */
   protected ubicar(menu: HTMLElement): void {
-    const { bottom, right } = this.boton().nativeElement.getBoundingClientRect();
+    const { top, left } = this.boton().nativeElement.getBoundingClientRect();
 
-    menu.style.top = `${bottom}px`;
-    menu.style.right = `${document.documentElement.clientWidth - right}px`;
+    menu.style.top = `${top}px`;
+    menu.style.right = `${document.documentElement.clientWidth - left + SEPARACION}px`;
+  }
+
+  /**
+   * Al abrirse, evita que el menú se salga por abajo y enfoca la primera opción.
+   *
+   * @param evento - Cambio de estado del menú.
+   * @param menu - Elemento del menú.
+   */
+  protected alAbrir(evento: Event, menu: HTMLElement): void {
+    if ((evento as ToggleEvent).newState !== 'open') return;
+
+    const { bottom, height } = menu.getBoundingClientRect();
+    const limite = window.innerHeight - SEPARACION;
+    if (bottom > limite) menu.style.top = `${limite - height}px`;
+
+    this.opciones(menu)[0]?.focus();
+  }
+
+  /**
+   * Mueve el foco entre las opciones con las flechas, Inicio y Fin.
+   *
+   * @param evento - Tecla pulsada.
+   * @param menu - Elemento del menú.
+   */
+  protected navegar(evento: KeyboardEvent, menu: HTMLElement): void {
+    const opciones = this.opciones(menu);
+    const actual = opciones.indexOf(document.activeElement as HTMLElement);
+    const destino: Record<string, number> = {
+      ArrowDown: (actual + 1) % opciones.length,
+      ArrowUp: (actual - 1 + opciones.length) % opciones.length,
+      Home: 0,
+      End: opciones.length - 1,
+    };
+
+    if (!(evento.key in destino)) return;
+    evento.preventDefault();
+    opciones[destino[evento.key]].focus();
+  }
+
+  private opciones(menu: HTMLElement): HTMLElement[] {
+    return [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')];
   }
 }
