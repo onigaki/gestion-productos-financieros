@@ -94,5 +94,10 @@
     "siguiente": "Next page",
     "pagina": "Go to page {{numero}}",
     "posicion": "Page {{actual}} of {{total}}"
+  },
+  "noEncontrada": {
+    "titulo": "Page not found",
+    "mensaje": "The address you are looking for does not exist or is no longer available.",
+    "volver": "Back to home"
   }
 }

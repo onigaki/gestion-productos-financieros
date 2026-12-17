@@ -94,5 +94,10 @@
     "siguiente": "Página siguiente",
     "pagina": "Ir a la página {{numero}}",
     "posicion": "Página {{actual}} de {{total}}"
+  },
+  "noEncontrada": {
+    "titulo": "Página no encontrada",
+    "mensaje": "La dirección que buscas no existe o ya no está disponible.",
+    "volver": "Volver al inicio"
   }
 }

@@ -45,7 +45,8 @@ describe('AppComponent', () => {
     ['/', 'Productos financieros'],
     ['/productos/nuevo', 'Formulario de Registro'],
     ['/productos/trj-crd/editar', 'Formulario de Edición'],
-    ['/no-existe', 'Productos financieros'],
+    ['/no-existe', 'Página no encontrada'],
+    ['/productos/a/b/c', 'Página no encontrada'],
   ])('la ruta %s muestra y titula "%s"', async (url, encabezado) => {
     const arnes = await RouterTestingHarness.create(url);
     await arnes.fixture.whenStable();
@@ -54,12 +55,21 @@ describe('AppComponent', () => {
     expect(TestBed.inject(Title).getTitle()).toBe(encabezado);
   });
 
+  it('la página no encontrada ofrece volver al inicio', async () => {
+    const arnes = await RouterTestingHarness.create('/no-existe');
+    await arnes.fixture.whenStable();
+    const enlace = arnes.routeNativeElement?.querySelector('a');
+
+    expect(enlace?.getAttribute('href')).toBe('/');
+    expect(enlace?.textContent?.trim()).toBe('Volver al inicio');
+  });
+
   it.each([
     ['/', true],
     ['/?pagina=2', true],
     ['/productos/nuevo', false],
     ['/productos/trj-crd/editar', false],
-    ['/no-existe', true],
+    ['/no-existe', false],
   ])('en la ruta %s el selector de idioma visible es %s', async (url, visible) => {
     const arnes = await RouterTestingHarness.create();
     const fixture = TestBed.createComponent(AppComponent);
