@@ -1,6 +1,6 @@
 # Gestión de productos financieros
 
-Aplicación web para administrar un catálogo de productos financieros.
+Aplicación web para administrar un catálogo de productos financieros: listar, buscar, crear, editar y eliminar. Su interfaz se adapta a móvil, tablet y escritorio, y está disponible en español e inglés.
 
 ## Requisitos
 
@@ -22,54 +22,76 @@ npm run api-local   # API simulada en http://localhost:3002
 npm start           # aplicación en http://localhost:4200
 ```
 
-La API simulada guarda los datos en memoria: se pierden al reiniciarla. Para usar la API
-remota en lugar de la simulada: `npm run start:remote`.
+La API simulada reproduce el contrato de la API real, guarda los datos en memoria (se pierden al reiniciarla) y carga 12 productos de ejemplo. Para usar la API remota en lugar de la simulada:
+
+```bash
+npm run start:remote
+```
+
+> Durante el desarrollo la API remota respondió `503`, por lo que las pruebas manuales se hicieron contra la API simulada. La aplicación muestra ese error con un mensaje y un botón para reintentar.
 
 ## Funcionalidades
 
-- Listado de productos, con filas de precarga y mensaje de error con reintento.
-- Búsqueda por nombre o descripción.
-- Selección de 5, 10 o 20 registros.
-- Alta de productos con validación de cada campo.
-- Edición de productos con el identificador bloqueado.
-- Menú de acciones por producto; los más recientes aparecen primero.
+| Código | Funcionalidad                                                                         |
+| ------ | ------------------------------------------------------------------------------------- |
+| F1     | Listado con filas de precarga (_skeleton_), mensaje de error y reintento              |
+| F2     | Búsqueda por nombre o descripción, sin distinguir mayúsculas ni acentos               |
+| F3     | Total de resultados y selección de 5, 10 o 20 registros por página, con paginador     |
+| F4     | Alta con validación de cada campo; el ID se comprueba con el servicio de verificación |
+| F5     | Edición desde el menú de acciones, con el ID bloqueado y las mismas validaciones      |
+| F6     | Eliminación desde el menú de acciones, con ventana de confirmación                    |
+
+Detalles de comportamiento:
+
+- Los productos más recientes aparecen primero.
+- La fecha de revisión se calcula automáticamente un año después de la de liberación.
+- El logo se elige entre iconos incluidos o con la dirección de una imagen propia.
+- Los errores de la API (conexión, validación, permisos, recurso no encontrado) se muestran con un mensaje visible.
 
 ## Comandos
 
-| Comando                 | Descripción                       |
-| ----------------------- | --------------------------------- |
-| `npm start`             | Inicia el servidor de desarrollo  |
-| `npm run build`         | Genera la versión de producción   |
-| `npm test`              | Ejecuta las pruebas unitarias     |
-| `npm run test:coverage` | Ejecuta las pruebas con cobertura |
-| `npm run lint`          | Revisa la calidad del código      |
-| `npm run format`        | Da formato al código              |
+| Comando                 | Descripción                                  |
+| ----------------------- | -------------------------------------------- |
+| `npm start`             | Inicia el servidor de desarrollo             |
+| `npm run start:remote`  | Inicia el servidor usando la API remota      |
+| `npm run api-local`     | Inicia la API simulada                       |
+| `npm run build`         | Genera la versión de producción              |
+| `npm test`              | Ejecuta las pruebas unitarias                |
+| `npm run test:coverage` | Ejecuta las pruebas con informe de cobertura |
+| `npm run lint`          | Revisa la calidad del código y los TSDoc     |
+| `npm run format`        | Da formato al código                         |
 
 ## Tecnologías
 
-Angular 22, TypeScript 6, SCSS, Jest, ESLint y Prettier.
+Angular 22 (componentes _standalone_, _signals_ y sin Zone.js), TypeScript 6 en modo estricto, SCSS, Jest, ESLint, Prettier y ngx-translate. La tipografía es [Inter](https://rsms.me/inter/), empaquetada con la aplicación.
+
+No se usan frameworks de estilos ni componentes prefabricados: la interfaz está construida con CSS propio y elementos nativos (`popover`, `dialog`, `select`).
 
 ## Arquitectura
 
-El código de `src/app` se organiza en capas. Cada una se documenta con TSDoc.
+El código de `src/app` se organiza en cuatro capas. Cada una se documenta con TSDoc y ESLint impide las importaciones entre capas que no estén permitidas.
+
+El recorrido de una petición es:
+
+`Componente → Interactor → UseCase → Repository → Adapter → API`
+
+La respuesta vuelve por el mismo camino. Los errores viajan por el flujo de RxJS y la presentación los traduce a un mensaje.
 
 ### Dominio (`domain/`)
 
 Define los datos y contratos del negocio. No depende de Angular ni de las demás capas.
 
-| Carpeta     | Contenido                                  |
-| ----------- | ------------------------------------------ |
-| `entities/` | Datos tal como viajan hacia y desde la API |
-| `models/`   | Datos que usa la aplicación                |
-| `requests/` | Datos que la aplicación envía              |
-| `common/`   | Contratos base y errores                   |
-| `const/`    | Rutas de la API y claves de los mensajes   |
+| Carpeta     | Contenido                                     |
+| ----------- | --------------------------------------------- |
+| `entities/` | Datos tal como viajan hacia y desde la API    |
+| `models/`   | Datos que usa la aplicación                   |
+| `requests/` | Datos que la aplicación envía                 |
+| `common/`   | Contratos base y errores                      |
+| `const/`    | Rutas de la API, límites y claves de mensajes |
 
 ### Aplicación (`application/`)
 
-Coordina las acciones sobre los productos. El recorrido de una petición es:
-
-`Interactor → UseCase → Repository → Adapter`
+Coordina las acciones sobre los productos.
 
 | Carpeta         | Contenido                                            |
 | --------------- | ---------------------------------------------------- |
@@ -91,11 +113,33 @@ Conecta la aplicación con el exterior.
 
 ### Presentación (`presentation/`)
 
-Las pantallas. Se cargan de forma diferida y los textos se traducen (español e inglés).
+Las pantallas, que se cargan de forma diferida.
 
-| Carpeta       | Contenido                                      |
-| ------------- | ---------------------------------------------- |
-| `aplicacion/` | Componente raíz, cabecera y títulos traducidos |
-| `productos/`  | Rutas y pantallas de productos                 |
+| Carpeta                 | Contenido                                                                                      |
+| ----------------------- | ---------------------------------------------------------------------------------------------- |
+| `aplicacion/`           | Componente raíz, cabecera, cambio de idioma y títulos traducidos                               |
+| `productos/pages/`      | Pantallas: listado y formulario de alta y edición                                              |
+| `productos/components/` | Componentes reutilizables: tabla, menú de acciones, paginador, selector de logo y confirmación |
+| `productos/shared/`     | Utilidades, validadores y constantes de la funcionalidad                                       |
 
-Los textos están en `public/assets/i18n`.
+## Diseño adaptable
+
+Se usa únicamente CSS nativo. Los puntos de corte están en un solo archivo, [`src/styles/_responsive.scss`](src/styles/_responsive.scss), que reutilizan todos los componentes:
+
+| Tamaño     | Ancho           | Comportamiento                                                                 |
+| ---------- | --------------- | ------------------------------------------------------------------------------ |
+| Móvil      | menos de 640 px | Filas con datos etiquetados, columna única, contador y cantidad sobre la lista |
+| Tablet     | 640 a 1023 px   | Tabla completa ajustada al ancho, sin desplazamiento horizontal                |
+| Escritorio | 1024 px o más   | Tabla completa                                                                 |
+
+En móvil la lista admite deslizar el dedo para cambiar de página. Se respeta la preferencia de movimiento reducido del sistema.
+
+## Idiomas
+
+La aplicación se traduce con ngx-translate. Los textos están en `public/assets/i18n` (`es.json` y `en.json`) y el idioma se cambia desde la cabecera. Los datos de los productos se muestran tal como los entrega la API.
+
+## Pruebas y calidad
+
+- 84 pruebas unitarias con Jest y cobertura superior al 98 % de sentencias (`npm run test:coverage`).
+- ESLint con reglas de Angular, accesibilidad de plantillas, límites entre capas y sintaxis TSDoc.
+- Prettier para el formato.
