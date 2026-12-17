@@ -1,0 +1,55 @@
+<button
+  #boton
+  type="button"
+  class="disparador"
+  [id]="idControl()"
+  [disabled]="deshabilitado()"
+  [attr.popovertarget]="idControl() + '-panel'"
+  [attr.aria-invalid]="invalido()"
+  [attr.aria-describedby]="idError()"
+  aria-haspopup="true"
+>
+  @if (valor()) {
+    <app-logo-producto [url]="valor()" [nombre]="titulo()" />
+    <span class="titulo">{{ titulo() }}</span>
+  } @else {
+    <span class="titulo titulo--vacio">{{ 'formulario.logoElegir' | translate }}</span>
+  }
+  <span class="flecha" aria-hidden="true">&#9662;</span>
+</button>
+
+<div
+  #panel
+  class="panel"
+  popover
+  [id]="idControl() + '-panel'"
+  (beforetoggle)="ubicar(panel)"
+  (toggle)="alCerrar($event)"
+>
+  <ul class="galeria">
+    @for (logo of logos; track logo.ruta) {
+      <li>
+        <button
+          type="button"
+          class="opcion"
+          [attr.aria-pressed]="logo.ruta === valor()"
+          (click)="elegir(logo.ruta, panel)"
+        >
+          <app-logo-producto [url]="logo.ruta" [nombre]="logo.clave | translate" />
+          <span>{{ logo.clave | translate }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+
+  <label class="direccion">
+    <span>{{ 'formulario.logoDireccion' | translate }}</span>
+    <input
+      type="url"
+      placeholder="https://"
+      autocomplete="off"
+      [value]="direccionExterna()"
+      (input)="escribir($event)"
+    />
+  </label>
+</div>

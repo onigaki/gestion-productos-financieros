@@ -49,8 +49,21 @@ describe('FormularioProductoComponent', () => {
     const enviar = () => elemento.querySelector('[type="submit"]') as HTMLButtonElement;
     const error = (id: string) => elemento.querySelector(`#${id}-error`)?.textContent?.trim();
 
+    const escribirLogo = (direccion: string) => {
+      const entrada = elemento.querySelector<HTMLInputElement>('app-selector-logo input')!;
+      entrada.value = direccion;
+      entrada.dispatchEvent(new Event('input'));
+      elemento
+        .querySelector('app-selector-logo .panel')!
+        .dispatchEvent(Object.assign(new Event('toggle'), { newState: 'closed' }));
+    };
+
     const escribir = async (valores: Record<string, string>) => {
       for (const [id, valor] of Object.entries(valores)) {
+        if (id === 'logo') {
+          escribirLogo(valor);
+          continue;
+        }
         campo(id).value = valor;
         campo(id).dispatchEvent(new Event('input'));
         campo(id).dispatchEvent(new Event('blur'));
@@ -138,11 +151,8 @@ describe('FormularioProductoComponent', () => {
     expect(navegar).not.toHaveBeenCalled();
   });
 
-  it('sugiere los iconos en el logo y admite una dirección de internet', async () => {
-    const { elemento, campo, enviar, escribir } = await montar();
-
-    expect(campo('logo').getAttribute('list')).toBe('logos-sugeridos');
-    expect(elemento.querySelectorAll('#logos-sugeridos option')).toHaveLength(6);
+  it('guarda el logo con la dirección de internet escrita en el selector', async () => {
+    const { enviar, escribir } = await montar();
 
     await escribir({ ...valido, logo: 'https://ejemplo.com/logo.png' });
     enviar().click();
@@ -150,15 +160,6 @@ describe('FormularioProductoComponent', () => {
     expect(interactor.crearProducto).toHaveBeenCalledWith(
       expect.objectContaining({ logo: 'https://ejemplo.com/logo.png' }),
     );
-  });
-
-  it('al elegir una sugerencia por su título escribe la ruta del icono', async () => {
-    const { elemento, campo, escribir } = await montar();
-    const opcion = elemento.querySelector<HTMLOptionElement>('#logos-sugeridos option');
-
-    await escribir({ logo: opcion?.value ?? '' });
-
-    expect(campo('logo').value).toBe('assets/imagenes/productos/tarjeta-credito.svg');
   });
 
   it('reiniciar limpia los campos y los errores', async () => {

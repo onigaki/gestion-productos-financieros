@@ -2,14 +2,14 @@ import { Component, effect, inject, input, signal, untracked } from '@angular/co
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
 
 import { IProductoInteractor } from '@application/interactors/contracts';
 import { ProductoModel } from '@domain';
 
 import { CampoFormularioComponent } from '../../components/campo-formulario';
-import { LOGOS_SUGERIDOS } from '../../shared/const';
+import { SelectorLogoComponent } from '../../components/selector-logo';
 import {
   aFechaTexto,
   claveDeError,
@@ -24,14 +24,19 @@ import { idUnico } from '../../shared/validators';
  */
 @Component({
   selector: 'app-formulario-producto',
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, CampoFormularioComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    TranslatePipe,
+    CampoFormularioComponent,
+    SelectorLogoComponent,
+  ],
   templateUrl: './formulario-producto.component.html',
   styleUrl: './formulario-producto.component.scss',
 })
 export class FormularioProductoComponent {
   private readonly iProductoInteractor = inject(IProductoInteractor);
   private readonly router = inject(Router);
-  private readonly traductor = inject(TranslateService);
 
   /**
    * Identificador tomado de la ruta; solo existe al editar.
@@ -50,20 +55,16 @@ export class FormularioProductoComponent {
    */
   protected readonly formulario = crearFormularioProducto(idUnico(this.iProductoInteractor));
   /**
-   * Campos de texto, en el orden en que se muestran.
+   * Campos, en el orden en que se muestran.
    */
   protected readonly campos = [
     { nombre: 'id', tipo: 'text' },
     { nombre: 'nombre', tipo: 'text' },
     { nombre: 'descripcion', tipo: 'text' },
-    { nombre: 'logo', tipo: 'text' },
+    { nombre: 'logo', tipo: 'logo' },
     { nombre: 'fechaLiberacion', tipo: 'date' },
     { nombre: 'fechaRevision', tipo: 'date' },
   ] as const;
-  /**
-   * Logos sugeridos en su campo; también se admite cualquier otra dirección.
-   */
-  protected readonly logos = LOGOS_SUGERIDOS;
   /**
    * Primera fecha de liberación permitida.
    */
@@ -82,13 +83,11 @@ export class FormularioProductoComponent {
   private readonly eventos = toSignal(this.formulario.events);
 
   public constructor() {
-    const { fechaLiberacion, fechaRevision, logo } = this.formulario.controls;
+    const { fechaLiberacion, fechaRevision } = this.formulario.controls;
 
     fechaLiberacion.valueChanges
       .pipe(takeUntilDestroyed())
       .subscribe((fecha) => fechaRevision.setValue(sumarUnAnio(fecha)));
-
-    logo.valueChanges.pipe(takeUntilDestroyed()).subscribe((texto) => this.completarLogo(texto));
 
     effect(() => {
       if (!this.producto.hasValue()) return;
@@ -96,17 +95,6 @@ export class FormularioProductoComponent {
       const producto = this.producto.value();
       untracked(() => this.cargar(producto));
     });
-  }
-
-  /**
-   * Si se eligió una sugerencia por su título, escribe en el campo la ruta del icono.
-   *
-   * @param texto - Contenido actual del campo de logo.
-   */
-  private completarLogo(texto: string): void {
-    const elegido = this.logos.find(({ clave }) => this.traductor.instant(clave) === texto);
-
-    if (elegido) this.formulario.controls.logo.setValue(elegido.ruta);
   }
 
   /**

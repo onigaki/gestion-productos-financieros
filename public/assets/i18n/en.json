@@ -47,6 +47,8 @@
       "prestamo": "Loan",
       "inversion": "Investment"
     },
+    "logoElegir": "Choose a logo",
+    "logoDireccion": "Or paste a web address",
     "volver": "Back to the list"
   },
   "errores": {

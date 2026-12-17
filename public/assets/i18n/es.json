@@ -47,6 +47,8 @@
       "prestamo": "Préstamo",
       "inversion": "Inversión"
     },
+    "logoElegir": "Elige un logo",
+    "logoDireccion": "O pega una dirección de internet",
     "volver": "Volver al listado"
   },
   "errores": {

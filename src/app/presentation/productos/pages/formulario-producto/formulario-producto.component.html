@@ -21,25 +21,27 @@
             [para]="campo.nombre"
             [error]="error(campo.nombre)"
           >
-            <input
-              [id]="campo.nombre"
-              [type]="campo.tipo"
-              [formControlName]="campo.nombre"
-              [attr.list]="campo.nombre === 'logo' ? 'logos-sugeridos' : null"
-              [attr.min]="campo.nombre === 'fechaLiberacion' ? hoy : null"
-              [attr.aria-invalid]="!!error(campo.nombre)"
-              [attr.aria-describedby]="error(campo.nombre) ? campo.nombre + '-error' : null"
-              autocomplete="off"
-            />
+            @if (campo.tipo === 'logo') {
+              <app-selector-logo
+                formControlName="logo"
+                [idControl]="campo.nombre"
+                [invalido]="!!error(campo.nombre)"
+                [idError]="error(campo.nombre) ? campo.nombre + '-error' : null"
+              />
+            } @else {
+              <input
+                [id]="campo.nombre"
+                [type]="campo.tipo"
+                [formControlName]="campo.nombre"
+                [attr.min]="campo.nombre === 'fechaLiberacion' ? hoy : null"
+                [attr.aria-invalid]="!!error(campo.nombre)"
+                [attr.aria-describedby]="error(campo.nombre) ? campo.nombre + '-error' : null"
+                autocomplete="off"
+              />
+            }
           </app-campo-formulario>
         }
       </div>
-
-      <datalist id="logos-sugeridos">
-        @for (logo of logos; track logo.ruta) {
-          <option [value]="logo.clave | translate"></option>
-        }
-      </datalist>
 
       @if (claveError(); as clave) {
         <p class="error" role="alert">{{ clave | translate }}</p>
