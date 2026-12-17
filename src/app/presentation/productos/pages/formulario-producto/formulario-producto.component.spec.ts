@@ -7,6 +7,7 @@ import { IProductoInteractor } from '@application/interactors/contracts';
 import { ExcepcionClienteError, ProductoModel } from '@domain';
 
 import { aFechaTexto, sumarUnAnio } from '../../shared/utils';
+import { AvisosService } from '../../../aplicacion/avisos';
 import { FormularioProductoComponent } from './formulario-producto.component';
 
 const hoy = aFechaTexto();
@@ -140,6 +141,9 @@ describe('FormularioProductoComponent', () => {
       fechaRevision: sumarUnAnio(hoy),
     });
     expect(navegar).toHaveBeenCalledWith('/');
+    expect(TestBed.inject(AvisosService).visibles()).toEqual([
+      expect.objectContaining({ clave: 'avisos.creado', parametros: { nombre: valido.nombre } }),
+    ]);
   });
 
   it.each([
@@ -155,6 +159,7 @@ describe('FormularioProductoComponent', () => {
 
     expect(elemento.querySelector('.error')?.textContent).toContain(clave);
     expect(navegar).not.toHaveBeenCalled();
+    expect(TestBed.inject(AvisosService).visibles()).toEqual([]);
   });
 
   it('guarda el logo con la dirección de internet escrita en el selector', async () => {
@@ -203,6 +208,12 @@ describe('FormularioProductoComponent', () => {
       });
       expect(interactor.crearProducto).not.toHaveBeenCalled();
       expect(navegar).toHaveBeenCalledWith('/');
+      expect(TestBed.inject(AvisosService).visibles()).toEqual([
+        expect.objectContaining({
+          clave: 'avisos.actualizado',
+          parametros: { nombre: 'Nombre cambiado' },
+        }),
+      ]);
     });
 
     it('muestra los errores de los datos guardados que ya no son válidos', async () => {

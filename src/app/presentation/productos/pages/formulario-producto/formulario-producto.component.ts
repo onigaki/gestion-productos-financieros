@@ -8,6 +8,8 @@ import { finalize } from 'rxjs';
 import { IProductoInteractor } from '@application/interactors/contracts';
 import { ProductoModel } from '@domain';
 
+import { AvisosService } from '../../../aplicacion/avisos';
+
 import { CampoFormularioComponent } from '../../components/campo-formulario';
 import { SelectorLogoComponent } from '../../components/selector-logo';
 import {
@@ -37,6 +39,7 @@ import { idUnico } from '../../shared/validators';
 export class FormularioProductoComponent {
   private readonly iProductoInteractor = inject(IProductoInteractor);
   private readonly router = inject(Router);
+  private readonly avisos = inject(AvisosService);
 
   /**
    * Identificador tomado de la ruta; solo existe al editar.
@@ -153,12 +156,16 @@ export class FormularioProductoComponent {
     this.claveError.set(null);
 
     const datos = this.formulario.getRawValue();
+    const aviso = this.id() ? 'actualizado' : 'creado';
     const guardado = this.id()
       ? this.iProductoInteractor.actualizarProducto(datos)
       : this.iProductoInteractor.crearProducto(datos);
 
     guardado.pipe(finalize(() => this.enviando.set(false))).subscribe({
-      next: () => this.router.navigateByUrl('/'),
+      next: () => {
+        this.avisos.mostrar(aviso, { nombre: datos.nombre });
+        this.router.navigateByUrl('/');
+      },
       error: (error: unknown) => this.claveError.set(claveDeError(error)),
     });
   }

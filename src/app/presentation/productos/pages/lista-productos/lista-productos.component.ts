@@ -15,6 +15,8 @@ import { finalize } from 'rxjs';
 import { IProductoInteractor } from '@application/interactors/contracts';
 import { ProductoModel } from '@domain';
 
+import { AvisosService } from '../../../aplicacion/avisos';
+
 import { DialogoConfirmacionComponent } from '../../components/dialogo-confirmacion';
 import { PaginadorComponent } from '../../components/paginador';
 import { TablaProductosComponent } from '../../components/tabla-productos';
@@ -43,6 +45,7 @@ const DESLIZAMIENTO_MINIMO = 50;
 export class ListaProductosComponent {
   private readonly iProductoInteractor = inject(IProductoInteractor);
   private readonly router = inject(Router);
+  private readonly avisos = inject(AvisosService);
   private readonly buscador = viewChild.required<ElementRef<HTMLInputElement>>('buscador');
   private inicioDeslizamiento = 0;
 
@@ -179,7 +182,7 @@ export class ListaProductosComponent {
    *
    * @param producto - Producto confirmado.
    */
-  protected eliminar({ id }: ProductoModel): void {
+  protected eliminar({ id, nombre }: ProductoModel): void {
     this.eliminando.set(true);
     this.claveErrorEliminar.set(null);
 
@@ -190,6 +193,7 @@ export class ListaProductosComponent {
         next: () => {
           this.productos.update((todos) => todos?.filter((producto) => producto.id !== id));
           this.porEliminar.set(null);
+          this.avisos.mostrar('eliminado', { nombre });
         },
         error: (error: unknown) => this.claveErrorEliminar.set(claveDeError(error)),
       });

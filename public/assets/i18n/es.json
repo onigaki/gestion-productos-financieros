@@ -101,6 +101,9 @@
     "volver": "Volver al inicio"
   },
   "avisos": {
+    "creado": "Se agregó \"{{nombre}}\" al catálogo.",
+    "actualizado": "Se guardaron los cambios de \"{{nombre}}\".",
+    "eliminado": "Se eliminó \"{{nombre}}\" del catálogo.",
     "cerrar": "Cerrar aviso"
   }
 }

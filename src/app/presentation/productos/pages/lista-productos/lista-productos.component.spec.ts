@@ -6,6 +6,7 @@ import { Observable, Subject, of, throwError } from 'rxjs';
 import { IProductoInteractor } from '@application/interactors/contracts';
 import { ExcepcionClienteError, ProductoModel } from '@domain';
 
+import { AvisosService } from '../../../aplicacion/avisos';
 import { ListaProductosComponent } from './lista-productos.component';
 
 const crear = (numero: number, nombre = `Producto ${numero}`) =>
@@ -256,6 +257,12 @@ describe('ListaProductosComponent', () => {
       expect(elemento.querySelector('dialog')).toBeNull();
       expect(filas()[0].textContent).not.toContain('Tarjeta de crédito');
       expect(obtenerProductos).toHaveBeenCalledTimes(1);
+      expect(TestBed.inject(AvisosService).visibles()).toEqual([
+        expect.objectContaining({
+          clave: 'avisos.eliminado',
+          parametros: { nombre: 'Tarjeta de crédito' },
+        }),
+      ]);
     });
 
     it('si falla mantiene el aviso y muestra el error', async () => {
