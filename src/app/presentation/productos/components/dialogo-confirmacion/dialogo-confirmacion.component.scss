@@ -4,12 +4,32 @@ dialog {
   width: min(32rem, calc(100% - 2rem));
   padding: 0;
   border: 0;
-  border-radius: 0.5rem;
+  border-radius: var(--radio-lg);
   background: var(--color-superficie);
+  box-shadow: var(--sombra-lg);
   color: var(--color-texto);
 
+  &[open] {
+    animation: aparecer 180ms ease-out;
+  }
+
   &::backdrop {
-    background: rgb(0 0 0 / 55%);
+    background: rgb(15 23 42 / 45%);
+    backdrop-filter: blur(2px);
+    animation: oscurecer 180ms ease-out;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.97);
+  }
+}
+
+@keyframes oscurecer {
+  from {
+    opacity: 0;
   }
 }
 
