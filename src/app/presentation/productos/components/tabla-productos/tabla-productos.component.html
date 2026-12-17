@@ -1,9 +1,9 @@
 <div class="desplazable">
-  <table class="tabla" [attr.aria-busy]="cargando()">
-    <thead>
-      <tr>
+  <table class="tabla" role="table" [attr.aria-busy]="cargando()">
+    <thead role="rowgroup">
+      <tr role="row">
         @for (columna of columnas; track columna.clave) {
-          <th scope="col">
+          <th scope="col" role="columnheader">
             {{ 'productos.columnas.' + columna.clave | translate }}
             @if (columna.ayuda) {
               <span
@@ -16,30 +16,50 @@
             }
           </th>
         }
-        <th scope="col">
+        <th scope="col" role="columnheader">
           <span class="solo-lectores">{{ 'productos.acciones' | translate }}</span>
         </th>
       </tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       @if (cargando()) {
         @for (fila of precarga(); track fila) {
-          <tr class="precarga">
+          <tr class="precarga" role="row">
             @for (columna of columnas; track columna.clave) {
-              <td><span class="esqueleto" [class.esqueleto--logo]="$first"></span></td>
+              <td role="cell"><span class="esqueleto" [class.esqueleto--logo]="$first"></span></td>
             }
-            <td></td>
+            <td role="cell"></td>
           </tr>
         }
       } @else {
         @for (producto of productos(); track producto.id) {
-          <tr>
-            <td><app-logo-producto [url]="producto.logo" [nombre]="producto.nombre" /></td>
-            <td>{{ producto.nombre }}</td>
-            <td>{{ producto.descripcion }}</td>
-            <td>{{ producto.fechaLiberacion | date: 'dd/MM/yyyy' }}</td>
-            <td>{{ producto.fechaRevision | date: 'dd/MM/yyyy' }}</td>
-            <td>
+          <tr role="row">
+            <td role="cell" class="celda-logo">
+              <app-logo-producto [url]="producto.logo" [nombre]="producto.nombre" />
+            </td>
+            <td role="cell" class="celda-nombre">{{ producto.nombre }}</td>
+            <td
+              role="cell"
+              [attr.data-etiqueta]="'productos.columnas.descripcion' | translate"
+              class="celda-descripcion"
+            >
+              {{ producto.descripcion }}
+            </td>
+            <td
+              role="cell"
+              class="celda-fecha"
+              [attr.data-etiqueta]="'productos.columnas.liberacion' | translate"
+            >
+              {{ producto.fechaLiberacion | date: 'dd/MM/yyyy' }}
+            </td>
+            <td
+              role="cell"
+              class="celda-fecha"
+              [attr.data-etiqueta]="'productos.columnas.revision' | translate"
+            >
+              {{ producto.fechaRevision | date: 'dd/MM/yyyy' }}
+            </td>
+            <td role="cell" class="celda-acciones">
               <app-menu-acciones
                 [idProducto]="producto.id"
                 (editar)="editar.emit(producto)"
@@ -48,8 +68,8 @@
             </td>
           </tr>
         } @empty {
-          <tr>
-            <td class="vacio" [attr.colspan]="columnas.length + 1">
+          <tr role="row">
+            <td role="cell" class="vacio" [attr.colspan]="columnas.length + 1">
               {{ 'productos.sinResultados' | translate }}
             </td>
           </tr>

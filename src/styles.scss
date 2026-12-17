@@ -1,3 +1,5 @@
+@use 'responsive' as r;
+
 :root {
   --color-primario: #0f265c;
   --color-acento: #ffdd4a;
@@ -57,6 +59,12 @@ body {
 
 .boton--secundario {
   background: var(--color-secundario-suave);
+}
+
+@include r.movil {
+  .boton {
+    min-height: 2.75rem;
+  }
 }
 
 .boton:disabled {

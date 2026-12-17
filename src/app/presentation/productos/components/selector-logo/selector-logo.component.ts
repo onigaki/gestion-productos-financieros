@@ -109,7 +109,7 @@ export class SelectorLogoComponent implements ControlValueAccessor {
   }
 
   /**
-   * Coloca el panel debajo del botón, con su mismo ancho, antes de mostrarlo.
+   * Coloca el panel debajo del botón, con su mismo ancho y sin salirse de la pantalla.
    *
    * @param panel - Elemento que se va a mostrar.
    */
@@ -117,6 +117,7 @@ export class SelectorLogoComponent implements ControlValueAccessor {
     const { bottom, left, width } = this.boton().nativeElement.getBoundingClientRect();
 
     panel.style.top = `${bottom + 4}px`;
+    panel.style.maxHeight = `${window.innerHeight - bottom - 12}px`;
     panel.style.left = `${left}px`;
     panel.style.width = `${width}px`;
   }

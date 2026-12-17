@@ -16,10 +16,16 @@ import { CabeceraComponent } from './cabecera/cabecera.component';
     </main>
   `,
   styles: `
+    @use 'responsive' as r;
+
     .pagina {
       max-width: 75rem;
       margin: 0 auto;
       padding: 1rem;
+
+      @include r.movil {
+        padding: 0.75rem;
+      }
     }
   `,
 })

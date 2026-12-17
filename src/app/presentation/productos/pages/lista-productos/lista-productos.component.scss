@@ -1,3 +1,5 @@
+@use 'responsive' as r;
+
 :host {
   display: block;
   padding-top: 2.5rem;
@@ -50,4 +52,29 @@
   padding: 2rem;
   color: var(--color-peligro);
   text-align: center;
+}
+
+@include r.movil {
+  :host {
+    padding-top: 1rem;
+  }
+
+  .barra {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buscador {
+    width: 100%;
+    height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  .panel {
+    padding: 0.75rem;
+  }
+
+  .selector {
+    height: 2.25rem;
+  }
 }

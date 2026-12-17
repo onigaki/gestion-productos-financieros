@@ -1,0 +1,26 @@
+// Puntos de corte de la aplicación, basados en los anchos más comunes de los dispositivos:
+// móviles de 360 a 430 px, tablets de 768 a 834 px y portátiles desde 1280 px.
+// Se escribe en rem para respetar el tamaño de letra que elija la persona.
+$ancho-tablet: 40rem; // 640 px
+$ancho-escritorio: 64rem; // 1024 px
+
+// Pantallas menores que una tablet.
+@mixin movil {
+  @media (max-width: #{$ancho-tablet - 0.0625rem}) {
+    @content;
+  }
+}
+
+// Pantallas desde una tablet hasta antes del escritorio.
+@mixin tablet {
+  @media (min-width: #{$ancho-tablet}) and (max-width: #{$ancho-escritorio - 0.0625rem}) {
+    @content;
+  }
+}
+
+// Todo lo que es menor que un escritorio: móvil y tablet.
+@mixin hasta-tablet {
+  @media (max-width: #{$ancho-escritorio - 0.0625rem}) {
+    @content;
+  }
+}

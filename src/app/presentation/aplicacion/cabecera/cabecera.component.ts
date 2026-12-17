@@ -32,6 +32,8 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
     </header>
   `,
   styles: `
+    @use 'responsive' as r;
+
     .cabecera {
       position: relative;
       display: flex;
@@ -49,6 +51,8 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
       right: 1rem;
 
       button {
+        min-width: 2rem;
+        min-height: 2rem;
         border: 0;
         background: none;
         cursor: pointer;

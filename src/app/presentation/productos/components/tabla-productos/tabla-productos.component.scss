@@ -1,3 +1,5 @@
+@use 'responsive' as r;
+
 .desplazable {
   overflow-x: auto;
   scrollbar-color: var(--color-secundario) var(--color-borde);
@@ -27,6 +29,27 @@ th:first-child,
 td:first-child {
   width: 8rem;
   text-align: center;
+}
+
+// Tablet: la tabla se ajusta al ancho disponible en lugar de desplazarse.
+@include r.tablet {
+  .tabla {
+    min-width: 0;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.5rem;
+  }
+
+  th {
+    white-space: normal;
+  }
+
+  th:first-child,
+  td:first-child {
+    width: 4.5rem;
+  }
 }
 
 .ayuda {
@@ -60,4 +83,101 @@ td.vacio {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
+}
+
+// Móvil: cada fila es una tarjeta; los encabezados pasan a ser etiquetas de cada dato.
+@include r.movil {
+  .desplazable {
+    overflow-x: visible;
+  }
+
+  .tabla,
+  tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-borde);
+  }
+
+  th,
+  td {
+    padding: 0;
+    border: 0;
+  }
+
+  td:first-child {
+    width: auto;
+  }
+
+  .celda-logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .celda-nombre {
+    grid-column: 2;
+    grid-row: 1;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .celda-acciones {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .celda-descripcion,
+  .celda-fecha {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--color-secundario);
+    text-align: right;
+
+    &::before {
+      flex: none;
+      content: attr(data-etiqueta);
+      color: var(--color-texto);
+      font-weight: 700;
+      text-align: left;
+    }
+  }
+
+  .celda-descripcion {
+    margin-top: 0.5rem;
+  }
+
+  .precarga {
+    td:nth-child(n + 3) {
+      display: none;
+    }
+
+    td {
+      height: auto;
+    }
+
+    td:nth-child(2) {
+      grid-column: 2 / -1;
+    }
+  }
+
+  .vacio {
+    grid-column: 1 / -1;
+  }
 }
