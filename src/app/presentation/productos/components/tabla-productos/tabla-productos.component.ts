@@ -34,6 +34,10 @@ export class TablaProductosComponent {
    * Se emite con el producto que se quiere editar.
    */
   public readonly editar = output<ProductoModel>();
+  /**
+   * Se emite con el producto que se quiere eliminar.
+   */
+  public readonly eliminar = output<ProductoModel>();
 
   /**
    * Índices de las filas de precarga.

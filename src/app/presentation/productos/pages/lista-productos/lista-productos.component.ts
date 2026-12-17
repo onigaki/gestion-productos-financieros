@@ -2,10 +2,12 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { finalize } from 'rxjs';
 
 import { IProductoInteractor } from '@application/interactors/contracts';
 import { ProductoModel } from '@domain';
 
+import { DialogoConfirmacionComponent } from '../../components/dialogo-confirmacion';
 import { TablaProductosComponent } from '../../components/tabla-productos';
 import { claveDeError, filtrarProductos } from '../../shared/utils';
 
@@ -14,7 +16,7 @@ import { claveDeError, filtrarProductos } from '../../shared/utils';
  */
 @Component({
   selector: 'app-lista-productos',
-  imports: [RouterLink, TranslatePipe, TablaProductosComponent],
+  imports: [RouterLink, TranslatePipe, TablaProductosComponent, DialogoConfirmacionComponent],
   templateUrl: './lista-productos.component.html',
   styleUrl: './lista-productos.component.scss',
 })
@@ -58,11 +60,53 @@ export class ListaProductosComponent {
   });
 
   /**
+   * Producto pendiente de confirmar su eliminación.
+   */
+  protected readonly porEliminar = signal<ProductoModel | null>(null);
+  /**
+   * Indica si hay una eliminación en curso.
+   */
+  protected readonly eliminando = signal(false);
+  /**
+   * Clave de traducción del error al eliminar, si lo hubo.
+   */
+  protected readonly claveErrorEliminar = signal<string | null>(null);
+
+  /**
    * Abre el formulario de edición de un producto.
    *
    * @param producto - Producto elegido.
    */
   protected editar({ id }: ProductoModel): void {
     this.router.navigate(['/productos', id, 'editar']);
+  }
+
+  /**
+   * Elimina el producto y lo quita del listado sin volver a consultarlo.
+   *
+   * @param producto - Producto confirmado.
+   */
+  protected eliminar({ id }: ProductoModel): void {
+    this.eliminando.set(true);
+    this.claveErrorEliminar.set(null);
+
+    this.iProductoInteractor
+      .eliminarProducto(id)
+      .pipe(finalize(() => this.eliminando.set(false)))
+      .subscribe({
+        next: () => {
+          this.productos.update((todos) => todos?.filter((producto) => producto.id !== id));
+          this.porEliminar.set(null);
+        },
+        error: (error: unknown) => this.claveErrorEliminar.set(claveDeError(error)),
+      });
+  }
+
+  /**
+   * Cierra la confirmación sin eliminar nada.
+   */
+  protected cancelarEliminacion(): void {
+    this.porEliminar.set(null);
+    this.claveErrorEliminar.set(null);
   }
 }

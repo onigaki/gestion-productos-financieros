@@ -67,5 +67,12 @@
     "maximo": "At most {{requiredLength}} characters.",
     "fechaPasada": "The date must be today or later.",
     "verificacionFallida": "The ID could not be verified."
+  },
+  "dialogo": {
+    "cancelar": "Cancel",
+    "confirmar": "Confirm"
+  },
+  "eliminacion": {
+    "mensaje": "Are you sure you want to delete the product {{nombre}}?"
   }
 }

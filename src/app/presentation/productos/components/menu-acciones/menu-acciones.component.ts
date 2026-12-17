@@ -23,6 +23,10 @@ export class MenuAccionesComponent {
    * Se emite al elegir la opción de editar.
    */
   public readonly editar = output<void>();
+  /**
+   * Se emite al elegir la opción de eliminar.
+   */
+  public readonly eliminar = output<void>();
 
   private readonly boton = viewChild.required<ElementRef<HTMLElement>>('boton');
 

@@ -67,5 +67,12 @@
     "maximo": "Máximo {{requiredLength}} caracteres.",
     "fechaPasada": "La fecha debe ser igual o posterior a hoy.",
     "verificacionFallida": "No se pudo verificar el ID."
+  },
+  "dialogo": {
+    "cancelar": "Cancelar",
+    "confirmar": "Confirmar"
+  },
+  "eliminacion": {
+    "mensaje": "¿Estás seguro de eliminar el producto {{nombre}}?"
   }
 }

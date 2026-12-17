@@ -18,7 +18,13 @@
   >
     {{ 'productos.editar' | translate }}
   </button>
-  <button type="button" class="opcion opcion--eliminar" disabled>
+  <button
+    type="button"
+    class="opcion opcion--eliminar"
+    popovertargetaction="hide"
+    [attr.popovertarget]="'menu-' + idProducto()"
+    (click)="eliminar.emit()"
+  >
     {{ 'productos.eliminar' | translate }}
   </button>
 </div>

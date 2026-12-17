@@ -29,6 +29,7 @@
       [cargando]="productos.isLoading()"
       [filasPrecarga]="cantidad()"
       (editar)="editar($event)"
+      (eliminar)="porEliminar.set($event)"
     />
 
     <footer class="pie">
@@ -48,3 +49,13 @@
     </footer>
   }
 </section>
+
+@if (porEliminar(); as producto) {
+  <app-dialogo-confirmacion
+    [mensaje]="{ clave: 'eliminacion.mensaje', parametros: { nombre: producto.nombre } }"
+    [procesando]="eliminando()"
+    [claveError]="claveErrorEliminar()"
+    (confirmar)="eliminar(producto)"
+    (cancelar)="cancelarEliminacion()"
+  />
+}

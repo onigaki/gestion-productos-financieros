@@ -25,13 +25,14 @@ const productos = [
 
 describe('ListaProductosComponent', () => {
   const obtenerProductos = jest.fn<Observable<ProductoModel[]>, []>();
+  const eliminarProducto = jest.fn<Observable<void>, [string]>();
 
   const montar = () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
         provideTranslateService(),
-        { provide: IProductoInteractor, useValue: { obtenerProductos } },
+        { provide: IProductoInteractor, useValue: { obtenerProductos, eliminarProducto } },
       ],
     });
     const fixture = TestBed.createComponent(ListaProductosComponent);
@@ -41,7 +42,12 @@ describe('ListaProductosComponent', () => {
     return { fixture, elemento, filas };
   };
 
-  beforeEach(() => obtenerProductos.mockReset().mockReturnValue(of(productos)));
+  beforeEach(() => {
+    obtenerProductos.mockReset().mockReturnValue(of(productos));
+    eliminarProducto.mockReset().mockReturnValue(of(undefined));
+    // jsdom no implementa el elemento dialog modal.
+    HTMLDialogElement.prototype.showModal = jest.fn();
+  });
 
   it('muestra filas de precarga mientras carga', () => {
     obtenerProductos.mockReturnValue(new Subject<ProductoModel[]>());
@@ -97,6 +103,72 @@ describe('ListaProductosComponent', () => {
     elemento.querySelector<HTMLButtonElement>('.opcion--editar')?.click();
 
     expect(navegar).toHaveBeenCalledWith(['/productos', 'prd-1', 'editar']);
+  });
+
+  describe('al eliminar', () => {
+    const pedir = async () => {
+      const montado = montar();
+      await montado.fixture.whenStable();
+      montado.elemento.querySelector<HTMLButtonElement>('.opcion--eliminar')?.click();
+      await montado.fixture.whenStable();
+      const boton = (clase: string) =>
+        montado.elemento.querySelector<HTMLButtonElement>(`dialog ${clase}`)!;
+
+      return { ...montado, boton };
+    };
+
+    it('pide confirmación con el nombre del producto', async () => {
+      const { elemento } = await pedir();
+
+      expect(elemento.querySelector('dialog')?.textContent).toContain('eliminacion.mensaje');
+      expect(eliminarProducto).not.toHaveBeenCalled();
+    });
+
+    it('al cancelar cierra el aviso sin eliminar', async () => {
+      const { fixture, elemento, boton } = await pedir();
+
+      boton('.boton--secundario').click();
+      await fixture.whenStable();
+
+      expect(elemento.querySelector('dialog')).toBeNull();
+      expect(eliminarProducto).not.toHaveBeenCalled();
+    });
+
+    it('al pulsar Escape cierra el aviso sin eliminar', async () => {
+      const { fixture, elemento } = await pedir();
+
+      elemento.querySelector('dialog')?.dispatchEvent(new Event('cancel', { cancelable: true }));
+      await fixture.whenStable();
+
+      expect(elemento.querySelector('dialog')).toBeNull();
+    });
+
+    it('al confirmar elimina el producto y lo quita del listado', async () => {
+      const { fixture, elemento, filas, boton } = await pedir();
+
+      boton('.boton--primario').click();
+      await fixture.whenStable();
+
+      expect(eliminarProducto).toHaveBeenCalledWith('prd-1');
+      expect(elemento.querySelector('dialog')).toBeNull();
+      expect(filas()[0].textContent).not.toContain('Tarjeta de crédito');
+      expect(obtenerProductos).toHaveBeenCalledTimes(1);
+    });
+
+    it('si falla mantiene el aviso y muestra el error', async () => {
+      eliminarProducto.mockReturnValue(
+        throwError(() => new ExcepcionClienteError(404, 'errores.noEncontrado')),
+      );
+      const { fixture, elemento, boton } = await pedir();
+
+      boton('.boton--primario').click();
+      await fixture.whenStable();
+
+      expect(elemento.querySelector('dialog [role="alert"]')?.textContent).toContain(
+        'errores.noEncontrado',
+      );
+      expect(boton('.boton--primario').disabled).toBe(false);
+    });
   });
 
   it('muestra las iniciales si el logo no carga', async () => {

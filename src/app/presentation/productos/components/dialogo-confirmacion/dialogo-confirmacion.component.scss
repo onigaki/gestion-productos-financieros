@@ -1,0 +1,36 @@
+dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+
+  &::backdrop {
+    background: rgb(0 0 0 / 55%);
+  }
+}
+
+.mensaje {
+  margin: 0;
+  padding: 2.5rem 2.5rem 3rem;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: 0;
+  padding: 0 2.5rem 1rem;
+  color: var(--color-peligro);
+}
+
+.acciones {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 2.5rem;
+  border-top: 1px solid var(--color-borde);
+
+  .boton {
+    flex: 1;
+  }
+}

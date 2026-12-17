@@ -1,0 +1,32 @@
+<dialog
+  #dialogo
+  aria-labelledby="dialogo-mensaje"
+  (cancel)="$event.preventDefault(); cancelar.emit()"
+>
+  <p id="dialogo-mensaje" class="mensaje">
+    {{ mensaje().clave | translate: mensaje().parametros }}
+  </p>
+
+  @if (claveError(); as clave) {
+    <p class="error" role="alert">{{ clave | translate }}</p>
+  }
+
+  <div class="acciones">
+    <button
+      type="button"
+      class="boton boton--secundario"
+      [disabled]="procesando()"
+      (click)="cancelar.emit()"
+    >
+      {{ 'dialogo.cancelar' | translate }}
+    </button>
+    <button
+      type="button"
+      class="boton boton--primario"
+      [disabled]="procesando()"
+      (click)="confirmar.emit()"
+    >
+      {{ 'dialogo.confirmar' | translate }}
+    </button>
+  </div>
+</dialog>

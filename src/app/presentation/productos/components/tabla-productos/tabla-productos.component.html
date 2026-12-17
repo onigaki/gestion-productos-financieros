@@ -40,7 +40,11 @@
             <td>{{ producto.fechaLiberacion | date: 'dd/MM/yyyy' }}</td>
             <td>{{ producto.fechaRevision | date: 'dd/MM/yyyy' }}</td>
             <td>
-              <app-menu-acciones [idProducto]="producto.id" (editar)="editar.emit(producto)" />
+              <app-menu-acciones
+                [idProducto]="producto.id"
+                (editar)="editar.emit(producto)"
+                (eliminar)="eliminar.emit(producto)"
+              />
             </td>
           </tr>
         } @empty {
