@@ -56,6 +56,7 @@ Detalles de comportamiento:
 - La fecha de revisión se calcula automáticamente un año después de la de liberación.
 - El logo se elige entre iconos incluidos o con la dirección `https` de una imagen propia (png, jpg, webp o svg).
 - Los errores de la API (conexión, validación, permisos, recurso no encontrado) se muestran con un mensaje visible.
+- Al crear, editar o eliminar un producto aparece un aviso breve abajo de la pantalla, con un color y un icono por acción, que se cierra solo.
 - Una dirección inexistente muestra una página de no encontrada con un enlace al inicio.
 - El idioma se cambia desde el listado.
 
@@ -178,7 +179,7 @@ Nunca la usa la aplicación. Se compara en tiempo constante y tiene su propio l�
 
 ## Pruebas y calidad
 
-- 113 pruebas unitarias de la aplicación con Jest y cobertura superior al 98 % de sentencias (`npm run test:coverage`).
+- 123 pruebas unitarias de la aplicación con Jest y cobertura superior al 98 % de sentencias (`npm run test:coverage`).
 - 20 pruebas de la API simulada con el ejecutor de pruebas de Node (`npm run test:api`).
 - ESLint con reglas de Angular, accesibilidad de plantillas, límites entre capas y sintaxis TSDoc.
 - Prettier para el formato.
