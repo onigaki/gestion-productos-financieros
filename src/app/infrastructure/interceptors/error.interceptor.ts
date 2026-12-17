@@ -8,6 +8,8 @@ import { catchError, map, throwError } from 'rxjs';
 
 import { ExcepcionClienteError, MENSAJES_ERROR } from '@domain';
 
+import { environment } from '../../../environments/environment';
+
 /**
  * Clave del mensaje que corresponde a cada código HTTP.
  */
@@ -35,10 +37,15 @@ const toError = (status: number) =>
  *
  * @remarks
  * La API responde 206 ante datos inválidos y HttpClient lo trata como éxito,
- * por eso también se convierte en error.
+ * por eso también se convierte en error. Las peticiones ajenas a la API, como las
+ * traducciones, pasan sin cambios.
  */
-export const errorInterceptor: HttpInterceptorFn = (request, next) =>
-  next(request).pipe(
+export const errorInterceptor: HttpInterceptorFn = (request, next) => {
+  if (!request.url.startsWith(environment.apiUrl)) {
+    return next(request);
+  }
+
+  return next(request).pipe(
     map((event) => {
       if (event.type === HttpEventType.Response && event.status === HttpStatusCode.PartialContent) {
         throw toError(event.status);
@@ -49,3 +56,4 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) =>
       throwError(() => (error instanceof HttpErrorResponse ? toError(error.status) : error)),
     ),
   );
+};

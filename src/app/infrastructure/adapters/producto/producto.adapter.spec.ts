@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
@@ -86,5 +86,12 @@ describe('ProductoAdapter', () => {
     llamada.flush({});
 
     expect(llamada.request.headers.has('authorId')).toBe(false);
+  });
+
+  it('no convierte los fallos de direcciones ajenas a la API', async () => {
+    const resultado = firstValueFrom(TestBed.inject(HttpClient).get('assets/i18n/xx.json'));
+    http.expectOne('assets/i18n/xx.json').flush(null, { status: 404, statusText: 'Not Found' });
+
+    await expect(resultado).rejects.toBeInstanceOf(HttpErrorResponse);
   });
 });
