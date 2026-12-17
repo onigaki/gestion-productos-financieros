@@ -51,7 +51,6 @@
   gap: 0.5rem;
 }
 
-// Solo se ve en móvil; en pantallas grandes basta con el selector, como en el diseño.
 .etiqueta-cantidad {
   display: none;
 }
@@ -127,7 +126,6 @@
     width: 100%;
   }
 
-  // El contador y la cantidad suben a una barra sobre la lista; abajo queda solo el paginador.
   .panel {
     display: grid;
     grid-template-areas:

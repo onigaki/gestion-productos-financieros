@@ -1,12 +1,9 @@
 @use 'responsive' as r;
 
-// Recorta en lugar de desplazar: así la animación de entrada de las filas no muestra una barra.
-// La tabla siempre cabe, porque su ancho mínimo solo aplica en escritorio.
 .desplazable {
   overflow-x: clip;
 }
 
-// Ancho de columnas fijo: no cambia al filtrar ni cuando la tabla queda vacía.
 .tabla {
   width: 100%;
   min-width: 56rem;
@@ -55,7 +52,6 @@ tbody tr:not(.precarga, .fila-vacia):hover td {
   background: var(--color-fila-hover);
 }
 
-// Tablet: la tabla se ajusta al ancho disponible en lugar de desplazarse.
 @include r.tablet {
   .tabla {
     min-width: 0;
@@ -113,7 +109,6 @@ td.vacio {
   border-radius: 50%;
 }
 
-// Móvil: cada fila es una tarjeta; los encabezados pasan a ser etiquetas de cada dato.
 @include r.movil {
   .desplazable {
     overflow-x: visible;
@@ -224,7 +219,6 @@ td.vacio {
   }
 }
 
-// Las filas entran desde el lado hacia el que se avanzó; `--sentido` lo define quien usa la tabla.
 tbody tr:not(.precarga) {
   animation: entrada 0.25s ease-out;
 }
