@@ -1,8 +1,9 @@
 @use 'responsive' as r;
 
+// Recorta en lugar de desplazar: así la animación de entrada de las filas no muestra una barra.
+// La tabla siempre cabe, porque su ancho mínimo solo aplica en escritorio.
 .desplazable {
-  overflow-x: auto;
-  scrollbar-color: var(--color-secundario) var(--color-borde);
+  overflow-x: clip;
 }
 
 // Ancho de columnas fijo: no cambia al filtrar ni cuando la tabla queda vacía.
