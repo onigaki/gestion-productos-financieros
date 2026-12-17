@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { DOCUMENT, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -67,6 +67,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 })
 export class CabeceraComponent {
   private readonly traductor = inject(TranslateService);
+  private readonly documento = inject(DOCUMENT);
 
   /**
    * Idiomas disponibles.
@@ -78,12 +79,13 @@ export class CabeceraComponent {
   protected readonly actual = signal<string>('es');
 
   /**
-   * Cambia el idioma de la aplicación.
+   * Cambia el idioma de la aplicación y lo indica en la página para los lectores de pantalla.
    *
    * @param idioma - Código del idioma elegido.
    */
   protected cambiarIdioma(idioma: string): void {
     this.traductor.use(idioma);
     this.actual.set(idioma);
+    this.documento.documentElement.lang = idioma;
   }
 }

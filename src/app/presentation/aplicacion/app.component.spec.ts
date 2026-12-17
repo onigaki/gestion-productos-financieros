@@ -38,6 +38,7 @@ describe('AppComponent', () => {
 
     expect(ingles.getAttribute('aria-pressed')).toBe('true');
     expect(TestBed.inject(TranslateService).instant('productos.titulo')).toBe('Financial products');
+    expect(document.documentElement.lang).toBe('en');
   });
 
   it.each([
