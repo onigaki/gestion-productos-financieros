@@ -57,7 +57,7 @@
       "id": "trj-crd",
       "nombre": "Credit card",
       "descripcion": "Consumer credit card",
-      "logo": "https://www.example.com/logo.png"
+      "logo": "https://example.com/logo.png"
     }
   },
   "errores": {
