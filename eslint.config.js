@@ -8,6 +8,10 @@ const tsdoc = require('eslint-plugin-tsdoc');
 
 /**
  * Impide que una capa importe de las capas que no le corresponden.
+ *
+ * @param {string} name - Carpeta de la capa dentro de `src/app`.
+ * @param {string[]} forbidden - Capas que no puede importar.
+ * @returns {import('eslint').Linter.Config} Configuración de la regla para esa capa.
  */
 const layer = (name, forbidden) => ({
   files: [`src/app/${name}/**/*.ts`],
