@@ -1,14 +1,18 @@
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 
+import { FORMATO_LOGO } from '@domain';
+
 /**
  * Ruta de un icono incluido en la aplicación.
  */
-const ICONO_INCLUIDO = /^assets\/imagenes\/productos\/[a-z0-9-]+\.svg$/;
+const ICONO_INCLUIDO = new RegExp(
+  `^${FORMATO_LOGO.carpetaIconos.replaceAll('/', '\\/')}[a-z0-9-]+\\.svg$`,
+);
 
 /**
  * Extensiones de imagen aceptadas en una dirección externa.
  */
-const EXTENSION_IMAGEN = /\.(png|jpe?g|webp|svg)$/i;
+const EXTENSION_IMAGEN = new RegExp(`\\.(${FORMATO_LOGO.extensiones.join('|')})$`, 'i');
 
 /**
  * Acepta un icono incluido o una imagen en una dirección `https`, igual que la API.

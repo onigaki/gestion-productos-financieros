@@ -12,6 +12,7 @@
     "target": "ES2022",
     "module": "preserve",
     "strict": true,
+    "resolveJsonModule": true,
     "paths": {
       "@domain": ["./src/app/domain/index.ts"],
       "@application": ["./src/app/application/index.ts"],

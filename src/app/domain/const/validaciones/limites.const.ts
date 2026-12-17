@@ -1,8 +1,15 @@
+import REGLAS from './reglas-producto.json';
+
 /**
- * Longitud mínima y máxima de los campos de texto de un producto.
+ * Longitud mínima y máxima de los campos de un producto.
+ *
+ * @remarks
+ * Se leen de `reglas-producto.json`, el mismo archivo que usa la API para validar.
  */
-export const LIMITES = {
-  id: { minimo: 3, maximo: 10 },
-  nombre: { minimo: 5, maximo: 100 },
-  descripcion: { minimo: 10, maximo: 200 },
-} as const;
+export const LIMITES = REGLAS.limites;
+
+/**
+ * Formatos aceptados para el logo: la carpeta de los iconos incluidos y las extensiones de
+ * imagen de una dirección externa.
+ */
+export const FORMATO_LOGO = REGLAS.logo;

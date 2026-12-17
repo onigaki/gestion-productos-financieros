@@ -32,7 +32,7 @@ export const crearFormularioProducto = (validarId: AsyncValidatorFn) => {
     id,
     nombre: campo(...longitud(LIMITES.nombre)),
     descripcion: campo(...longitud(LIMITES.descripcion)),
-    logo: campo(logoValido),
+    logo: campo(Validators.maxLength(LIMITES.logo.maximo), logoValido),
     fechaLiberacion: campo(fechaDesdeHoy),
     fechaRevision: new FormControl({ value: '', disabled: true }, { nonNullable: true }),
   });

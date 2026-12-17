@@ -8,25 +8,32 @@
  * @packageDocumentation
  */
 
+import REGLAS from '../src/app/domain/const/validaciones/reglas-producto.json' with { type: 'json' };
+
 /**
- * Límites de longitud de los textos.
+ * Límites de longitud de los textos, con los nombres de campo del contrato.
+ *
+ * @remarks
+ * Salen de `reglas-producto.json`, el mismo archivo que usa el formulario.
  */
 export const LIMITES = {
-  id: { minimo: 3, maximo: 10 },
-  name: { minimo: 5, maximo: 100 },
-  description: { minimo: 10, maximo: 200 },
-  logo: { maximo: 500 },
+  id: REGLAS.limites.id,
+  name: REGLAS.limites.nombre,
+  description: REGLAS.limites.descripcion,
+  logo: REGLAS.limites.logo,
 };
 
 /**
- * Carpeta de los iconos incluidos en la aplicación.
+ * Ruta de un icono incluido en la aplicación.
  */
-const CARPETA_ICONOS = /^assets\/imagenes\/productos\/[a-z0-9-]+\.svg$/;
+const CARPETA_ICONOS = new RegExp(
+  `^${REGLAS.logo.carpetaIconos.replaceAll('/', '\\/')}[a-z0-9-]+\\.svg$`,
+);
 
 /**
  * Extensiones de imagen aceptadas en una dirección externa.
  */
-const EXTENSION_IMAGEN = /\.(png|jpe?g|webp|svg)$/i;
+const EXTENSION_IMAGEN = new RegExp(`\\.(${REGLAS.logo.extensiones.join('|')})$`, 'i');
 /**
  * Fecha con el formato `AAAA-MM-DD`.
  */
@@ -129,7 +136,8 @@ export const validarProducto = (cuerpo, hoy = new Date()) => {
     Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate()) - UN_DIA,
   );
   if (!liberacion) errores.date_release = 'debe ser una fecha AAAA-MM-DD';
-  else if (liberacion < minima) errores.date_release = 'debe ser igual o posterior a hoy';
+  else if (liberacion < minima)
+    errores.date_release = 'debe ser igual o posterior a hoy';
 
   if (!leerFecha(date_revision)) errores.date_revision = 'debe ser una fecha AAAA-MM-DD';
   else if (liberacion && date_revision !== sumarUnAnio(date_release)) {

@@ -105,6 +105,7 @@ describe('FormularioProductoComponent', () => {
     ['logo', 'no es una direccion', 'validaciones.logoInvalido'],
     ['logo', 'https://ejemplo.com/pagina.html', 'validaciones.logoNoImagen'],
     ['logo', 'https://ejemplo.com/', 'validaciones.logoNoImagen'],
+    ['logo', `https://ejemplo.com/${'a'.repeat(500)}.png`, 'validaciones.maximo'],
     ['fechaLiberacion', '2020-01-01', 'validaciones.fechaPasada'],
   ])('el campo %s con "%s" muestra %s', async (id, valor, clave) => {
     const { error, escribir } = await montar();
