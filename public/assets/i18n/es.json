@@ -52,7 +52,13 @@
     },
     "logoElegir": "Elige un logo",
     "logoDireccion": "O pega una dirección de internet",
-    "volver": "Volver al listado"
+    "volver": "Volver al listado",
+    "ejemplos": {
+      "id": "trj-crd",
+      "nombre": "Tarjeta de crédito",
+      "descripcion": "Tarjeta de consumo a crédito",
+      "logo": "https://www.ejemplo.com/logo.png"
+    }
   },
   "errores": {
     "sinConexion": "No hay conexión con el servidor.",

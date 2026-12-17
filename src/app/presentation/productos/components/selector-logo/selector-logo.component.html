@@ -47,7 +47,7 @@
     <input
       type="url"
       class="control"
-      placeholder="https://"
+      [placeholder]="'formulario.ejemplos.logo' | translate"
       autocomplete="off"
       [value]="direccionExterna()"
       (input)="escribir($event)"

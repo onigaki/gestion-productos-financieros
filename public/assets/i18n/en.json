@@ -52,7 +52,13 @@
     },
     "logoElegir": "Choose a logo",
     "logoDireccion": "Or paste a web address",
-    "volver": "Back to the list"
+    "volver": "Back to the list",
+    "ejemplos": {
+      "id": "trj-crd",
+      "nombre": "Credit card",
+      "descripcion": "Consumer credit card",
+      "logo": "https://www.example.com/logo.png"
+    }
   },
   "errores": {
     "sinConexion": "Cannot reach the server.",
