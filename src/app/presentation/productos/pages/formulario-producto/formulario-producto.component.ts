@@ -8,7 +8,7 @@ import { finalize } from 'rxjs';
 import { IProductoInteractor } from '@application/interactors/contracts';
 import { ProductoModel } from '@domain';
 
-import { AvisosService } from '../../../aplicacion/avisos';
+import { AvisosService } from '../../../shared/services';
 
 import { CampoFormularioComponent } from '../../components/campo-formulario';
 import { SelectorLogoComponent } from '../../components/selector-logo';
@@ -18,8 +18,8 @@ import {
   crearFormularioProducto,
   mensajeDeError,
   sumarUnAnio,
-} from '../../shared/utils';
-import { idUnico } from '../../shared/validators';
+} from '../../../shared/utils';
+import { idUnico } from '../../../shared/validators';
 
 /**
  * Pantalla para registrar o editar un producto.

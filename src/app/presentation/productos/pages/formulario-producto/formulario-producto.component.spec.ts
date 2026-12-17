@@ -6,8 +6,8 @@ import { Observable, of, throwError } from 'rxjs';
 import { IProductoInteractor } from '@application/interactors/contracts';
 import { ExcepcionClienteError, ProductoModel } from '@domain';
 
-import { aFechaTexto, sumarUnAnio } from '../../shared/utils';
-import { AvisosService } from '../../../aplicacion/avisos';
+import { aFechaTexto, sumarUnAnio } from '../../../shared/utils';
+import { AvisosService } from '../../../shared/services';
 import { FormularioProductoComponent } from './formulario-producto.component';
 
 const hoy = aFechaTexto();

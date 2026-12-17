@@ -6,7 +6,7 @@ import { Observable, Subject, of, throwError } from 'rxjs';
 import { IProductoInteractor } from '@application/interactors/contracts';
 import { ExcepcionClienteError, ProductoModel } from '@domain';
 
-import { AvisosService } from '../../../aplicacion/avisos';
+import { AvisosService } from '../../../shared/services';
 import { ListaProductosComponent } from './lista-productos.component';
 
 const crear = (numero: number, nombre = `Producto ${numero}`) =>

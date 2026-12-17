@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { MensajeError } from '../../shared/utils';
+import { MensajeError } from '../../../shared/interfaces';
 
 /**
  * Ventana modal que pide confirmar una acción.

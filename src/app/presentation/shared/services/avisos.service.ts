@@ -1,36 +1,8 @@
 import { Injectable, computed, signal } from '@angular/core';
 
-/**
- * Acción que confirma un aviso; define su mensaje, su color y su icono.
- */
-export type TipoAviso = 'creado' | 'actualizado' | 'eliminado';
-
-/**
- * Aviso breve que confirma una acción terminada.
- */
-export interface Aviso {
-  /**
-   * Identificador único; permite animar de nuevo un aviso que reemplaza a otro.
-   */
-  id: number;
-  /**
-   * Acción confirmada.
-   */
-  tipo: TipoAviso;
-  /**
-   * Clave de traducción del mensaje.
-   */
-  clave: string;
-  /**
-   * Valores que completan el mensaje.
-   */
-  parametros?: object;
-}
-
-/**
- * Tiempo que el aviso permanece visible, en milisegundos.
- */
-export const DURACION_AVISO = 6000;
+import { DURACION_AVISO } from '../const';
+import { Aviso } from '../interfaces';
+import { TipoAviso } from '../types';
 
 /**
  * Muestra un aviso a la vez y lo cierra solo cuando pasa su tiempo.

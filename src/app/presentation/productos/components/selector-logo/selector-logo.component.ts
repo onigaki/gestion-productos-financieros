@@ -12,7 +12,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { LogoProductoComponent } from '../logo-producto';
-import { LOGOS_SUGERIDOS } from '../../shared/const';
+import { LOGOS_SUGERIDOS } from '../../../shared/const';
 
 /**
  * Campo para elegir el logo de un producto entre los iconos incluidos o con una dirección propia.

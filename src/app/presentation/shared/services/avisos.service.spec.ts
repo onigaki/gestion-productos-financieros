@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
-import { AvisosService, DURACION_AVISO } from './avisos.service';
+import { DURACION_AVISO } from '../const';
+import { AvisosService } from './avisos.service';
 
 describe('AvisosService', () => {
   let avisos: AvisosService;

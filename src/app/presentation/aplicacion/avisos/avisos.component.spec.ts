@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { AvisosComponent } from './avisos.component';
-import { AvisosService } from './avisos.service';
+import { AvisosService } from '../../shared/services';
 
 describe('AvisosComponent', () => {
   const montar = async () => {

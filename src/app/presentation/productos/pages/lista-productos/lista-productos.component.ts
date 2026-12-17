@@ -15,12 +15,12 @@ import { finalize } from 'rxjs';
 import { IProductoInteractor } from '@application/interactors/contracts';
 import { ProductoModel } from '@domain';
 
-import { AvisosService } from '../../../aplicacion/avisos';
+import { AvisosService } from '../../../shared/services';
 
 import { DialogoConfirmacionComponent } from '../../components/dialogo-confirmacion';
 import { PaginadorComponent } from '../../components/paginador';
 import { TablaProductosComponent } from '../../components/tabla-productos';
-import { claveDeError, filtrarProductos } from '../../shared/utils';
+import { claveDeError, filtrarProductos } from '../../../shared/utils';
 
 /**
  * Distancia mínima, en píxeles, para que un deslizamiento cambie de página.

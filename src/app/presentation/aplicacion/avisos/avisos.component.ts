@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { AvisosService } from './avisos.service';
+import { AvisosService } from '../../shared/services';
 
 /**
  * Zona fija, abajo de la pantalla, donde aparecen los avisos sin mover el contenido.

@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { provideTranslateService } from '@ngx-translate/core';
 
-import { LOGOS_SUGERIDOS } from '../../shared/const';
+import { LOGOS_SUGERIDOS } from '../../../shared/const';
 import { SelectorLogoComponent } from './selector-logo.component';
 
 @Component({

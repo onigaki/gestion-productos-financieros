@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { MensajeError } from '../../shared/utils';
+import { MensajeError } from '../../../shared/interfaces';
 
 /**
  * Etiqueta, control y mensaje de error de un campo.
