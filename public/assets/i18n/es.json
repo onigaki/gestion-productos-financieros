@@ -99,5 +99,8 @@
     "titulo": "Página no encontrada",
     "mensaje": "La dirección que buscas no existe o ya no está disponible.",
     "volver": "Volver al inicio"
+  },
+  "avisos": {
+    "cerrar": "Cerrar aviso"
   }
 }

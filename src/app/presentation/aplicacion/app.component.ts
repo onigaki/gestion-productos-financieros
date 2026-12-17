@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { AvisosComponent } from './avisos';
 import { CabeceraComponent } from './cabecera/cabecera.component';
 
 /**
@@ -8,12 +9,13 @@ import { CabeceraComponent } from './cabecera/cabecera.component';
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CabeceraComponent],
+  imports: [RouterOutlet, CabeceraComponent, AvisosComponent],
   template: `
     <app-cabecera />
     <main class="pagina">
       <router-outlet />
     </main>
+    <app-avisos />
   `,
   styles: `
     @use 'responsive' as r;
