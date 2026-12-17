@@ -32,34 +32,65 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
     </header>
   `,
   styles: `
-    @use 'responsive' as r;
+    @use 'responsive';
 
+    // Tres columnas: la marca queda centrada aunque el selector de idioma ocupe la derecha.
     .cabecera {
-      position: relative;
-      display: flex;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
       padding: 1rem;
       background: var(--color-superficie);
+      box-shadow: var(--sombra-sm);
+
+      // En móvil no hay espacio para centrar la marca: va a la izquierda.
+      @include responsive.movil {
+        grid-template-columns: 1fr auto;
+      }
     }
 
     .cabecera__marca {
       display: flex;
+      grid-column: 2;
+      border-radius: var(--radio-sm);
+
+      @include responsive.movil {
+        grid-column: 1;
+        justify-self: start;
+      }
     }
 
+    // Selector segmentado: la opción activa se ve como una píldora elevada.
     .cabecera__idiomas {
-      position: absolute;
-      right: 1rem;
+      display: flex;
+      justify-self: end;
+      padding: 0.1875rem;
+      border-radius: var(--radio-pildora);
+      background: var(--color-secundario-suave);
 
       button {
-        min-width: 2rem;
+        min-width: 2.25rem;
         min-height: 2rem;
+        padding: 0 0.5rem;
         border: 0;
+        border-radius: var(--radio-pildora);
         background: none;
+        color: var(--color-secundario);
+        font-size: 0.75rem;
+        font-weight: 600;
         cursor: pointer;
+        transition:
+          background var(--transicion),
+          color var(--transicion);
+
+        &:hover {
+          color: var(--color-primario);
+        }
 
         &[aria-pressed='true'] {
-          font-weight: 700;
-          text-decoration: underline;
+          background: var(--color-superficie);
+          box-shadow: var(--sombra-sm);
+          color: var(--color-primario);
         }
       }
     }
