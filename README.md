@@ -4,6 +4,32 @@ Aplicación web en Angular para administrar un catálogo de productos financiero
 
 Incluye una API local que reproduce el contrato de la API del reto, para trabajar sin depender de un servicio externo.
 
+**Demostración:** [onigaki.co/productos-financieros](https://onigaki.co/productos-financieros/)
+
+## Capturas
+
+### Escritorio
+
+| Listado                                          | Validaciones del formulario                                        |
+| ------------------------------------------------ | ------------------------------------------------------------------ |
+| ![Listado de productos](capturas/01-listado.png) | ![Formulario con errores](capturas/02-formulario-validaciones.png) |
+
+| Edición                                           | Aviso al guardar cambios                                     |
+| ------------------------------------------------- | ------------------------------------------------------------ |
+| ![Formulario de edición](capturas/03-edicion.png) | ![Aviso de cambios guardados](capturas/04-edicion-aviso.png) |
+
+| Confirmación de eliminación                                           | Aviso al eliminar                                       |
+| --------------------------------------------------------------------- | ------------------------------------------------------- |
+| ![Confirmación de eliminación](capturas/05-eliminar-confirmacion.png) | ![Aviso de eliminación](capturas/06-eliminar-aviso.png) |
+
+![Página no encontrada](capturas/07-no-encontrada.png)
+
+### Móvil
+
+| Listado                                                                      | Formulario                                                                         | Confirmación                                                                                    | Aviso                                                                             |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| <img src="capturas/08-movil-listado.png" alt="Listado en móvil" width="200"> | <img src="capturas/09-movil-formulario.png" alt="Formulario en móvil" width="200"> | <img src="capturas/10-movil-eliminar-confirmacion.png" alt="Confirmación en móvil" width="200"> | <img src="capturas/11-movil-eliminar-aviso.png" alt="Aviso en móvil" width="200"> |
+
 ## Inicio rápido
 
 Requisitos: Node.js 22.22.3, 24.15.0 o 26 en adelante, y npm 11.
