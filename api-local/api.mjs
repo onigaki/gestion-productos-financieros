@@ -1,6 +1,6 @@
 /**
- * API de productos con el contrato de la API real, escrita con `Request` y `Response`
- * estándar para que funcione igual en Node y en Cloudflare Workers.
+ * API de productos con el contrato del backend oficial del reto (repo-interview), escrita con
+ * `Request` y `Response` estándar para que funcione igual en Node y en Cloudflare Workers.
  *
  * @remarks
  * La protección está en el servidor: validación, límite de peticiones, tope de productos y
@@ -22,9 +22,16 @@ const CABECERAS_SEGURIDAD = {
 };
 
 /**
- * Formato aceptado para el encabezado `authorId`.
+ * Mensajes del backend oficial del reto (repo-interview).
  */
-const FORMATO_AUTOR = /^[\w-]{1,40}$/;
+const MENSAJES = {
+  creado: 'Product added successfully',
+  actualizado: 'Product updated successfully',
+  eliminado: 'Product removed successfully',
+  duplicado: 'Duplicate identifier found in the database',
+  noEncontrado: 'Not product found with that identifier',
+  cuerpoInvalido: "Invalid body, check 'errors' property for more info.",
+};
 
 /**
  * Crea una respuesta en texto o JSON con las cabeceras de seguridad.
@@ -46,6 +53,21 @@ const responder = (estado, cuerpo, extras = {}) => {
     },
   });
 };
+
+/**
+ * Crea una respuesta de error con el formato `{ name, message }` del backend oficial.
+ *
+ * @param estado - Código HTTP: 400 o 404.
+ * @param mensaje - Descripción del error.
+ * @param extras - Datos adicionales, como los errores de cada campo.
+ * @returns La respuesta.
+ */
+const fallar = (estado, mensaje, extras = {}) =>
+  responder(estado, {
+    name: estado === 404 ? 'NotFoundError' : 'BadRequestError',
+    message: mensaje,
+    ...extras,
+  });
 
 /**
  * Lee el cuerpo como texto sin pasar del tamaño máximo.
@@ -108,6 +130,21 @@ const esAjena = (peticion, origenes) => {
 };
 
 /**
+ * Extrae el identificador del final de la ruta.
+ *
+ * @param resto - Parte de la ruta que sigue al recurso.
+ * @returns El identificador, o `null` si no es válido.
+ */
+const leerId = (resto) => {
+  try {
+    const id = decodeURIComponent(resto);
+    return id && id.length <= LIMITES.id.maximo && !id.includes('/') ? id : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
  * Crea la función que atiende las peticiones de la API.
  *
  * @param opciones - Almacén, limitadores, contraseña de administración y límites.
@@ -136,97 +173,92 @@ export const crearApi = ({
       : responder(429, 'Too many requests', { 'Retry-After': '60' });
 
   /**
-   * Atiende el alta y la actualización de un producto.
+   * Lee y valida el producto del cuerpo de la petición.
    *
    * @param peticion - Petición recibida.
-   * @param esActualizacion - Indica si es una edición.
-   * @returns La respuesta de la operación.
+   * @param idRuta - Identificador de la ruta al editar; reemplaza al del cuerpo.
+   * @returns El producto válido, o la respuesta de error.
    */
-  const guardar = async (peticion, esActualizacion) => {
+  const leerProducto = async (peticion, idRuta) => {
     if (!peticion.headers.get('content-type')?.startsWith('application/json')) {
-      return responder(415, 'Content-Type must be application/json');
+      return { error: responder(415, 'Content-Type must be application/json') };
     }
 
     const texto = await leerCuerpo(peticion, maximoCuerpo);
-    if (texto === null) return responder(413, 'Payload too large');
+    if (texto === null) return { error: responder(413, 'Payload too large') };
 
     let cuerpo;
     try {
       cuerpo = JSON.parse(texto);
     } catch {
-      return responder(400, 'Invalid JSON');
+      return { error: fallar(400, MENSAJES.cuerpoInvalido) };
     }
 
-    const guardado =
-      esActualizacion && typeof cuerpo?.id === 'string' ? await almacen.obtener(cuerpo.id) : null;
-    const { producto, errores } = validarProducto(cuerpo, hoy(), guardado?.date_release);
-    if (errores) return responder(206, errores);
+    const guardado = idRuta ? await almacen.obtener(idRuta) : null;
+    if (idRuta && !guardado) return { error: fallar(404, MENSAJES.noEncontrado) };
 
-    if (esActualizacion && !guardado) return responder(401, 'You must be the owner');
-    if (!esActualizacion && (await almacen.existe(producto.id))) {
-      return responder(400, 'Duplicated id');
+    const datos =
+      idRuta && cuerpo && typeof cuerpo === 'object' ? { ...cuerpo, id: idRuta } : cuerpo;
+    const { producto, errores } = validarProducto(datos, hoy(), guardado?.date_release);
+    if (errores) {
+      const detalle = Object.entries(errores).map(([property, message]) => ({ property, message }));
+      return { error: fallar(400, MENSAJES.cuerpoInvalido, { errors: detalle }) };
     }
-    if (!esActualizacion && (await almacen.contar()) >= maximoProductos) {
-      return responder(400, 'Product limit reached');
-    }
-
-    await almacen.guardar(producto);
-    return responder(200, producto);
+    return { producto };
   };
 
   /**
-   * Atiende las operaciones sobre la lista de productos.
+   * Atiende `/products`: listado y alta.
    *
    * @param peticion - Petición recibida.
-   * @param url - Dirección de la petición.
-   * @param ip - Dirección del cliente.
    * @returns La respuesta de la operación.
    */
-  const productos = async (peticion, url, ip) => {
-    if (!FORMATO_AUTOR.test(peticion.headers.get('authorid') ?? '')) {
-      return responder(400, "Header 'authorId' is missing");
-    }
-
-    const esLectura = peticion.method === 'GET';
-    const limitado = await limitar(esLectura ? 'lectura' : 'escritura', ip);
-    if (limitado) return limitado;
-
+  const coleccion = async (peticion) => {
     switch (peticion.method) {
       case 'GET':
-        return responder(200, await almacen.listar());
-      case 'POST':
-        return guardar(peticion, false);
-      case 'PUT':
-        return guardar(peticion, true);
-      case 'DELETE': {
-        const id = url.searchParams.get('id') ?? '';
-        if (!id || id.length > LIMITES.id.maximo) return responder(400, 'Invalid id');
-        return (await almacen.eliminar(id))
-          ? responder(200, 'Product successfully removed')
-          : responder(404, 'Not product found with that id');
+        return responder(200, { data: await almacen.listar() });
+      case 'POST': {
+        const { producto, error } = await leerProducto(peticion);
+        if (error) return error;
+        if (await almacen.existe(producto.id)) return fallar(400, MENSAJES.duplicado);
+        if ((await almacen.contar()) >= maximoProductos) {
+          return fallar(400, 'Product limit reached');
+        }
+        await almacen.guardar(producto);
+        return responder(200, { message: MENSAJES.creado, data: producto });
       }
       default:
-        return responder(405, 'Method not allowed', { Allow: 'GET, POST, PUT, DELETE' });
+        return responder(405, 'Method not allowed', { Allow: 'GET, POST' });
     }
   };
 
   /**
-   * Comprueba si un identificador ya existe.
+   * Atiende `/products/:id`: consulta, edición y eliminación.
    *
    * @param peticion - Petición recibida.
-   * @param url - Dirección de la petición.
-   * @param ip - Dirección del cliente.
-   * @returns `true` o `false` en JSON.
+   * @param id - Identificador de la ruta.
+   * @returns La respuesta de la operación.
    */
-  const verificar = async (peticion, url, ip) => {
-    if (peticion.method !== 'GET') return responder(405, 'Method not allowed', { Allow: 'GET' });
-
-    const limitado = await limitar('lectura', ip);
-    if (limitado) return limitado;
-
-    const id = url.searchParams.get('id') ?? '';
-    if (!id || id.length > LIMITES.id.maximo) return responder(400, 'Invalid id');
-    return responder(200, await almacen.existe(id));
+  const elemento = async (peticion, id) => {
+    switch (peticion.method) {
+      case 'GET': {
+        const producto = id && (await almacen.obtener(id));
+        return producto ? responder(200, producto) : fallar(404, MENSAJES.noEncontrado);
+      }
+      case 'PUT': {
+        if (!id) return fallar(404, MENSAJES.noEncontrado);
+        const { producto, error } = await leerProducto(peticion, id);
+        if (error) return error;
+        await almacen.guardar(producto);
+        return responder(200, { message: MENSAJES.actualizado, data: producto });
+      }
+      case 'DELETE':
+        return id && (await almacen.eliminar(id))
+          ? responder(200, { message: MENSAJES.eliminado })
+          : fallar(404, MENSAJES.noEncontrado);
+      default:
+        return responder(405, 'Method not allowed', { Allow: 'GET, PUT, DELETE' });
+    }
   };
 
   /**
@@ -253,8 +285,8 @@ export const crearApi = ({
   };
 
   /**
-   * Rechaza las peticiones ajenas y envía cada una a su operación; cualquier fallo
-   * inesperado responde 500 sin detalles.
+   * Rechaza las peticiones ajenas, aplica el límite de cada operación y envía cada petición
+   * a su ruta; cualquier fallo inesperado responde 500 sin detalles.
    */
   return async (peticion, { ip = 'desconocida' } = {}) => {
     try {
@@ -263,16 +295,24 @@ export const crearApi = ({
       const url = new URL(peticion.url);
       if (!url.pathname.startsWith(prefijo)) return responder(404, 'Not found');
 
-      switch (url.pathname.slice(prefijo.length)) {
-        case '/products':
-          return await productos(peticion, url, ip);
-        case '/products/verification':
-          return await verificar(peticion, url, ip);
-        case '/admin/restaurar':
-          return await restaurar(peticion, ip);
-        default:
-          return responder(404, 'Not found');
+      const ruta = url.pathname.slice(prefijo.length);
+      if (ruta === '/admin/restaurar') return await restaurar(peticion, ip);
+      if (ruta !== '/products' && !ruta.startsWith('/products/')) {
+        return responder(404, 'Not found');
       }
+
+      const limitado = await limitar(peticion.method === 'GET' ? 'lectura' : 'escritura', ip);
+      if (limitado) return limitado;
+
+      if (ruta === '/products') return await coleccion(peticion);
+      if (ruta.startsWith('/products/verification/')) {
+        if (peticion.method !== 'GET') {
+          return responder(405, 'Method not allowed', { Allow: 'GET' });
+        }
+        const id = leerId(ruta.slice('/products/verification/'.length));
+        return responder(200, id ? await almacen.existe(id) : false);
+      }
+      return await elemento(peticion, leerId(ruta.slice('/products/'.length)));
     } catch {
       return responder(500, 'Internal error');
     }

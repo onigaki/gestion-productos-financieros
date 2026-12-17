@@ -49,7 +49,6 @@ const montar = ({ claveAdmin = '', maximoProductos, escritura = 100 } = {}) => {
       new Request(`http://localhost${ruta}`, {
         method,
         headers: {
-          authorId: '1001',
           ...(body !== undefined && { 'Content-Type': 'application/json', Origin: ORIGEN }),
           ...headers,
         },
@@ -66,18 +65,25 @@ describe('API de productos', () => {
   let api;
   beforeEach(() => (api = montar()));
 
-  it('lista los 100 productos iniciales con cabeceras de seguridad', async () => {
+  it('lista los 100 productos iniciales dentro de data, con cabeceras de seguridad', async () => {
     const respuesta = await api.pedir('/bp/products');
 
     assert.equal(respuesta.status, 200);
-    assert.equal((await respuesta.json()).length, 100);
+    assert.equal((await respuesta.json()).data.length, 100);
     assert.equal(respuesta.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(respuesta.headers.get('cache-control'), 'no-store');
   });
 
-  it('exige el encabezado authorId', async () => {
-    const respuesta = await api.pedir('/bp/products', { headers: { authorId: '' } });
-    assert.equal(respuesta.status, 400);
+  it('devuelve un producto por id y 404 si no existe', async () => {
+    const existente = await api.pedir('/bp/products/trj-crd');
+    const inexistente = await api.pedir('/bp/products/nada');
+
+    assert.equal((await existente.json()).id, 'trj-crd');
+    assert.equal(inexistente.status, 404);
+    assert.deepEqual(await inexistente.json(), {
+      name: 'NotFoundError',
+      message: 'Not product found with that identifier',
+    });
   });
 
   it('rechaza otros sitios y la visita directa desde el navegador', async () => {
@@ -97,11 +103,14 @@ describe('API de productos', () => {
     });
 
     assert.equal(respuesta.status, 200);
-    assert.deepEqual(await respuesta.json(), valido);
+    assert.deepEqual(await respuesta.json(), {
+      message: 'Product added successfully',
+      data: valido,
+    });
     assert.equal(await api.almacen.existe('nuevo-1'), true);
   });
 
-  it('responde 206 con los errores de cada campo inválido', async () => {
+  it('responde 400 con los errores de cada campo inválido', async () => {
     const respuesta = await api.pedir('/bp/products', {
       method: 'POST',
       body: {
@@ -114,8 +123,10 @@ describe('API de productos', () => {
       },
     });
 
-    assert.equal(respuesta.status, 206);
-    assert.deepEqual(Object.keys(await respuesta.json()).sort(), [
+    const { name, errors } = await respuesta.json();
+    assert.equal(respuesta.status, 400);
+    assert.equal(name, 'BadRequestError');
+    assert.deepEqual(errors.map(({ property }) => property).sort(), [
       'date_release',
       'date_revision',
       'description',
@@ -136,8 +147,9 @@ describe('API de productos', () => {
     });
 
     assert.equal(repetido.status, 400);
+    assert.equal((await repetido.json()).message, 'Duplicate identifier found in the database');
     assert.equal(lleno.status, 400);
-    assert.equal(await lleno.text(), 'Product limit reached');
+    assert.equal((await lleno.json()).message, 'Product limit reached');
   });
 
   it('rechaza cuerpos que no son JSON, demasiado grandes o con otro tipo de contenido', async () => {
@@ -155,15 +167,20 @@ describe('API de productos', () => {
     assert.deepEqual([roto.status, grande.status, otroTipo.status], [400, 413, 415]);
   });
 
-  it('actualiza un producto existente y rechaza uno inexistente', async () => {
-    const existente = await api.pedir('/bp/products', {
+  it('actualiza el producto de la ruta y rechaza uno inexistente', async () => {
+    const existente = await api.pedir('/bp/products/trj-crd', {
       method: 'PUT',
-      body: { ...valido, id: 'trj-crd' },
+      body: { ...valido, id: 'otro-id' },
     });
-    const inexistente = await api.pedir('/bp/products', { method: 'PUT', body: valido });
+    const inexistente = await api.pedir('/bp/products/nada', { method: 'PUT', body: valido });
 
     assert.equal(existente.status, 200);
-    assert.equal(inexistente.status, 401);
+    assert.deepEqual(await existente.json(), {
+      message: 'Product updated successfully',
+      data: { ...valido, id: 'trj-crd' },
+    });
+    assert.equal(await api.almacen.existe('otro-id'), false);
+    assert.equal(inexistente.status, 404);
   });
 
   it('al editar conserva una liberación pasada, pero no acepta otra fecha pasada', async () => {
@@ -175,42 +192,45 @@ describe('API de productos', () => {
     };
     await api.almacen.guardar(antiguo);
 
-    const conservada = await api.pedir('/bp/products', {
+    const conservada = await api.pedir('/bp/products/antiguo', {
       method: 'PUT',
       body: { ...antiguo, name: 'Nombre cambiado' },
     });
-    const cambiada = await api.pedir('/bp/products', {
+    const cambiada = await api.pedir('/bp/products/antiguo', {
       method: 'PUT',
       body: { ...antiguo, date_release: '2026-12-02', date_revision: '2027-12-02' },
     });
 
     assert.equal(conservada.status, 200);
-    assert.equal(cambiada.status, 206);
-    assert.ok((await cambiada.json()).date_release);
+    assert.equal(cambiada.status, 400);
+    assert.deepEqual(
+      (await cambiada.json()).errors.map(({ property }) => property),
+      ['date_release'],
+    );
   });
 
   it('elimina un producto y avisa si no existe', async () => {
-    const primera = await api.pedir('/bp/products?id=trj-crd', { method: 'DELETE' });
-    const segunda = await api.pedir('/bp/products?id=trj-crd', { method: 'DELETE' });
-    const invalida = await api.pedir('/bp/products?id=', { method: 'DELETE' });
+    const primera = await api.pedir('/bp/products/trj-crd', { method: 'DELETE' });
+    const segunda = await api.pedir('/bp/products/trj-crd', { method: 'DELETE' });
 
-    assert.deepEqual([primera.status, segunda.status, invalida.status], [200, 404, 400]);
+    assert.deepEqual(await primera.json(), { message: 'Product removed successfully' });
+    assert.equal(segunda.status, 404);
   });
 
   it('verifica si un identificador existe', async () => {
-    const existe = await api.pedir('/bp/products/verification?id=trj-crd');
-    const libre = await api.pedir('/bp/products/verification?id=libre');
-    const larga = await api.pedir(`/bp/products/verification?id=${'x'.repeat(11)}`);
+    const existe = await api.pedir('/bp/products/verification/trj-crd');
+    const libre = await api.pedir('/bp/products/verification/libre');
+    const larga = await api.pedir(`/bp/products/verification/${'x'.repeat(11)}`);
 
     assert.equal(await existe.json(), true);
     assert.equal(await libre.json(), false);
-    assert.equal(larga.status, 400);
+    assert.equal(await larga.json(), false);
   });
 
   it('limita las escrituras por cliente', async () => {
     const limitada = montar({ escritura: 1 });
-    await limitada.pedir('/bp/products?id=trj-crd', { method: 'DELETE' });
-    const respuesta = await limitada.pedir('/bp/products?id=trj-deb', { method: 'DELETE' });
+    await limitada.pedir('/bp/products/trj-crd', { method: 'DELETE' });
+    const respuesta = await limitada.pedir('/bp/products/trj-deb', { method: 'DELETE' });
 
     assert.equal(respuesta.status, 429);
     assert.equal(respuesta.headers.get('retry-after'), '60');
@@ -245,7 +265,7 @@ describe('Administración', () => {
 
   it('restaura los productos iniciales con la contraseña correcta', async () => {
     const api = montar({ claveAdmin: 'secreta' });
-    await api.pedir('/bp/products?id=trj-crd', { method: 'DELETE' });
+    await api.pedir('/bp/products/trj-crd', { method: 'DELETE' });
 
     const respuesta = await restaurar(api, 'secreta');
 
