@@ -40,3 +40,8 @@ __screenshots__/
 # Archivos del sistema operativo
 .DS_Store
 Thumbs.db
+
+# Configuración local con secretos; se versiona solo la plantilla
+.env
+.env.*
+!.env.example

@@ -1,5 +1,7 @@
 module.exports = {
   preset: 'jest-preset-angular',
+  // Las pruebas de api-local usan el ejecutor de Node (npm run test:api).
+  roots: ['<rootDir>/src'],
   setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
   collectCoverageFrom: ['src/app/**/*.ts', '!src/app/**/*.spec.ts', '!src/app/**/index.ts'],
   moduleNameMapper: {
