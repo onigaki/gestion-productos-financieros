@@ -5,10 +5,8 @@ import { IProductoRepository } from '@application/repositories/contracts';
 import { ProductoModel, Usecase } from '@domain';
 
 /**
- * Listar los productos, del más reciente al más antiguo.
- *
- * @remarks
- * La API no informa la fecha de creación; se asume que responde en orden de creación.
+ * Listar los productos del más reciente al más antiguo. La API no informa la fecha de
+ * creación, así que se asume que responde en el orden en que se crearon.
  */
 @Injectable()
 export class GetProductosUseCase implements Usecase<void, Observable<ProductoModel[]>> {

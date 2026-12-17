@@ -13,10 +13,8 @@ import {
 } from '@domain';
 
 /**
- * Obtener un producto por su identificador.
- *
- * @remarks
- * La API no tiene un servicio para consultar uno solo, así que se busca en el listado.
+ * Obtener un producto por su identificador. Se busca en el listado porque la API no tiene
+ * un servicio para consultar uno solo.
  */
 @Injectable()
 export class GetProductoUseCase implements Usecase<Param<string>, Observable<ProductoModel>> {
