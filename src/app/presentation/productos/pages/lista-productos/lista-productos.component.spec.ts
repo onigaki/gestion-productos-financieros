@@ -46,7 +46,7 @@ describe('ListaProductosComponent', () => {
   beforeEach(() => {
     obtenerProductos.mockReset().mockReturnValue(of(productos));
     eliminarProducto.mockReset().mockReturnValue(of(undefined));
-    // jsdom no implementa el elemento dialog modal.
+    /** jsdom no implementa el elemento dialog modal. */
     HTMLDialogElement.prototype.showModal = jest.fn();
   });
 

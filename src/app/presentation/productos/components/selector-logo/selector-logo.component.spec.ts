@@ -21,7 +21,7 @@ describe('SelectorLogoComponent', () => {
     await fixture.whenStable();
     const elemento: HTMLElement = fixture.nativeElement;
     const panel = elemento.querySelector<HTMLElement>('.panel')!;
-    // jsdom no implementa el atributo popover.
+    /** jsdom no implementa el atributo popover. */
     panel.hidePopover = jest.fn();
 
     return { fixture, elemento, panel, control: fixture.componentInstance.control };

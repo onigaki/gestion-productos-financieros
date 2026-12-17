@@ -69,7 +69,7 @@ describe('FormularioProductoComponent', () => {
         campo(id).dispatchEvent(new Event('input'));
         campo(id).dispatchEvent(new Event('blur'));
       }
-      // Deja pasar la espera de la verificación del identificador.
+      /** Deja pasar la espera de la verificación del identificador. */
       await new Promise((resolver) => setTimeout(resolver, 350));
       await fixture.whenStable();
     };

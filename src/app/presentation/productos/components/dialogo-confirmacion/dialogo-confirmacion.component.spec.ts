@@ -19,7 +19,7 @@ class AnfitrionComponent {
 
 describe('DialogoConfirmacionComponent', () => {
   beforeEach(() => {
-    // jsdom no implementa el elemento dialog modal.
+    /** jsdom no implementa el elemento dialog modal. */
     HTMLDialogElement.prototype.showModal = jest.fn();
     TestBed.configureTestingModule({ providers: [provideTranslateService()] });
   });
