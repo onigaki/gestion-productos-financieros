@@ -22,7 +22,7 @@ npm run api-local   # API simulada en http://localhost:3002
 npm start           # aplicación en http://localhost:4200
 ```
 
-La API simulada reproduce el contrato de la API real, guarda los datos en memoria (se pierden al reiniciarla) y carga 12 productos de ejemplo. Para usar la API remota en lugar de la simulada:
+La API simulada reproduce el contrato de la API real, guarda los datos en memoria (se pierden al reiniciarla) y carga 100 productos de ejemplo ficticios. Para usar la API remota en lugar de la simulada:
 
 ```bash
 npm run start:remote

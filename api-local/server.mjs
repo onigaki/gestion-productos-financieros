@@ -9,60 +9,12 @@
  */
 import { createServer } from 'node:http';
 
+import { crearCatalogo } from './catalogo.mjs';
+
 const PUERTO = 3002;
 const CAMPOS_REQUERIDOS = ['id', 'name', 'description', 'logo', 'date_release', 'date_revision'];
 
-const CATALOGO = [
-  [
-    'trj-crd',
-    'Tarjeta de crédito',
-    'Tarjeta de consumo bajo la modalidad de crédito',
-    'tarjeta-credito',
-  ],
-  [
-    'trj-deb',
-    'Tarjeta de débito',
-    'Tarjeta para pagar con el saldo de la cuenta',
-    'tarjeta-debito',
-  ],
-  ['cta-aho', 'Cuenta de ahorros', 'Cuenta que genera intereses sobre el saldo', 'cuenta-ahorros'],
-  ['cta-cor', 'Cuenta corriente', 'Cuenta para manejar pagos y cheques', 'cuenta-corriente'],
-  ['prs-con', 'Préstamo de consumo', 'Crédito para gastos personales a plazo fijo', 'prestamo'],
-  ['inv-plz', 'Depósito a plazo', 'Inversión con una tasa pactada por un plazo', 'inversion'],
-  [
-    'trj-emp',
-    'Tarjeta empresarial',
-    'Tarjeta de crédito para gastos de la empresa',
-    'tarjeta-credito',
-  ],
-  ['trj-pre', 'Tarjeta prepago', 'Tarjeta recargable sin cuenta asociada', 'tarjeta-debito'],
-  [
-    'cta-met',
-    'Cuenta de ahorro programado',
-    'Ahorro mensual con una meta definida',
-    'cuenta-ahorros',
-  ],
-  ['cta-nom', 'Cuenta de nómina', 'Cuenta para recibir el sueldo sin costo', 'cuenta-corriente'],
-  ['prs-viv', 'Préstamo de vivienda', 'Crédito hipotecario para compra de casa', 'prestamo'],
-  ['inv-fon', 'Fondo de inversión', 'Inversión colectiva administrada por expertos', 'inversion'],
-];
-
-const productos = new Map(
-  CATALOGO.map(([id, name, description, icono], indice) => {
-    const dia = String(indice + 1).padStart(2, '0');
-    return [
-      id,
-      {
-        id,
-        name,
-        description,
-        logo: `assets/imagenes/productos/${icono}.svg`,
-        date_release: `2027-01-${dia}`,
-        date_revision: `2028-01-${dia}`,
-      },
-    ];
-  }),
-);
+const productos = new Map(crearCatalogo().map((producto) => [producto.id, producto]));
 
 /**
  * Envía una respuesta en texto plano o JSON.
