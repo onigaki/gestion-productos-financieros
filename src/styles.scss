@@ -13,6 +13,7 @@
   --color-texto: #222;
   --color-secundario-suave: #e9ebf3;
   --color-peligro: #e5252a;
+  --fuente: 'Inter Variable', system-ui, sans-serif;
 }
 
 *,
@@ -25,7 +26,14 @@ body {
   margin: 0;
   background: var(--color-fondo);
   color: var(--color-texto);
-  font-family: system-ui, sans-serif;
+  font-family: var(--fuente);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
 }
 
 /* Visible solo para lectores de pantalla. */
