@@ -8,10 +8,8 @@ import { LogoProductoComponent } from '../logo-producto';
 import { MenuAccionesComponent } from '../menu-acciones';
 
 /**
- * Tabla de productos, con filas de precarga mientras llegan los datos.
- *
- * @remarks
- * Cuando no hay productos muestra el contenido que recibe entre sus etiquetas.
+ * Tabla de productos con filas de precarga mientras llegan los datos. Sin productos, muestra
+ * el contenido que recibe entre sus etiquetas.
  */
 @Component({
   selector: 'app-tabla-productos',

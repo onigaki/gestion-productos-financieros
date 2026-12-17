@@ -41,7 +41,6 @@ import { TranslatePipe } from '@ngx-translate/core';
       text-align: center;
     }
 
-    // El código lleva debajo una franja con el color de acento de la marca.
     .codigo {
       margin: 0 0 1rem;
       padding-bottom: 0.5rem;

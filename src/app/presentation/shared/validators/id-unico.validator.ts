@@ -4,10 +4,8 @@ import { catchError, map, of, switchMap, timer } from 'rxjs';
 import { IProductoInteractor } from '@application/interactors/contracts';
 
 /**
- * Comprueba con la API que el identificador no exista.
- *
- * @remarks
- * Espera a que el usuario deje de escribir antes de consultar.
+ * Comprueba con la API que el identificador no exista, después de que el usuario deja de
+ * escribir.
  *
  * @param interactor - Acceso a los productos.
  * @param espera - Milisegundos de espera antes de consultar.

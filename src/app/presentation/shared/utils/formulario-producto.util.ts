@@ -6,12 +6,18 @@ import { fechaDesdeHoy, logoValido, sinEspacios, textoRequerido } from '../valid
 
 /**
  * Crea un campo de texto obligatorio.
+ *
+ * @param validadores - Validaciones adicionales del campo.
+ * @returns El control, que nunca vale `null`.
  */
 const campo = (...validadores: (typeof Validators)['required'][]) =>
   new FormControl('', { nonNullable: true, validators: [textoRequerido, ...validadores] });
 
 /**
- * Longitud mínima y máxima de un campo.
+ * Validaciones de longitud mínima y máxima de un campo.
+ *
+ * @param limites - Longitudes permitidas.
+ * @returns Las dos validaciones.
  */
 const longitud = ({ minimo, maximo }: { minimo: number; maximo: number }) => [
   Validators.minLength(minimo),

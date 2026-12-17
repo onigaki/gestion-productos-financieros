@@ -5,10 +5,8 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { filter, map } from 'rxjs';
 
 /**
- * Cabecera con la marca y el selector de idioma.
- *
- * @remarks
- * El selector de idioma solo aparece en el listado, para no cambiar de idioma a mitad de un formulario.
+ * Cabecera con la marca y el selector de idioma, que solo aparece en el listado para no
+ * cambiar de idioma a mitad de un formulario.
  */
 @Component({
   selector: 'app-cabecera',
@@ -45,7 +43,6 @@ import { filter, map } from 'rxjs';
   styles: `
     @use 'responsive';
 
-    // Tres columnas: la marca queda centrada aunque el selector de idioma ocupe la derecha.
     .cabecera {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -55,7 +52,6 @@ import { filter, map } from 'rxjs';
       box-shadow: var(--sombra-sm);
     }
 
-    // En móvil no hay espacio para centrar la marca junto al selector: va a la izquierda.
     .cabecera:has(.cabecera__idiomas) {
       @include responsive.movil {
         grid-template-columns: 1fr auto;
@@ -73,7 +69,6 @@ import { filter, map } from 'rxjs';
       border-radius: var(--radio-sm);
     }
 
-    // Selector segmentado: la opción activa se ve como una píldora elevada.
     .cabecera__idiomas {
       display: flex;
       justify-self: end;

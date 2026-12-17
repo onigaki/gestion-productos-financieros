@@ -18,8 +18,8 @@ import { LOGOS_SUGERIDOS } from '../../../shared/const';
  * Campo para elegir el logo de un producto entre los iconos incluidos o con una dirección propia.
  *
  * @remarks
- * Se comporta como un control de formulario: su valor es siempre la dirección de la imagen.
- * Usa el atributo nativo `popover`, que cierra el panel con Escape o al hacer clic fuera.
+ * Funciona como control de formulario y su valor es siempre la dirección de la imagen. Usa el
+ * atributo nativo `popover`, que cierra el panel con Escape o al hacer clic fuera.
  */
 @Component({
   selector: 'app-selector-logo',
@@ -76,12 +76,23 @@ export class SelectorLogoComponent implements ControlValueAccessor {
   );
 
   private readonly traductor = inject(TranslateService);
+  /**
+   * Botón que abre el panel.
+   */
   private readonly boton = viewChild.required<ElementRef<HTMLElement>>('boton');
+  /**
+   * Avisa al formulario de un cambio de valor.
+   */
   private alCambiar: (valor: string) => void = () => undefined;
+  /**
+   * Avisa al formulario de que el campo fue visitado.
+   */
   private alTocar: () => void = () => undefined;
 
   /**
    * Muestra en el campo el valor recibido del formulario.
+   *
+   * @param valor - Valor del control.
    */
   public writeValue(valor: string | null): void {
     this.valor.set(valor ?? '');
@@ -89,6 +100,8 @@ export class SelectorLogoComponent implements ControlValueAccessor {
 
   /**
    * Registra la función que avisa al formulario de un cambio de valor.
+   *
+   * @param fn - Función que recibe el nuevo valor.
    */
   public registerOnChange(fn: (valor: string) => void): void {
     this.alCambiar = fn;
@@ -96,6 +109,8 @@ export class SelectorLogoComponent implements ControlValueAccessor {
 
   /**
    * Registra la función que avisa al formulario de que el campo fue visitado.
+   *
+   * @param fn - Función que marca el campo como visitado.
    */
   public registerOnTouched(fn: () => void): void {
     this.alTocar = fn;
@@ -103,6 +118,8 @@ export class SelectorLogoComponent implements ControlValueAccessor {
 
   /**
    * Bloquea o libera el campo según el estado del control.
+   *
+   * @param deshabilitado - Indica si el control está deshabilitado.
    */
   public setDisabledState(deshabilitado: boolean): void {
     this.deshabilitado.set(deshabilitado);
@@ -151,6 +168,11 @@ export class SelectorLogoComponent implements ControlValueAccessor {
     this.cambiar((evento.target as HTMLInputElement).value.trim());
   }
 
+  /**
+   * Guarda el valor y avisa al formulario.
+   *
+   * @param valor - Dirección de la imagen.
+   */
   private cambiar(valor: string): void {
     this.valor.set(valor);
     this.alCambiar(valor);

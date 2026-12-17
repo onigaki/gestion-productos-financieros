@@ -4,10 +4,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AvisosService } from '../../shared/services';
 
 /**
- * Zona fija, abajo de la pantalla, donde aparecen los avisos sin mover el contenido.
- *
- * @remarks
- * La zona existe desde el inicio para que los lectores de pantalla anuncien cada aviso nuevo.
+ * Zona fija abajo de la pantalla donde aparecen los avisos sin mover el contenido. Existe
+ * desde el inicio para que los lectores de pantalla anuncien cada aviso nuevo.
  */
 @Component({
   selector: 'app-avisos',
@@ -70,7 +68,6 @@ import { AvisosService } from '../../shared/services';
       }
     }
 
-    // Cada acción tiene su color y su icono, así el color nunca es la única señal.
     .aviso {
       --tono: var(--color-primario);
       --tono-suave: var(--color-primario-suave);

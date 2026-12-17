@@ -10,9 +10,8 @@ const SEPARACION = 4;
  * Menú desplegable con las acciones de un producto.
  *
  * @remarks
- * Usa el atributo nativo `popover`, que cierra el menú con Escape o al hacer clic fuera, devuelve
- * el foco al botón y lo dibuja por encima de la tabla sin que esta lo recorte. Se abre a la
- * izquierda del botón para no tapar el de la fila siguiente y se recorre con las flechas.
+ * Usa el atributo nativo `popover`, que lo cierra con Escape o al hacer clic fuera y lo dibuja
+ * sobre la tabla. Se abre a la izquierda del botón y se recorre con las flechas.
  */
 @Component({
   selector: 'app-menu-acciones',
@@ -34,6 +33,9 @@ export class MenuAccionesComponent {
    */
   public readonly eliminar = output<void>();
 
+  /**
+   * Botón que abre el menú.
+   */
   private readonly boton = viewChild.required<ElementRef<HTMLElement>>('boton');
 
   /**
@@ -85,6 +87,12 @@ export class MenuAccionesComponent {
     opciones[destino[evento.key]].focus();
   }
 
+  /**
+   * Opciones del menú que pueden recibir el foco.
+   *
+   * @param menu - Elemento del menú.
+   * @returns Las opciones en el orden en que se muestran.
+   */
   private opciones(menu: HTMLElement): HTMLElement[] {
     return [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')];
   }

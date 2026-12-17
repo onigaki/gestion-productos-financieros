@@ -5,18 +5,30 @@ import { Aviso } from '../interfaces';
 import { TipoAviso } from '../types';
 
 /**
- * Muestra un aviso a la vez y lo cierra solo cuando pasa su tiempo.
- *
- * @remarks
- * La cuenta se detiene mientras el aviso tiene el puntero o el foco encima, para que se pueda leer
- * con calma.
+ * Muestra un aviso a la vez y lo cierra solo cuando pasa su tiempo. La cuenta se detiene
+ * mientras el aviso tiene el puntero o el foco encima.
  */
 @Injectable({ providedIn: 'root' })
 export class AvisosService {
+  /**
+   * Aviso visible, o `null` si no hay ninguno.
+   */
   private readonly actual = signal<Aviso | null>(null);
+  /**
+   * Cuenta pendiente para cerrar el aviso.
+   */
   private temporizador?: ReturnType<typeof setTimeout>;
+  /**
+   * Momento en que empezó la cuenta actual, en milisegundos.
+   */
   private inicio = 0;
+  /**
+   * Tiempo que le falta al aviso, en milisegundos.
+   */
   private restante = 0;
+  /**
+   * Último identificador asignado.
+   */
   private siguienteId = 0;
 
   /**

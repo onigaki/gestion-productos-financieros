@@ -2,6 +2,9 @@ import { ProductoModel } from '@domain';
 
 /**
  * Quita tildes y mayúsculas para comparar textos.
+ *
+ * @param texto - Texto original.
+ * @returns El texto normalizado.
  */
 const normalizar = (texto: string) =>
   texto

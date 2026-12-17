@@ -14,11 +14,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { MensajeError } from '../../../shared/interfaces';
 
 /**
- * Ventana modal que pide confirmar una acción.
+ * Ventana modal que pide confirmar una acción; usa el elemento nativo `dialog`, que bloquea
+ * el resto de la página.
  *
  * @remarks
- * Se muestra al crearse y usa el elemento nativo `dialog`, que bloquea el resto de la página.
- * Quien la usa decide cuándo crearla y destruirla; al destruirse devuelve el foco al elemento
+ * Quien la usa decide cuándo crearla y destruirla. Al destruirse devuelve el foco al elemento
  * que lo tenía antes de abrirse, si sigue en la página.
  */
 @Component({
@@ -50,8 +50,14 @@ export class DialogoConfirmacionComponent {
    */
   public readonly cancelar = output<void>();
 
+  /**
+   * Elemento `dialog` de la plantilla.
+   */
   private readonly dialogo = viewChild.required<ElementRef<HTMLDialogElement>>('dialogo');
 
+  /**
+   * Abre la ventana al dibujarse y prepara la devolución del foco al cerrarse.
+   */
   public constructor() {
     const anterior = inject(DOCUMENT).activeElement;
 

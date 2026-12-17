@@ -15,11 +15,8 @@ const ICONO_INCLUIDO = new RegExp(
 const EXTENSION_IMAGEN = new RegExp(`\\.(${FORMATO_LOGO.extensiones.join('|')})$`, 'i');
 
 /**
- * Acepta un icono incluido o una imagen en una dirección `https`, igual que la API.
- *
- * @remarks
- * Un campo vacío lo resuelve la validación de obligatorio. La extensión se busca en la ruta,
- * sin tener en cuenta los parámetros de la dirección.
+ * Acepta un icono incluido o una imagen en una dirección `https`, igual que la API. La
+ * extensión se busca en la ruta, sin los parámetros; el campo vacío lo resuelve otra validación.
  *
  * @param control - Campo del logo.
  * @returns El error `logoInvalido` o `logoNoImagen`, o `null` si es válido.

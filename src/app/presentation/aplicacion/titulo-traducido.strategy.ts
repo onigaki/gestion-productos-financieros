@@ -11,6 +11,9 @@ import { Subscription } from 'rxjs';
 export class TituloTraducidoStrategy extends TitleStrategy {
   private readonly titulo = inject(Title);
   private readonly traductor = inject(TranslateService);
+  /**
+   * Suscripción al título de la ruta anterior; se cancela al navegar.
+   */
   private suscripcion?: Subscription;
 
   /**

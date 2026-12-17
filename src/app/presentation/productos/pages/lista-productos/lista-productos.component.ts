@@ -46,7 +46,13 @@ export class ListaProductosComponent {
   private readonly iProductoInteractor = inject(IProductoInteractor);
   private readonly router = inject(Router);
   private readonly avisos = inject(AvisosService);
+  /**
+   * Campo de búsqueda.
+   */
   private readonly buscador = viewChild.required<ElementRef<HTMLInputElement>>('buscador');
+  /**
+   * Posición horizontal donde empezó el último toque.
+   */
   private inicioDeslizamiento = 0;
 
   /**

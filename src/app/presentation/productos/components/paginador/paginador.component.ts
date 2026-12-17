@@ -2,10 +2,8 @@ import { Component, computed, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
- * Flechas y puntos para moverse entre las páginas de un listado.
- *
- * @remarks
- * Con muchas páginas cambia los puntos por la posición en números, para no ocupar más de una línea.
+ * Flechas y puntos para moverse entre las páginas de un listado. Con muchas páginas cambia
+ * los puntos por la posición en números, para no ocupar más de una línea.
  */
 @Component({
   selector: 'app-paginador',

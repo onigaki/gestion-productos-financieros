@@ -87,6 +87,9 @@ export class FormularioProductoComponent {
    */
   private readonly eventos = toSignal(this.formulario.events);
 
+  /**
+   * Calcula la fecha de revisión al cambiar la de liberación y carga el producto al llegar.
+   */
   public constructor() {
     const { fechaLiberacion, fechaRevision } = this.formulario.controls;
 
@@ -171,10 +174,8 @@ export class FormularioProductoComponent {
   }
 
   /**
-   * Muestra los datos de un producto y bloquea su identificador.
-   *
-   * @remarks
-   * Marca los campos como usados para que se vean los datos que ya no cumplen las validaciones.
+   * Muestra los datos de un producto y bloquea su identificador. Marca los campos como usados
+   * para que se vean los datos que ya no cumplen las validaciones.
    *
    * @param producto - Producto que se edita.
    */
