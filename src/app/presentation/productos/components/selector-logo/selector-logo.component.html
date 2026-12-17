@@ -1,7 +1,7 @@
 <button
   #boton
   type="button"
-  class="disparador"
+  class="control disparador"
   [id]="idControl()"
   [disabled]="deshabilitado()"
   [attr.popovertarget]="idControl() + '-panel'"
@@ -46,6 +46,7 @@
     <span>{{ 'formulario.logoDireccion' | translate }}</span>
     <input
       type="url"
+      class="control"
       placeholder="https://"
       autocomplete="off"
       [value]="direccionExterna()"

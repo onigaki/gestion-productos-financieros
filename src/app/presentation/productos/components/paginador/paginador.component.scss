@@ -21,8 +21,8 @@
   line-height: 1;
   cursor: pointer;
   transition:
-    background 0.15s,
-    border-color 0.15s;
+    background var(--transicion),
+    border-color var(--transicion);
 
   &:first-child {
     grid-area: anterior;
@@ -86,11 +86,4 @@
   grid-area: centro;
   color: var(--color-secundario);
   font-size: 0.8125rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flecha,
-  .punto::after {
-    transition: none;
-  }
 }
