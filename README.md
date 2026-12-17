@@ -53,7 +53,7 @@ Detalles de comportamiento:
 
 - Los productos más recientes aparecen primero.
 - La fecha de revisión se calcula automáticamente un año después de la de liberación.
-- El logo se elige entre iconos incluidos o con la dirección de una imagen propia.
+- El logo se elige entre iconos incluidos o con la dirección `https` de una imagen propia (png, jpg, webp o svg).
 - Los errores de la API (conexión, validación, permisos, recurso no encontrado) se muestran con un mensaje visible.
 
 ## Comandos
@@ -155,7 +155,7 @@ La aplicación no tiene inicio de sesión: cualquiera puede consultar y modifica
 | ------------------------------------------------------------------------------ | --------- |
 | Validación de cada campo con las mismas reglas del formulario                  | API y app |
 | Solo se guardan los campos del contrato; el resto se descarta                  | API       |
-| Logo limitado a iconos incluidos o direcciones `https`                         | API y app |
+| Logo limitado a iconos incluidos o imágenes `https` (png, jpg, webp o svg)     | API y app |
 | Tamaño máximo del cuerpo (4 KB) y tipo `application/json`                      | API       |
 | Límite de peticiones por cliente (lectura, escritura y administración)         | API       |
 | Tope de 300 productos                                                          | API       |

@@ -22,6 +22,11 @@ export const LIMITES = {
  * Carpeta de los iconos incluidos en la aplicación.
  */
 const CARPETA_ICONOS = /^assets\/imagenes\/productos\/[a-z0-9-]+\.svg$/;
+
+/**
+ * Extensiones de imagen aceptadas en una dirección externa.
+ */
+const EXTENSION_IMAGEN = /\.(png|jpe?g|webp|svg)$/i;
 /**
  * Fecha con el formato `AAAA-MM-DD`.
  */
@@ -60,7 +65,7 @@ export const sumarUnAnio = (texto) => {
 };
 
 /**
- * Indica si un logo es uno de los iconos incluidos o una dirección `https` válida.
+ * Indica si un logo es uno de los iconos incluidos o una imagen en una dirección `https`.
  *
  * @param logo - Valor recibido.
  * @returns `true` si se acepta.
@@ -70,7 +75,8 @@ export const esLogoValido = (logo) => {
   if (CARPETA_ICONOS.test(logo)) return true;
 
   try {
-    return new URL(logo).protocol === 'https:';
+    const { protocol, pathname } = new URL(logo);
+    return protocol === 'https:' && EXTENSION_IMAGEN.test(pathname);
   } catch {
     return false;
   }
@@ -115,7 +121,8 @@ export const validarProducto = (cuerpo, hoy = new Date()) => {
   const errorDescripcion = validarTexto(description, LIMITES.description);
   if (errorDescripcion) errores.description = errorDescripcion;
 
-  if (!esLogoValido(logo)) errores.logo = 'debe ser un icono incluido o una dirección https';
+  if (!esLogoValido(logo))
+    errores.logo = 'debe ser un icono incluido o una imagen https (png, jpg, jpeg, webp o svg)';
 
   const liberacion = leerFecha(date_release);
   const minima = new Date(

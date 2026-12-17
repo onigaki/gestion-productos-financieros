@@ -72,7 +72,8 @@
     "maximo": "At most {{requiredLength}} characters.",
     "fechaPasada": "The date must be today or later.",
     "verificacionFallida": "The ID could not be verified.",
-    "logoInvalido": "Invalid address!"
+    "logoInvalido": "Invalid address!",
+    "logoNoImagen": "Must be a png, jpg, webp or svg image!"
   },
   "dialogo": {
     "cancelar": "Cancel",

@@ -233,9 +233,14 @@ describe('Administración', () => {
 });
 
 describe('Validación', () => {
-  it('acepta iconos incluidos y direcciones https, y rechaza el resto', () => {
+  it('acepta iconos incluidos e imágenes https, y rechaza el resto', () => {
     assert.equal(esLogoValido('assets/imagenes/productos/prestamo.svg'), true);
     assert.equal(esLogoValido('https://ejemplo.com/logo.png'), true);
+    assert.equal(esLogoValido('https://ejemplo.com/img/logo.JPEG?v=2'), true);
+    assert.equal(esLogoValido('https://ejemplo.com/logo.webp'), true);
+    assert.equal(esLogoValido('https://ejemplo.com/pagina.html'), false);
+    assert.equal(esLogoValido('https://ejemplo.com/documento.pdf?x=.png'), false);
+    assert.equal(esLogoValido('https://ejemplo.com/'), false);
     assert.equal(esLogoValido('http://ejemplo.com/logo.png'), false);
     assert.equal(esLogoValido('data:image/svg+xml,<svg/>'), false);
     assert.equal(esLogoValido('assets/../../secreto.svg'), false);

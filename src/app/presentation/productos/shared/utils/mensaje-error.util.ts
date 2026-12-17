@@ -25,6 +25,7 @@ const CLAVES: Readonly<Record<string, string>> = {
   idExistente: 'validaciones.idNoValido',
   sinEspacios: 'validaciones.idNoValido',
   logoInvalido: 'validaciones.logoInvalido',
+  logoNoImagen: 'validaciones.logoNoImagen',
   verificacionFallida: 'validaciones.verificacionFallida',
 };
 

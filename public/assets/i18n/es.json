@@ -72,7 +72,8 @@
     "maximo": "Máximo {{requiredLength}} caracteres.",
     "fechaPasada": "La fecha debe ser igual o posterior a hoy.",
     "verificacionFallida": "No se pudo verificar el ID.",
-    "logoInvalido": "Dirección no válida!"
+    "logoInvalido": "Dirección no válida!",
+    "logoNoImagen": "Debe ser una imagen png, jpg, webp o svg!"
   },
   "dialogo": {
     "cancelar": "Cancelar",
