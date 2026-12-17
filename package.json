@@ -4,7 +4,6 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "start:remote": "ng serve --proxy-config proxy.remote.conf.json",
     "api-local": "node --env-file-if-exists=.env api-local/server.mjs",
     "test:api": "node --test api-local/",
     "build": "ng build",

@@ -1,8 +1,0 @@
-{
-  "/bp": {
-    "target": "https://tribu-ti-staffing-desarrollo-afangwbmcrhucqfh.z01.azurefd.net",
-    "pathRewrite": { "^/bp": "/ipf-msa-productosfinancieros/bp" },
-    "changeOrigin": true,
-    "secure": true
-  }
-}
