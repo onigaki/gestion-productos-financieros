@@ -11,7 +11,7 @@ import { ExcepcionClienteError, MENSAJES_ERROR } from '@domain';
 import { environment } from '../../../environments/environment';
 
 /**
- * Clave del mensaje que corresponde a cada código HTTP.
+ * Clave del mensaje que corresponde a cada código HTTP; el 0 indica que no hubo conexión.
  */
 const MENSAJE_POR_ESTADO: Readonly<Record<number, string>> = {
   0: MENSAJES_ERROR.sinConexion,
@@ -33,12 +33,12 @@ const toError = (status: number) =>
   new ExcepcionClienteError(status, MENSAJE_POR_ESTADO[status] ?? MENSAJES_ERROR.inesperado);
 
 /**
- * Convierte los fallos HTTP en {@link ExcepcionClienteError}.
+ * Convierte los fallos de la API en {@link ExcepcionClienteError}; las peticiones ajenas a
+ * la API, como las traducciones, pasan sin cambios.
  *
  * @remarks
- * La API responde 206 ante datos inválidos y HttpClient lo trata como éxito,
- * por eso también se convierte en error. Las peticiones ajenas a la API, como las
- * traducciones, pasan sin cambios.
+ * La API responde 206 ante datos inválidos y HttpClient lo trata como éxito, por eso
+ * también se convierte en error.
  */
 export const errorInterceptor: HttpInterceptorFn = (request, next) => {
   if (!request.url.startsWith(environment.apiUrl)) {

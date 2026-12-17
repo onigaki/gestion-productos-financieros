@@ -13,6 +13,9 @@ import { environment } from '../../../../environments/environment';
 @Injectable()
 export class ProductoAdapter implements IProductoAdapter {
   private readonly http = inject(HttpClient);
+  /**
+   * Dirección del servicio de productos.
+   */
   private readonly url = `${environment.apiUrl}${ENDPOINTS.productos}`;
 
   /**
@@ -37,10 +40,10 @@ export class ProductoAdapter implements IProductoAdapter {
   }
 
   /**
-   * Elimina un producto.
+   * Elimina un producto. El servicio responde texto plano, no JSON.
    *
-   * @remarks
-   * Este servicio responde texto plano, no JSON.
+   * @param id - Identificador del producto.
+   * @returns Se completa al eliminarlo.
    */
   public eliminarProducto(id: string): Observable<void> {
     return this.http
