@@ -1,9 +1,6 @@
 /**
- * Productos de ejemplo con los que arranca la API.
- *
- * @remarks
- * Los datos son ficticios. Cada grupo usa uno de los iconos incluidos en la aplicación y los
- * productos se intercalan por grupo para que el listado no quede ordenado por tipo.
+ * Productos de ejemplo ficticios con los que arranca la API. Usan los iconos incluidos en la
+ * aplicación y se intercalan por grupo para que el listado no quede ordenado por tipo.
  *
  * @packageDocumentation
  */
@@ -132,6 +129,9 @@ const GRUPOS = {
  * Días entre la liberación de un producto y la del siguiente.
  */
 const DIAS_ENTRE_PRODUCTOS = 3;
+/**
+ * Un día en milisegundos.
+ */
 const UN_DIA = 24 * 60 * 60 * 1000;
 
 /**
@@ -149,11 +149,8 @@ const intercalar = () => {
 };
 
 /**
- * Crea los productos de ejemplo con el formato de la API.
- *
- * @remarks
- * Las fechas se calculan desde el día de creación, así el catálogo siempre empieza vigente
- * aunque se restaure meses después.
+ * Crea los productos de ejemplo con el formato de la API. Las fechas parten del día indicado
+ * para que el catálogo siempre empiece vigente, aunque se restaure meses después.
  *
  * @param hoy - Fecha de la primera liberación.
  * @returns Productos nuevos, ordenados del más antiguo al más reciente.

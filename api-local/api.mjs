@@ -1,11 +1,10 @@
 /**
- * API de productos con el mismo contrato de la API real, escrita con `Request` y `Response`
+ * API de productos con el contrato de la API real, escrita con `Request` y `Response`
  * estándar para que funcione igual en Node y en Cloudflare Workers.
  *
  * @remarks
- * Las rutas, los campos y las respuestas en inglés son parte de ese contrato. La protección se
- * hace en el servidor: validación estricta, límite de peticiones, tope de productos y rechazo de
- * peticiones de otros sitios. La contraseña solo protege la administración; nunca la usa la app.
+ * La protección está en el servidor: validación, límite de peticiones, tope de productos y
+ * rechazo de otros sitios. La contraseña solo protege la administración.
  *
  * @packageDocumentation
  */
@@ -127,6 +126,8 @@ export const crearApi = ({
   /**
    * Comprueba el límite de peticiones de una operación.
    *
+   * @param tipo - Operación: `lectura`, `escritura` o `admin`.
+   * @param ip - Dirección del cliente.
    * @returns La respuesta 429, o `null` si puede seguir.
    */
   const limitar = async (tipo, ip) =>
@@ -134,7 +135,13 @@ export const crearApi = ({
       ? null
       : responder(429, 'Too many requests', { 'Retry-After': '60' });
 
-  /** Atiende el alta y la actualización de un producto. */
+  /**
+   * Atiende el alta y la actualización de un producto.
+   *
+   * @param peticion - Petición recibida.
+   * @param esActualizacion - Indica si es una edición.
+   * @returns La respuesta de la operación.
+   */
   const guardar = async (peticion, esActualizacion) => {
     if (!peticion.headers.get('content-type')?.startsWith('application/json')) {
       return responder(415, 'Content-Type must be application/json');
@@ -167,7 +174,14 @@ export const crearApi = ({
     return responder(200, producto);
   };
 
-  /** Atiende las operaciones sobre la lista de productos. */
+  /**
+   * Atiende las operaciones sobre la lista de productos.
+   *
+   * @param peticion - Petición recibida.
+   * @param url - Dirección de la petición.
+   * @param ip - Dirección del cliente.
+   * @returns La respuesta de la operación.
+   */
   const productos = async (peticion, url, ip) => {
     if (!FORMATO_AUTOR.test(peticion.headers.get('authorid') ?? '')) {
       return responder(400, "Header 'authorId' is missing");
@@ -196,7 +210,14 @@ export const crearApi = ({
     }
   };
 
-  /** Comprueba si un identificador ya existe. */
+  /**
+   * Comprueba si un identificador ya existe.
+   *
+   * @param peticion - Petición recibida.
+   * @param url - Dirección de la petición.
+   * @param ip - Dirección del cliente.
+   * @returns `true` o `false` en JSON.
+   */
   const verificar = async (peticion, url, ip) => {
     if (peticion.method !== 'GET') return responder(405, 'Method not allowed', { Allow: 'GET' });
 
@@ -208,7 +229,13 @@ export const crearApi = ({
     return responder(200, await almacen.existe(id));
   };
 
-  /** Restaura los productos iniciales; requiere la contraseña de administración. */
+  /**
+   * Restaura los productos iniciales; requiere la contraseña de administración.
+   *
+   * @param peticion - Petición recibida.
+   * @param ip - Dirección del cliente.
+   * @returns La cantidad de productos restaurados.
+   */
   const restaurar = async (peticion, ip) => {
     if (!claveAdmin) return responder(404, 'Not found');
     if (peticion.method !== 'POST') return responder(405, 'Method not allowed', { Allow: 'POST' });
@@ -225,6 +252,10 @@ export const crearApi = ({
     return responder(200, { restaurados: await almacen.contar() });
   };
 
+  /**
+   * Rechaza las peticiones ajenas y envía cada una a su operación; cualquier fallo
+   * inesperado responde 500 sin detalles.
+   */
   return async (peticion, { ip = 'desconocida' } = {}) => {
     try {
       if (esAjena(peticion, origenes)) return responder(403, 'Forbidden');

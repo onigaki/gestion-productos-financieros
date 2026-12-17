@@ -2,8 +2,8 @@
  * Límite de peticiones por cliente en memoria, con ventanas fijas de tiempo.
  *
  * @remarks
- * Suficiente para un solo proceso. En la nube se reemplaza por el limitador de la plataforma,
- * que cumple el mismo contrato: `permitir(clave)` devuelve si la petición puede seguir.
+ * Sirve para un solo proceso. En la nube se usa el limitador de la plataforma, con el mismo
+ * contrato: `permitir(clave)` indica si la petición puede seguir.
  *
  * @packageDocumentation
  */

@@ -1,8 +1,6 @@
 /**
- * Almacén de productos en memoria; los datos se pierden al reiniciar.
- *
- * @remarks
- * Todos sus métodos son asíncronos para cumplir el mismo contrato que un almacén en base de datos.
+ * Almacén de productos en memoria; los datos se pierden al reiniciar. Sus métodos son
+ * asíncronos para cumplir el mismo contrato que un almacén en base de datos.
  *
  * @packageDocumentation
  */

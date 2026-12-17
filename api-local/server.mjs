@@ -1,10 +1,9 @@
 /**
- * Servidor local de la API de productos. No usa dependencias.
+ * Servidor local sin dependencias: traduce entre `node:http` y la API estándar de `api.mjs`.
  *
  * @remarks
- * Solo traduce entre `node:http` y la API estándar de `api.mjs`. Escucha únicamente en este
- * equipo y guarda los datos en memoria, así que se pierden al reiniciar. La configuración se lee
- * del archivo `.env` (ver `.env.example`).
+ * Escucha solo en este equipo y guarda los datos en memoria. La configuración se lee del
+ * archivo `.env` (ver `.env.example`).
  *
  * @packageDocumentation
  */
@@ -16,10 +15,22 @@ import { crearApi } from './api.mjs';
 import { crearCatalogo } from './catalogo.mjs';
 import { crearLimitador } from './limitador.mjs';
 
+/**
+ * Puerto de escucha; se cambia con `API_PUERTO`.
+ */
 const PUERTO = Number(process.env.API_PUERTO ?? 3002);
+/**
+ * Solo la interfaz local, para que la API no quede expuesta en la red.
+ */
 const HOST = '127.0.0.1';
+/**
+ * Un minuto en milisegundos.
+ */
 const UN_MINUTO = 60 * 1000;
 
+/**
+ * API con almacén en memoria y límites de 120 lecturas y 20 escrituras por minuto.
+ */
 const atender = crearApi({
   almacen: crearAlmacenMemoria(crearCatalogo),
   limitadores: {
@@ -31,6 +42,9 @@ const atender = crearApi({
   origenes: (process.env.API_ORIGENES ?? 'http://localhost:4200').split(','),
 });
 
+/**
+ * Convierte cada petición de Node en una `Request` estándar y devuelve la respuesta de la API.
+ */
 createServer(async (entrada, salida) => {
   const conCuerpo = !['GET', 'HEAD'].includes(entrada.method);
   const peticion = new Request(`http://${HOST}:${PUERTO}${entrada.url}`, {

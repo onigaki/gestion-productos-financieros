@@ -2,8 +2,8 @@
  * Validación de los productos que recibe la API, con las mismas reglas que el formulario.
  *
  * @remarks
- * Solo se aceptan los campos del contrato; cualquier otro se descarta. La comprobación de la
- * fecha admite un día de margen porque el navegador usa su zona horaria y el servidor, UTC.
+ * Solo se aceptan los campos del contrato. La fecha admite un día de margen porque el
+ * navegador usa su zona horaria y el servidor, UTC.
  *
  * @packageDocumentation
  */
@@ -11,10 +11,8 @@
 import REGLAS from '../src/app/domain/const/validaciones/reglas-producto.json' with { type: 'json' };
 
 /**
- * Límites de longitud de los textos, con los nombres de campo del contrato.
- *
- * @remarks
- * Salen de `reglas-producto.json`, el mismo archivo que usa el formulario.
+ * Límites de longitud con los nombres de campo del contrato; salen de `reglas-producto.json`,
+ * el mismo archivo que usa el formulario.
  */
 export const LIMITES = {
   id: REGLAS.limites.id,
@@ -42,6 +40,9 @@ const FORMATO_FECHA = /^\d{4}-\d{2}-\d{2}$/;
  * Identificador sin espacios ni caracteres de control.
  */
 const FORMATO_ID = /^[^\s\p{C}]+$/u;
+/**
+ * Un día en milisegundos.
+ */
 const UN_DIA = 24 * 60 * 60 * 1000;
 
 /**
