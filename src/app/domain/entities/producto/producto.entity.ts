@@ -18,15 +18,15 @@ export interface ProductoEntity {
    */
   description: string;
   /**
-   * URL del logo.
+   * Ruta de un icono incluido o dirección `https` de una imagen.
    */
   logo: string;
   /**
-   * Fecha de liberación.
+   * Fecha de liberación, con formato `YYYY-MM-DD`.
    */
   date_release: string;
   /**
-   * Fecha de revisión.
+   * Fecha de revisión, con formato `YYYY-MM-DD`.
    */
   date_revision: string;
 }

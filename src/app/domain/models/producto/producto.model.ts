@@ -17,7 +17,7 @@ export class ProductoModel {
    */
   public readonly descripcion: string;
   /**
-   * URL del logo.
+   * Ruta de un icono incluido o dirección `https` de una imagen.
    */
   public readonly logo: string;
   /**
@@ -30,6 +30,8 @@ export class ProductoModel {
   public readonly fechaRevision: string;
 
   /**
+   * Crea el producto a partir de sus datos.
+   *
    * @param data - Valores iniciales del producto.
    */
   public constructor(data: DatosProducto) {

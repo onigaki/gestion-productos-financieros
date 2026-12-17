@@ -15,7 +15,7 @@ export interface ProductoRequest {
    */
   descripcion: string;
   /**
-   * URL del logo.
+   * Ruta de un icono incluido o dirección `https` de una imagen.
    */
   logo: string;
   /**
