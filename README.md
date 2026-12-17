@@ -22,7 +22,7 @@ npm run api-local   # API simulada en http://localhost:3002
 npm start           # aplicación en http://localhost:4200
 ```
 
-La API simulada reproduce el contrato de la API real, guarda los datos en memoria (se pierden al reiniciarla) y carga 100 productos de ejemplo ficticios. Solo escucha en el propio equipo (`127.0.0.1`).
+La API simulada reproduce el contrato de la API real, guarda los datos en memoria (se pierden al reiniciarla) y carga 100 productos de ejemplo ficticios, con fechas de liberación que empiezan el día en que se inicia o se restaura. Solo escucha en el propio equipo (`127.0.0.1`).
 
 Su configuración es opcional y se toma del archivo `.env`, que no se versiona. Para crearlo se copia la plantilla:
 
@@ -52,9 +52,12 @@ npm run start:remote
 Detalles de comportamiento:
 
 - Los productos más recientes aparecen primero.
+- La fecha de liberación debe ser igual o posterior a hoy; al editar se conserva la fecha guardada aunque ya haya pasado.
 - La fecha de revisión se calcula automáticamente un año después de la de liberación.
 - El logo se elige entre iconos incluidos o con la dirección `https` de una imagen propia (png, jpg, webp o svg).
 - Los errores de la API (conexión, validación, permisos, recurso no encontrado) se muestran con un mensaje visible.
+- Una dirección inexistente muestra una página de no encontrada con un enlace al inicio.
+- El idioma se cambia desde el listado.
 
 ## Comandos
 
@@ -151,17 +154,17 @@ La aplicación se traduce con ngx-translate. Los textos están en `public/assets
 
 La aplicación no tiene inicio de sesión: cualquiera puede consultar y modificar los productos de ejemplo. Por eso la protección está en el servidor y no depende de lo que haga el navegador, que puede manipularse con DevTools o herramientas como `curl`.
 
-| Medida                                                                         | Dónde     |
-| ------------------------------------------------------------------------------ | --------- |
-| Validación de cada campo con las mismas reglas del formulario                  | API y app |
-| Solo se guardan los campos del contrato; el resto se descarta                  | API       |
-| Logo limitado a iconos incluidos o imágenes `https` (png, jpg, webp o svg)     | API y app |
-| Tamaño máximo del cuerpo (4 KB) y tipo `application/json`                      | API       |
-| Límite de peticiones por cliente (lectura, escritura y administración)         | API       |
-| Tope de 300 productos                                                          | API       |
-| Rechazo de peticiones de otros sitios y de visitas directas desde el navegador | API       |
-| Cabeceras de seguridad (`nosniff`, `no-store`, CSP restrictiva)                | API       |
-| Sin HTML dinámico, almacenamiento local ni secretos en el código publicado     | App       |
+| Medida                                                                           | Dónde     |
+| -------------------------------------------------------------------------------- | --------- |
+| Validación de cada campo con las mismas reglas, leídas de `reglas-producto.json` | API y app |
+| Solo se guardan los campos del contrato; el resto se descarta                    | API       |
+| Logo limitado a iconos incluidos o imágenes `https` (png, jpg, webp o svg)       | API y app |
+| Tamaño máximo del cuerpo (4 KB) y tipo `application/json`                        | API       |
+| Límite de peticiones por cliente (lectura, escritura y administración)           | API       |
+| Tope de 300 productos                                                            | API       |
+| Rechazo de peticiones de otros sitios y de visitas directas desde el navegador   | API       |
+| Cabeceras de seguridad (`nosniff`, `no-store`, CSP restrictiva)                  | API       |
+| Sin HTML dinámico, almacenamiento local ni secretos en el código publicado       | App       |
 
 El encabezado `authorId` forma parte del contrato, pero no es un secreto: viaja en el código del navegador.
 
@@ -175,7 +178,7 @@ Nunca la usa la aplicación. Se compara en tiempo constante y tiene su propio l�
 
 ## Pruebas y calidad
 
-- 99 pruebas unitarias de la aplicación con Jest y cobertura superior al 98 % de sentencias (`npm run test:coverage`).
-- 18 pruebas de la API simulada con el ejecutor de pruebas de Node (`npm run test:api`).
+- 113 pruebas unitarias de la aplicación con Jest y cobertura superior al 98 % de sentencias (`npm run test:coverage`).
+- 20 pruebas de la API simulada con el ejecutor de pruebas de Node (`npm run test:api`).
 - ESLint con reglas de Angular, accesibilidad de plantillas, límites entre capas y sintaxis TSDoc.
 - Prettier para el formato.
