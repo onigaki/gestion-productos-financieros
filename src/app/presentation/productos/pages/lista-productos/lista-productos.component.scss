@@ -48,8 +48,16 @@
 }
 
 .cantidad {
+  display: flex;
   grid-area: cantidad;
+  align-items: center;
   justify-self: end;
+  gap: 0.5rem;
+}
+
+// Solo se ve en móvil; en pantallas grandes basta con el selector, como en el diseño.
+.etiqueta-cantidad {
+  display: none;
 }
 
 .selector {
@@ -83,29 +91,66 @@
     font-size: 1rem;
   }
 
+  // El contador y la cantidad suben a una barra sobre la lista; abajo queda solo el paginador.
   .panel {
-    padding: 0.25rem 1rem 1rem;
+    display: grid;
+    grid-template-areas:
+      'contador cantidad'
+      'tabla tabla'
+      'paginas paginas';
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0;
+    background: none;
+    font-size: 0.875rem;
   }
 
-  // Paginador al centro y, debajo, el contador junto a la cantidad por página.
   .pie {
-    grid-template-areas:
-      'paginas paginas'
-      'contador cantidad';
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem 1rem;
-    padding-top: 1.25rem;
+    display: contents;
   }
 
   .contador {
-    justify-self: end;
+    padding: 0 0.25rem 0.75rem;
+    color: var(--color-secundario);
   }
 
   .cantidad {
-    justify-self: start;
+    padding-bottom: 0.75rem;
+  }
+
+  .etiqueta-cantidad {
+    display: inline;
+    color: var(--color-secundario);
   }
 
   .selector {
     height: 2.25rem;
+  }
+
+  .tabla,
+  .paginas,
+  .error {
+    grid-column: 1 / -1;
+    background: var(--color-superficie);
+  }
+
+  .tabla {
+    display: block;
+    grid-area: tabla;
+    padding: 0.25rem 1rem 0;
+    border-radius: 0.5rem;
+  }
+
+  .panel:has(.paginas) .tabla {
+    border-radius: 0.5rem 0.5rem 0 0;
+  }
+
+  .paginas {
+    padding: 1rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+
+  .error {
+    border-radius: 0.5rem;
   }
 }

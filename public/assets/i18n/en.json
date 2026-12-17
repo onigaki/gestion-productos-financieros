@@ -24,7 +24,8 @@
     "agregar": "Add",
     "acciones": "Actions",
     "editar": "Edit",
-    "eliminar": "Delete"
+    "eliminar": "Delete",
+    "mostrar": "Show"
   },
   "formulario": {
     "tituloRegistro": "Registration form",

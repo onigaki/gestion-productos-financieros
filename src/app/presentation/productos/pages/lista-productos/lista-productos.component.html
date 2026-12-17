@@ -25,6 +25,7 @@
     </div>
   } @else {
     <app-tabla-productos
+      class="tabla"
       [style.--sentido]="sentido()"
       (touchstart)="empezarDeslizamiento($event)"
       (touchend)="terminarDeslizamiento($event)"
@@ -49,16 +50,22 @@
         />
       }
 
-      <select
-        #selector
-        class="selector cantidad"
-        [attr.aria-label]="'productos.porPagina' | translate"
-        (change)="cantidad.set(+selector.value)"
-      >
-        @for (opcion of cantidades; track opcion) {
-          <option [value]="opcion" [selected]="opcion === cantidad()">{{ opcion }}</option>
-        }
-      </select>
+      <div class="cantidad">
+        <label class="etiqueta-cantidad" for="cantidad">{{
+          'productos.mostrar' | translate
+        }}</label>
+        <select
+          #selector
+          id="cantidad"
+          class="selector"
+          [attr.aria-label]="'productos.porPagina' | translate"
+          (change)="cantidad.set(+selector.value)"
+        >
+          @for (opcion of cantidades; track opcion) {
+            <option [value]="opcion" [selected]="opcion === cantidad()">{{ opcion }}</option>
+          }
+        </select>
+      </div>
     </footer>
   }
 </section>
