@@ -1,4 +1,12 @@
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  computed,
+  inject,
+  linkedSignal,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -35,6 +43,7 @@ const DESLIZAMIENTO_MINIMO = 50;
 export class ListaProductosComponent {
   private readonly iProductoInteractor = inject(IProductoInteractor);
   private readonly router = inject(Router);
+  private readonly buscador = viewChild.required<ElementRef<HTMLInputElement>>('buscador');
   private inicioDeslizamiento = 0;
 
   /**
@@ -113,6 +122,14 @@ export class ListaProductosComponent {
    * Clave de traducción del error al eliminar, si lo hubo.
    */
   protected readonly claveErrorEliminar = signal<string | null>(null);
+
+  /**
+   * Borra la búsqueda y deja el cursor en el buscador para escribir otra.
+   */
+  protected limpiarBusqueda(): void {
+    this.busqueda.set('');
+    this.buscador().nativeElement.focus();
+  }
 
   /**
    * Muestra otra página del listado.

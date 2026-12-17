@@ -25,7 +25,9 @@
     "acciones": "Actions",
     "editar": "Edit",
     "eliminar": "Delete",
-    "mostrar": "Show"
+    "mostrar": "Show",
+    "sinResultadosAyuda": "Try a different name or description.",
+    "limpiarBusqueda": "Clear search"
   },
   "formulario": {
     "tituloRegistro": "Registration form",

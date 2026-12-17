@@ -25,7 +25,9 @@
     "acciones": "Acciones",
     "editar": "Editar",
     "eliminar": "Eliminar",
-    "mostrar": "Mostrar"
+    "mostrar": "Mostrar",
+    "sinResultadosAyuda": "Prueba con otro nombre o descripción.",
+    "limpiarBusqueda": "Limpiar búsqueda"
   },
   "formulario": {
     "tituloRegistro": "Formulario de Registro",

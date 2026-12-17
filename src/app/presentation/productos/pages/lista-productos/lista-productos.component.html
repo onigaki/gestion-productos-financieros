@@ -3,7 +3,7 @@
 <div class="barra">
   <input
     #buscador
-    class="buscador"
+    class="control buscador"
     type="search"
     [placeholder]="'productos.buscar' | translate"
     [attr.aria-label]="'productos.buscar' | translate"
@@ -34,7 +34,21 @@
       [filasPrecarga]="cantidad()"
       (editar)="editar($event)"
       (eliminar)="porEliminar.set($event)"
-    />
+    >
+      <div class="estado-vacio">
+        <svg class="estado-vacio__icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
+        </svg>
+        <p class="estado-vacio__titulo">{{ 'productos.sinResultados' | translate }}</p>
+        @if (busqueda()) {
+          <p>{{ 'productos.sinResultadosAyuda' | translate }}</p>
+          <button type="button" class="boton boton--secundario" (click)="limpiarBusqueda()">
+            {{ 'productos.limpiarBusqueda' | translate }}
+          </button>
+        }
+      </div>
+    </app-tabla-productos>
 
     <footer class="pie">
       <span class="contador" aria-live="polite">
@@ -57,7 +71,7 @@
         <select
           #selector
           id="cantidad"
-          class="selector"
+          class="control selector"
           [attr.aria-label]="'productos.porPagina' | translate"
           (change)="cantidad.set(+selector.value)"
         >

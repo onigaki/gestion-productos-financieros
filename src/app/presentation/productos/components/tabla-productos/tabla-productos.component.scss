@@ -5,10 +5,12 @@
   scrollbar-color: var(--color-secundario) var(--color-borde);
 }
 
+// Ancho de columnas fijo: no cambia al filtrar ni cuando la tabla queda vacía.
 .tabla {
   width: 100%;
   min-width: 56rem;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 0.8125rem;
   text-align: left;
 }
@@ -31,6 +33,27 @@ td:first-child {
   text-align: center;
 }
 
+th:nth-child(2) {
+  width: 22%;
+}
+
+th:nth-child(4),
+th:nth-child(5) {
+  width: 18%;
+}
+
+th:last-child {
+  width: 4rem;
+}
+
+tbody tr:not(.precarga, .fila-vacia) td {
+  transition: background var(--transicion);
+}
+
+tbody tr:not(.precarga, .fila-vacia):hover td {
+  background: var(--color-fila-hover);
+}
+
 // Tablet: la tabla se ajusta al ancho disponible en lugar de desplazarse.
 @include r.tablet {
   .tabla {
@@ -49,6 +72,10 @@ td:first-child {
   th:first-child,
   td:first-child {
     width: 4.5rem;
+  }
+
+  th:last-child {
+    width: 3rem;
   }
 }
 
@@ -205,11 +232,5 @@ tbody tr:not(.precarga) {
   from {
     opacity: 0;
     transform: translateX(calc(var(--sentido, 1) * 1.5rem));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  tbody tr:not(.precarga) {
-    animation: none;
   }
 }

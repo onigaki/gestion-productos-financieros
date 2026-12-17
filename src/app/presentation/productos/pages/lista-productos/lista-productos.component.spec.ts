@@ -168,6 +168,35 @@ describe('ListaProductosComponent', () => {
     });
   });
 
+  it('sin resultados ofrece limpiar la búsqueda y deja el cursor en el buscador', async () => {
+    const { fixture, elemento, filas } = montar();
+    await fixture.whenStable();
+    const buscador = elemento.querySelector('input') as HTMLInputElement;
+    document.body.appendChild(elemento);
+
+    buscador.value = 'no existe';
+    buscador.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    elemento.querySelector<HTMLButtonElement>('.estado-vacio .boton')?.click();
+    await fixture.whenStable();
+
+    expect(buscador.value).toBe('');
+    expect(filas()).toHaveLength(5);
+    expect(document.activeElement).toBe(buscador);
+    elemento.remove();
+  });
+
+  it('sin búsqueda no muestra el botón para limpiarla', async () => {
+    obtenerProductos.mockReturnValue(of([]));
+    const { fixture, elemento } = montar();
+    await fixture.whenStable();
+
+    expect(elemento.querySelector('.estado-vacio')?.textContent).toContain(
+      'productos.sinResultados',
+    );
+    expect(elemento.querySelector('.estado-vacio .boton')).toBeNull();
+  });
+
   it('abre la edición desde el menú de la fila', async () => {
     const { fixture, elemento } = montar();
     const navegar = jest.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
