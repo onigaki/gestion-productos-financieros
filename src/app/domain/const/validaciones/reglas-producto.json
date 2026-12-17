@@ -1,7 +1,7 @@
 {
   "limites": {
     "id": { "minimo": 3, "maximo": 10 },
-    "nombre": { "minimo": 5, "maximo": 100 },
+    "nombre": { "minimo": 6, "maximo": 100 },
     "descripcion": { "minimo": 10, "maximo": 200 },
     "logo": { "maximo": 500 }
   },
