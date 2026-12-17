@@ -1,1 +1,1 @@
-export * from './limites.const';
+export * from './reglas-producto.const';
