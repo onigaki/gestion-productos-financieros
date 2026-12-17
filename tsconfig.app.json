@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    /* Evita que los tipos globales de Jest se filtren al código de la app. */
     "types": []
   },
   "include": ["src/**/*.ts"],

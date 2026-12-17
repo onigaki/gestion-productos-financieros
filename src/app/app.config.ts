@@ -10,6 +10,10 @@ import { TituloTraducidoStrategy } from './presentation/aplicacion/titulo-traduc
 
 /**
  * Configuración global: enrutador, idiomas y acceso a datos.
+ *
+ * @remarks
+ * `withComponentInputBinding` entrega el `:id` de la ruta como input del formulario, sin
+ * leer `ActivatedRoute`.
  */
 export const appConfig: ApplicationConfig = {
   providers: [

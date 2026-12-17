@@ -7,7 +7,7 @@ const prettier = require('eslint-config-prettier');
 const tsdoc = require('eslint-plugin-tsdoc');
 
 /**
- *  Impide que una capa importe de las capas que no le corresponden.
+ * Impide que una capa importe de las capas que no le corresponden.
  */
 const layer = (name, forbidden) => ({
   files: [`src/app/${name}/**/*.ts`],
@@ -38,6 +38,7 @@ module.exports = defineConfig([
       prettier,
     ],
     plugins: { tsdoc },
+    /* Aplica las reglas de plantilla también a los templates en línea. */
     processor: angular.processInlineTemplates,
     rules: {
       'tsdoc/syntax': 'error',
@@ -51,6 +52,7 @@ module.exports = defineConfig([
       ],
     },
   },
+  /* Hace cumplir en el lint la dirección de dependencias de la arquitectura. */
   layer('domain', ['application', 'infrastructure', 'presentation']),
   layer('application', ['infrastructure', 'presentation']),
   layer('infrastructure', ['presentation']),

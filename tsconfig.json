@@ -12,7 +12,9 @@
     "target": "ES2022",
     "module": "preserve",
     "strict": true,
+    /* La app y la api-local leen las mismas reglas desde reglas-producto.json. */
     "resolveJsonModule": true,
+    /* Un alias por capa: cada capa se importa solo por su barrel público. */
     "paths": {
       "@domain": ["./src/app/domain/index.ts"],
       "@application": ["./src/app/application/index.ts"],
