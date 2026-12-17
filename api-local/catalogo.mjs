@@ -8,6 +8,8 @@
  * @packageDocumentation
  */
 
+import { sumarUnAnio } from './validacion.mjs';
+
 /**
  * Productos por icono: identificador, nombre y descripción.
  */
@@ -127,9 +129,8 @@ const GRUPOS = {
 };
 
 /**
- * Primera fecha de liberación; las siguientes avanzan de tres en tres días.
+ * Días entre la liberación de un producto y la del siguiente.
  */
-const PRIMERA_LIBERACION = Date.UTC(2027, 0, 1);
 const DIAS_ENTRE_PRODUCTOS = 3;
 const UN_DIA = 24 * 60 * 60 * 1000;
 
@@ -150,20 +151,26 @@ const intercalar = () => {
 /**
  * Crea los productos de ejemplo con el formato de la API.
  *
+ * @remarks
+ * Las fechas se calculan desde el día de creación, así el catálogo siempre empieza vigente
+ * aunque se restaure meses después.
+ *
+ * @param hoy - Fecha de la primera liberación.
  * @returns Productos nuevos, ordenados del más antiguo al más reciente.
  */
-export const crearCatalogo = () =>
+export const crearCatalogo = (hoy = new Date()) =>
   intercalar().map(([id, name, description, icono], indice) => {
-    const liberacion = new Date(PRIMERA_LIBERACION + indice * DIAS_ENTRE_PRODUCTOS * UN_DIA);
-    const revision = new Date(liberacion);
-    revision.setUTCFullYear(revision.getUTCFullYear() + 1);
+    const inicio = Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate());
+    const liberacion = new Date(inicio + indice * DIAS_ENTRE_PRODUCTOS * UN_DIA)
+      .toISOString()
+      .slice(0, 10);
 
     return {
       id,
       name,
       description,
       logo: `assets/imagenes/productos/${icono}.svg`,
-      date_release: liberacion.toISOString().slice(0, 10),
-      date_revision: revision.toISOString().slice(0, 10),
+      date_release: liberacion,
+      date_revision: sumarUnAnio(liberacion),
     };
   });

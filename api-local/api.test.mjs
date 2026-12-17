@@ -277,6 +277,16 @@ describe('Validación', () => {
     assert.ok(validarProducto(anteayer, HOY).errores.date_release);
   });
 
+  it('crea el catálogo con fechas desde el día indicado y revisiones válidas', () => {
+    const catalogo = crearCatalogo(new Date('2027-12-01T23:30:00Z'));
+
+    assert.equal(catalogo[0].date_release, '2027-12-01');
+    assert.ok(catalogo.some(({ date_release }) => date_release === '2028-02-29'));
+    for (const { date_release, date_revision } of catalogo) {
+      assert.equal(date_revision, sumarUnAnio(date_release));
+    }
+  });
+
   it('calcula la revisión del 29 de febrero como el 28 del año siguiente', () => {
     assert.equal(sumarUnAnio('2028-02-29'), '2029-02-28');
     assert.equal(sumarUnAnio('2027-06-15'), '2028-06-15');
