@@ -1,10 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
+import { parametroRequerido } from '@application/common';
 import { IProductoRepository } from '@application/repositories/contracts';
 import { Param, Usecase } from '@domain';
-
-import { parametroRequerido } from '../comun/parametro-requerido';
 
 /**
  * Eliminar un producto.

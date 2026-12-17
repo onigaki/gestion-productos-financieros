@@ -1,7 +1,6 @@
-import { HttpStatusCode } from '@angular/common/http';
 import { throwError } from 'rxjs';
 
-import { ExcepcionClienteError, MENSAJES_ERROR } from '@domain';
+import { CodigoEstado, ExcepcionClienteError, MENSAJES_ERROR } from '@domain';
 
 /**
  * Error para cuando falta la entrada de un caso de uso.
@@ -13,5 +12,6 @@ import { ExcepcionClienteError, MENSAJES_ERROR } from '@domain';
  */
 export const parametroRequerido = () =>
   throwError(
-    () => new ExcepcionClienteError(HttpStatusCode.BadRequest, MENSAJES_ERROR.parametroRequerido),
+    () =>
+      new ExcepcionClienteError(CodigoEstado.SolicitudInvalida, MENSAJES_ERROR.parametroRequerido),
   );

@@ -1,11 +1,16 @@
-import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 
+import { parametroRequerido } from '@application/common';
 import { IProductoRepository } from '@application/repositories/contracts';
-import { ExcepcionClienteError, MENSAJES_ERROR, Param, ProductoModel, Usecase } from '@domain';
-
-import { parametroRequerido } from '../comun/parametro-requerido';
+import {
+  CodigoEstado,
+  ExcepcionClienteError,
+  MENSAJES_ERROR,
+  Param,
+  ProductoModel,
+  Usecase,
+} from '@domain';
 
 /**
  * Obtener un producto por su identificador.
@@ -33,7 +38,7 @@ export class GetProductoUseCase implements Usecase<Param<string>, Observable<Pro
         const producto = productos.find(({ id }) => id === param.payload);
 
         if (!producto) {
-          throw new ExcepcionClienteError(HttpStatusCode.NotFound, MENSAJES_ERROR.noEncontrado);
+          throw new ExcepcionClienteError(CodigoEstado.NoEncontrado, MENSAJES_ERROR.noEncontrado);
         }
         return producto;
       }),
