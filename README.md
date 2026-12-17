@@ -175,7 +175,7 @@ Nunca la usa la aplicación. Se compara en tiempo constante y tiene su propio l�
 
 ## Pruebas y calidad
 
-- 89 pruebas unitarias de la aplicación con Jest y cobertura superior al 98 % de sentencias (`npm run test:coverage`).
+- 99 pruebas unitarias de la aplicación con Jest y cobertura superior al 98 % de sentencias (`npm run test:coverage`).
 - 18 pruebas de la API simulada con el ejecutor de pruebas de Node (`npm run test:api`).
 - ESLint con reglas de Angular, accesibilidad de plantillas, límites entre capas y sintaxis TSDoc.
 - Prettier para el formato.
